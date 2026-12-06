@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_dataset import extract, extract_employers, fix_mojibake, kebab  # noqa: E402
 import find_emails  # noqa: E402
 from find_emails import (  # noqa: E402
-    candidates, classify_mx, cf_decode, crawl_domain, email_kind, extract_emails, homepage_links, learn,
+    candidates, classify_mx, cf_decode, committed_emails, crawl_domain, email_kind, extract_emails, homepage_links, learn,
     load_site, make_guess, parse_mx, pattern_of, probe_domain, split_name,
 )
 
@@ -94,6 +94,13 @@ assert learned == ("first.last", "https://acme.com/team")
 assert learn(FS, {"hello@acme.com": "u"}, "acme.com") == ({}, None)  # role addresses teach nothing
 assert learn(FS, {"ravi.sharma@mail.acme.com": "u"}, "acme.com") == ({}, ("first.last", "u"))  # other host: learned, not published
 assert learn([{"id": "1", "name": "Ravi Sharma"}, {"id": "2", "name": "Ravi Kumar"}], {"ravi@acme.com": "u"}, "acme.com") == ({}, None)  # ambiguous
+
+# only role and founder addresses are written out; other people's personal addresses are counted
+FOUND = {"hello@acme.com": "u1", "ravi.sharma@acme.com": "u2", "intern.bob@acme.com": "u3", "carol@acme.com": "u4"}
+rows, other = committed_emails(FOUND, {"ravi.sharma@acme.com"})
+assert rows == [{"email": "hello@acme.com", "kind": "role", "source": "u1"},
+                {"email": "ravi.sharma@acme.com", "kind": "personal", "source": "u2"}] and other == 2
+assert "intern.bob@acme.com" not in json.dumps(rows) and committed_emails({}, set()) == ([], 0)
 
 G = ["aspmx.l.google.com"]
 g1 = make_guess(FS[0], "acme.com", G, pub["a--ravi"], learned)

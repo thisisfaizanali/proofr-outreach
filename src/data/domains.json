@@ -9,6 +9,7 @@
         "source": "https://www.adalat.ai/"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -17,6 +18,7 @@
     "startupId": "aiprise",
     "domain": "aiprise.com",
     "emails": [],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -25,6 +27,7 @@
     "startupId": "aktoria-robotics",
     "domain": "aktoria.com",
     "emails": [],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -42,13 +45,9 @@
         "email": "support@alaan.com",
         "kind": "role",
         "source": "https://www.alaan.com/"
-      },
-      {
-        "email": "ksa.support@alaan.com",
-        "kind": "personal",
-        "source": "https://www.alaan.com/contact-us"
       }
     ],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -63,6 +62,7 @@
         "source": "https://algotest.in/"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -70,13 +70,8 @@
   {
     "startupId": "apollo-3",
     "domain": "apollofirst.xyz",
-    "emails": [
-      {
-        "email": "talent@apollofirst.xyz",
-        "kind": "personal",
-        "source": "https://www.apollofirst.xyz/careers2"
-      }
-    ],
+    "emails": [],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -101,6 +96,7 @@
         "source": "https://www.aravolta.com/contact"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": "first",
     "catchAll": null,
     "smtp": "not-run"
@@ -120,6 +116,7 @@
         "source": "https://atrisa.ai/"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -132,18 +129,9 @@
         "email": "hello@bolna.ai",
         "kind": "role",
         "source": "https://www.bolna.ai/contact-us"
-      },
-      {
-        "email": "1-hello@bolna.ai",
-        "kind": "personal",
-        "source": "https://www.bolna.ai/contact-us"
-      },
-      {
-        "email": "5-hello@bolna.ai",
-        "kind": "personal",
-        "source": "https://www.bolna.ai/contact-us"
       }
     ],
+    "otherPersonalCount": 2,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -151,13 +139,8 @@
   {
     "startupId": "cardboard",
     "domain": "cardboard.ai",
-    "emails": [
-      {
-        "email": "humans@cardboard.ai",
-        "kind": "personal",
-        "source": "https://www.cardboard.ai/"
-      }
-    ],
+    "emails": [],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -180,13 +163,9 @@
         "email": "support@clickpe.ai",
         "kind": "role",
         "source": "https://clickpe.ai/privacy"
-      },
-      {
-        "email": "loansupport@clickpe.ai",
-        "kind": "personal",
-        "source": "https://clickpe.ai/"
       }
     ],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -201,6 +180,7 @@
         "source": "https://www.clinikally.com:443/"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -215,6 +195,7 @@
         "source": "https://coulomb.ai/"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -223,6 +204,7 @@
     "startupId": "emergent",
     "domain": "emergent.sh",
     "emails": [],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -237,6 +219,7 @@
         "source": "https://www.enerjazz.tech/"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -245,6 +228,7 @@
     "startupId": "gosats",
     "domain": "gosats.io",
     "emails": [],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -267,13 +251,9 @@
         "email": "support@hemut.com",
         "kind": "role",
         "source": "https://hemut.com/careers"
-      },
-      {
-        "email": "pranav@hemut.com",
-        "kind": "personal",
-        "source": "https://hemut.com/support"
       }
     ],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -286,13 +266,9 @@
         "email": "hr@imt.care",
         "kind": "role",
         "source": "https://www.imt.care/about"
-      },
-      {
-        "email": "connect@imt.care",
-        "kind": "personal",
-        "source": "https://www.imt.care/"
       }
     ],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -317,6 +293,7 @@
         "source": "https://www.infer.so/"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": "first",
     "catchAll": null,
     "smtp": "not-run"
@@ -341,6 +318,7 @@
         "source": "https://www.inferedge.com:443/"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -355,6 +333,7 @@
         "source": "https://www.infinityapp.in/"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -369,6 +348,7 @@
         "source": "https://www.instawork.com/worker"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -376,13 +356,8 @@
   {
     "startupId": "intelligence-factory",
     "domain": "intelligence-factory.com",
-    "emails": [
-      {
-        "email": "jake@intelligence-factory.com",
-        "kind": "personal",
-        "source": "https://www.intelligence-factory.com/"
-      }
-    ],
+    "emails": [],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -397,6 +372,7 @@
         "source": "https://kalamlabs.in/privacy"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -416,6 +392,7 @@
         "source": "https://kalpalabs.ai/privacy"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -430,6 +407,7 @@
         "source": "https://lab0.ai/"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -438,6 +416,7 @@
     "startupId": "landeed",
     "domain": "landeed.com",
     "emails": [],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -450,18 +429,9 @@
         "email": "contact@materialdepot.com",
         "kind": "role",
         "source": "https://materialdepot.com/"
-      },
-      {
-        "email": "kousika.k@materialdepot.com",
-        "kind": "personal",
-        "source": "https://materialdepot.com/contact"
-      },
-      {
-        "email": "nirbhay.singh@materialdepot.com",
-        "kind": "personal",
-        "source": "https://materialdepot.com/privacy"
       }
     ],
+    "otherPersonalCount": 2,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -469,13 +439,8 @@
   {
     "startupId": "merlin-ai",
     "domain": "merlinai.co",
-    "emails": [
-      {
-        "email": "snehak@merlinai.co",
-        "kind": "personal",
-        "source": "https://merlinai.co/"
-      }
-    ],
+    "emails": [],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -484,6 +449,7 @@
     "startupId": "optifye-ai",
     "domain": "optifye.ai",
     "emails": [],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -491,13 +457,8 @@
   {
     "startupId": "orangewood-labs",
     "domain": "orangewood.co",
-    "emails": [
-      {
-        "email": "hellorobot@orangewood.co",
-        "kind": "personal",
-        "source": "https://orangewood.co/"
-      }
-    ],
+    "emails": [],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -506,6 +467,7 @@
     "startupId": "primevault",
     "domain": "primevault.com",
     "emails": [],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -533,18 +495,9 @@
         "email": "security@ramain.ai",
         "kind": "role",
         "source": "https://ramain.ai/contact"
-      },
-      {
-        "email": "akshay@ramain.ai",
-        "kind": "personal",
-        "source": "https://ramain.ai/privacy/"
-      },
-      {
-        "email": "lockdesk@northwind.ramain.ai",
-        "kind": "personal",
-        "source": "https://ramain.ai/"
       }
     ],
+    "otherPersonalCount": 2,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -553,6 +506,7 @@
     "startupId": "shortloop",
     "domain": "shortloop.dev",
     "emails": [],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -565,13 +519,9 @@
         "email": "hello@superkalam.com",
         "kind": "role",
         "source": "https://superkalam.com/"
-      },
-      {
-        "email": "ask@superkalam.com",
-        "kind": "personal",
-        "source": "https://superkalam.com/"
       }
     ],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -591,6 +541,7 @@
         "source": "https://www.surebright.com/contactus"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"
@@ -610,6 +561,7 @@
         "source": "https://tsenta.com/privacy"
       }
     ],
+    "otherPersonalCount": 0,
     "learnedPattern": "first",
     "catchAll": null,
     "smtp": "not-run"
@@ -632,13 +584,9 @@
         "email": "support@xpaycheckout.com",
         "kind": "role",
         "source": "https://www.xpaycheckout.com/Contact-Us"
-      },
-      {
-        "email": "refunds@xpaycheckout.com",
-        "kind": "personal",
-        "source": "https://www.xpaycheckout.com/Contact-Us"
       }
     ],
+    "otherPersonalCount": 1,
     "learnedPattern": null,
     "catchAll": null,
     "smtp": "not-run"

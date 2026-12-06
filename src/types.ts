@@ -62,6 +62,7 @@ export interface DomainInfo {
   startupId: string
   domain: string
   emails: { email: string; kind: 'role' | 'personal'; source: string }[]
+  otherPersonalCount: number
   learnedPattern: string | null
   catchAll: boolean | null
   smtp: 'ok' | 'blocked' | 'not-run'

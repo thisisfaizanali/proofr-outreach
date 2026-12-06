@@ -273,6 +273,15 @@ def learn(founders, found, domain):
     return published, learned
 
 
+def committed_emails(found, founder_emails):
+    """What may be written to the committed domains.json: role addresses and founders' own addresses.
+    Other people's personal addresses are only counted. Returns (emails, otherPersonalCount)."""
+    keep = {e: src for e, src in found.items() if email_kind(e) == "role" or e in founder_emails}
+    rows = sorted(({"email": e, "kind": email_kind(e), "source": src} for e, src in keep.items()),
+                  key=lambda d: (d["kind"] != "role", d["email"]))
+    return rows, len(found) - len(keep)
+
+
 def make_guess(f, domain, hosts, published, learned, rec=None):
     """One EmailGuess. published: (email, src) | None; learned: (pattern, src) | None;
     rec: this domain's cached SMTP record | None."""
@@ -458,10 +467,11 @@ def guess_all():
         for f in s["founders"]:
             out.append(make_guess(f, domain, hosts, published.get(f["id"]), learned, smtp.get(domain)))
         if domain:
+            kept, other = committed_emails(found, {e for e, _ in published.values()})
             domains.append({
                 "startupId": s["id"], "domain": domain,
-                "emails": sorted(({"email": e, "kind": email_kind(e), "source": src} for e, src in found.items()),
-                                 key=lambda d: (d["kind"] != "role", d["email"])),
+                "emails": kept,
+                "otherPersonalCount": other,
                 "learnedPattern": learned[0] if learned else None,
                 "catchAll": smtp[domain]["catchAll"] if domain in smtp else None,
                 "smtp": smtp[domain]["status"] if domain in smtp else "not-run",
