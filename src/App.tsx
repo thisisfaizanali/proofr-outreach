@@ -1,7 +1,15 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import BackgroundStep from './components/BackgroundStep'
+import PeopleStep from './components/PeopleStep'
+import ProfileDrawer from './components/ProfileDrawer'
+import emailsJson from './data/emails.json'
+import lexiconJson from './data/lexicon.json'
+import startupsJson from './data/startups.json'
+import { rankAll } from './lib/match'
 import { emptyProfile, usePersistentState } from './lib/store'
-import type { UserProfile } from './types'
+import type { EmailGuess, Lexicon, Startup, UserProfile } from './types'
+
+const emails = emailsJson as EmailGuess[]
 
 type Step = 'background' | 'people' | 'outreach'
 
@@ -23,6 +31,12 @@ function ComingNext({ title }: { title: string }) {
 function App() {
   const [step, setStep] = useState<Step>('background')
   const [profile, setProfile] = usePersistentState<UserProfile>('proofr.profile.v1', emptyProfile)
+  const [openId, setOpenId] = useState<string | null>(null)
+  const matches = useMemo(
+    () => rankAll(profile, startupsJson as Startup[], lexiconJson as Lexicon),
+    [profile],
+  )
+  const open = openId ? matches.find((m) => m.founder.id === openId) : undefined
   const ready = profile.education.length + profile.companies.length + profile.skills.length > 0
 
   return (
@@ -68,9 +82,16 @@ function App() {
             onClear={() => setProfile(emptyProfile)}
           />
         )}
-        {step === 'people' && <ComingNext title="2 People" />}
+        {step === 'people' && <PeopleStep profile={profile} onOpen={setOpenId} />}
         {step === 'outreach' && <ComingNext title="3 Outreach" />}
       </div>
+      {open && (
+        <ProfileDrawer
+          match={open}
+          email={emails.find((e) => e.founderId === open.founder.id)}
+          onClose={() => setOpenId(null)}
+        />
+      )}
     </div>
   )
 }
