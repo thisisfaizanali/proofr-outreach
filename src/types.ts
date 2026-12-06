@@ -14,6 +14,7 @@ export interface Startup {
   name: string
   website: string | null
   domain: string | null
+  logo: string | null
   oneLiner: string | null
   description: string | null
   industry: string | null

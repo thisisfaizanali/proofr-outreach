@@ -53,6 +53,39 @@ def fetch(url, path):
     return body
 
 
+LOGO_DIR = ROOT / "public" / "logos"
+LOGO_TYPES = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/svg+xml": "svg"}
+
+
+def fetch_logo(slug, url):
+    """Download a small logo once into public/logos/<slug>.<ext>. Returns '/logos/<slug>.<ext>' or None."""
+    global _last_request, requests_made
+    if not url:
+        return None
+    for have in sorted(LOGO_DIR.glob(f"{slug}.*")):
+        return f"/logos/{have.name}"
+    wait = MIN_DELAY - (time.monotonic() - _last_request)
+    if wait > 0:
+        time.sleep(wait)
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            body, ctype = resp.read(), resp.headers.get_content_type()
+    except OSError:
+        return None
+    finally:
+        _last_request = time.monotonic()
+        requests_made += 1
+    ext = Path(urlparse(url).path).suffix.lower().lstrip(".").replace("jpeg", "jpg")
+    if ext not in LOGO_TYPES.values():
+        ext = LOGO_TYPES.get(ctype)
+    if not ext:
+        return None
+    LOGO_DIR.mkdir(parents=True, exist_ok=True)
+    (LOGO_DIR / f"{slug}.{ext}").write_bytes(body)
+    return f"/logos/{slug}.{ext}"
+
+
 def fix_mojibake(s):
     """Repair text decoded as cp1252 when it round-trips. Also swaps em dashes for hyphens (repo style)."""
     if not isinstance(s, str):
@@ -177,6 +210,7 @@ def build_startup(c, row, selection, lex):
         "name": fix_mojibake(c["name"]),
         "website": website,
         "domain": domain_of(website),
+        "logo": fetch_logo(slug, c.get("small_logo_thumb_url")),
         "oneLiner": fix_mojibake(c.get("one_liner")) or None,
         "description": fix_mojibake(c.get("long_description")) or None,
         "industry": c.get("industry") or None,
@@ -244,6 +278,7 @@ def main():
     print(f"tier 1 dropped {len(dropped)}: {', '.join(sorted(dropped))}")
     print(f"tier 2 pool {len(pool)}, taken {len(tier2)} (target total {TARGET}): {', '.join(c['name'] for c in tier2)}")
     print(f"no founders on YC page: {', '.join(no_founders) or 'none'}")
+    print(f"logos: {sum(1 for s in startups if s['logo'])} of {len(startups)}")
     print(f"network requests: {requests_made}")
 
 
