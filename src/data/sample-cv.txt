@@ -1,0 +1,20 @@
+Aarav Mehta
+aarav.mehta.demo@example.com | New Delhi, India
+
+EDUCATION
+B.Tech in Computer Science and Engineering, IIT Delhi, 2021 - 2025
+
+EXPERIENCE
+Software Development Engineer Intern, Razorpay (Summer 2024)
+- Built internal tooling in TypeScript and Node.js to speed up payment reconciliation.
+- Wrote PostgreSQL queries and dashboards used by the support team.
+
+Intern, Swiggy (Summer 2023)
+- Trained a Machine Learning model in Python to forecast delivery demand.
+- Shipped a small React dashboard for the operations team.
+
+SKILLS
+Python, TypeScript, React, Node.js, PostgreSQL, Machine Learning
+
+INTERESTS
+Fintech and AI
