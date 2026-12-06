@@ -3,6 +3,7 @@ import lexiconJson from '../data/lexicon.json'
 import sampleCv from '../data/sample-cv.txt?raw'
 import startups from '../data/startups.json'
 import { extractProfile } from '../lib/extract'
+import { CITIES } from '../lib/match'
 import { emptyProfile } from '../lib/store'
 import type { Lexicon, Startup, UserProfile } from '../types'
 import Chip from './Chip'
@@ -16,12 +17,6 @@ const topTags = (() => {
   for (const s of startups as Startup[]) for (const t of s.tags) count.set(t, (count.get(t) ?? 0) + 1)
   return [...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20).map(([t]) => t)
 })()
-
-const cityOptions = [
-  ...new Set(
-    (startups as Startup[]).flatMap((s) => (s.city ? [s.city.split(',')[0].trim()] : [])),
-  ),
-]
 
 const ROLES = [
   'Engineering',
@@ -248,7 +243,7 @@ export default function BackgroundStep({ saved, onSave, onClear }: Props) {
         <fieldset>
           <legend className="mb-2 text-sm font-medium text-slate-700">Cities</legend>
           <div className="flex flex-wrap gap-2">
-            {cityOptions.map((c) => (
+            {CITIES.map((c) => c.name).map((c) => (
               <Chip key={c} label={c} active={form.cities.includes(c)} onToggle={() => set('cities', toggle(form.cities, c))} />
             ))}
           </div>
