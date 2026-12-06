@@ -41,4 +41,4 @@ py -3.12 scripts/find_emails.py --validate
 py -3.12 scripts/test_scripts.py
 ```
 
-Python 3.12, standard library only. `--validate` needs `data/private/known-emails.csv` (downloaded on first use from a private sheet).
+Python 3.12, standard library only. `--validate` needs `data/private/known-emails.csv` (placed there by hand from a private sheet, never committed).
