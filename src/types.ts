@@ -27,7 +27,8 @@ export interface Startup {
     experience: string
     postingAge: string
     listedRoles: number | null
-  }
+  } | null
+  selection: 'hiring-list' | 'yc-india-hiring'
   jobsUrl: string
   ycUrl: string
   founders: Founder[]
