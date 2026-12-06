@@ -29,6 +29,7 @@ const STEPS: { id: Step; label: string }[] = [
 
 function App() {
   const [step, setStep] = useState<Step>('background')
+  const [dirty, setDirty] = useState(false)
   const [profile, setProfile] = usePersistentState<UserProfile>('proofr.profile.v1', emptyProfile)
   const [openId, setOpenId] = useState<string | null>(null)
   const [records, setRecords] = usePersistentState<Record<string, OutreachRecord>>(OUTREACH_KEY, {})
@@ -68,7 +69,15 @@ function App() {
                 type="button"
                 disabled={disabled}
                 aria-current={current ? 'step' : undefined}
-                onClick={() => setStep(s.id)}
+                onClick={() => {
+                  if (
+                    dirty &&
+                    s.id !== step &&
+                    !window.confirm('You have unsaved changes in Background. Leave without saving?')
+                  )
+                    return
+                  setStep(s.id)
+                }}
                 className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${
                   current
                     ? 'border-indigo-600 bg-indigo-600 text-white'
@@ -89,6 +98,7 @@ function App() {
               setStep('people')
             }}
             onClear={() => setProfile(emptyProfile)}
+            onDirtyChange={setDirty}
           />
         )}
         {step === 'people' && <PeopleStep profile={profile} records={records} onOpen={setOpenId} />}

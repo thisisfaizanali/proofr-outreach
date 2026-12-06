@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import lexiconJson from '../data/lexicon.json'
 import sampleCv from '../data/sample-cv.txt?raw'
 import startups from '../data/startups.json'
@@ -39,13 +39,14 @@ interface Props {
   saved: UserProfile
   onSave: (p: UserProfile) => void
   onClear: () => void
+  onDirtyChange: (dirty: boolean) => void
 }
 
 const inputCls =
   'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600'
 const cardCls = 'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6'
 
-export default function BackgroundStep({ saved, onSave, onClear }: Props) {
+export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }: Props) {
   const [form, setForm] = useState<UserProfile>(saved)
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null)
   const [busy, setBusy] = useState(false)
@@ -100,6 +101,11 @@ export default function BackgroundStep({ saved, onSave, onClear }: Props) {
   }
 
   const isSaved = JSON.stringify(form) === JSON.stringify(saved)
+
+  useEffect(() => {
+    onDirtyChange(!isSaved)
+    return () => onDirtyChange(false)
+  }, [isSaved, onDirtyChange])
 
   return (
     <div className="space-y-6">
@@ -277,6 +283,11 @@ export default function BackgroundStep({ saved, onSave, onClear }: Props) {
           >
             Save and find people
           </button>
+          {!isSaved && (
+            <span role="status" className="text-sm text-amber-700">
+              Unsaved changes
+            </span>
+          )}
           {isSaved && JSON.stringify(saved) !== JSON.stringify(emptyProfile) && (
             <span role="status" className="text-sm text-emerald-700">
               Saved
