@@ -56,3 +56,17 @@ export interface Lexicon {
   companies: Entry[]
   skills: Entry[]
 }
+
+export interface UserProfile {
+  name: string
+  email: string
+  headline: string
+  education: string[]
+  companies: string[]
+  skills: string[]
+  interests: string[]
+  roles: string[]
+  cities: string[]
+  pitch: string
+  cvText: string
+}
