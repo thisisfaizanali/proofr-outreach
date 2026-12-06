@@ -5,7 +5,7 @@ import startups from '../data/startups.json'
 import type { Founder, Lexicon, Startup, UserProfile } from '../types'
 import { extractProfile } from './extract'
 import { emptyProfile } from './store'
-import { matchFounder, matchLevel, rankAll, startupCities } from './match'
+import { cleanRole, matchFounder, matchLevel, rankAll, startupCities, withArticle } from './match'
 
 const lexicon = lexiconJson as Lexicon
 
@@ -70,7 +70,7 @@ describe('matchFounder', () => {
       weight: 8,
       fact: "You're interested in Fintech, and Acme works in Fintech.",
     })
-    expect(by('skill')).toMatchObject({ weight: 4, fact: "Acme's work involves Python, which you know." })
+    expect(by('skill')).toMatchObject({ weight: 4, fact: "Acme's work involves Python, which is on your CV." })
     expect(by('role')).toMatchObject({ weight: 10, fact: 'Acme is hiring a Backend Engineer.' })
     expect(by('city')).toMatchObject({ weight: 6, fact: 'Acme hires in Bengaluru, where you want to work.' })
     expect(by('hiring')).toMatchObject({
@@ -94,6 +94,50 @@ describe('matchFounder', () => {
     const none = matchFounder(profile, startup({ hiring: null, selection: 'yc-india-hiring' }), strong, lexicon)
     expect(none.reasons.map((r) => r.kind)).not.toContain('hiring')
     expect(none.reasons.map((r) => r.kind)).not.toContain('role')
+  })
+})
+
+describe('cleanRole and withArticle', () => {
+  it('cleans role titles', () => {
+    expect(cleanRole('Staff Software Engineer (Bangalore, India)')).toBe('Staff Software Engineer')
+    expect(cleanRole('Backend Engineer Full Time')).toBe('Backend Engineer')
+    expect(cleanRole('Part-time: IB and Olympiad Math Teacher (Online)')).toBe('IB and Olympiad Math Teacher')
+    expect(cleanRole('Part time:  Tutor  Full-time Contract')).toBe('Tutor')
+    expect(cleanRole('Fullstack Engineer')).toBe('Fullstack Engineer')
+  })
+  it('picks a or an', () => {
+    expect(withArticle('Applied AI Engineer')).toBe('an Applied AI Engineer')
+    expect(withArticle('Founding Engineer')).toBe('a Founding Engineer')
+  })
+  it('uses clean roles and articles in reasons', () => {
+    const s = startup({
+      hiring: { ...startup().hiring!, role: 'Applied AI Engineer (Bangalore, India) Full Time' },
+    })
+    const m = matchFounder(profile, s, founder('x', 'X'), lexicon)
+    expect(m.reasons.find((r) => r.kind === 'role')).toMatchObject({
+      label: 'Applied AI Engineer',
+      fact: 'Acme is hiring an Applied AI Engineer.',
+    })
+    expect(m.reasons.find((r) => r.kind === 'hiring')?.fact).toBe(
+      'Acme had an open Applied AI Engineer role on YC as of 3 Nov 2026.',
+    )
+  })
+})
+
+describe('skill facts', () => {
+  const p = { ...profile, skills: ['Python', 'React', 'Fintech', 'Computer Science', 'Payments'] }
+  const skillOf = (s: Startup) => matchFounder(p, s, founder('x', 'X'), lexicon).reasons.find((r) => r.kind === 'skill')
+  it('never uses sector or generic entries', () => {
+    const s = startup({ oneLiner: 'Fintech for Computer Science students', tags: [] })
+    expect(skillOf(s)).toBeUndefined()
+  })
+  it('does not double count a skill that is also a tag', () => {
+    expect(skillOf(startup({ oneLiner: 'Python payments', tags: ['Python'] }))).toBeUndefined()
+  })
+  it('uses is or are', () => {
+    expect(skillOf(startup({ oneLiner: 'Python and React apps', tags: [] }))?.fact).toBe(
+      "Acme's work involves Python and React, which are on your CV.",
+    )
   })
 })
 

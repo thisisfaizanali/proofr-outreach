@@ -34,6 +34,26 @@ const ROLE_KEYWORDS: Record<string, RegExp> = {
   "Founder's Office": /founder'?s office|chief of staff/i,
 }
 
+// Sector and generic entries are not skills, so they never appear as skill facts.
+const NOT_SKILL_FACTS = new Set([
+  'Fintech', 'Healthtech', 'Edtech', 'Climate Tech', 'Agritech', 'E-commerce', 'SaaS', 'B2B',
+  'Marketplace', 'Logistics', 'Insurtech', 'Gaming', 'Biotech', 'Computer Science', 'Statistics',
+  'Operations', 'Finance', 'Consulting',
+])
+
+export function cleanRole(role: string): string {
+  return role
+    .replace(/\([^)]*\)/g, '')
+    .replace(/^\s*part[- ]time:\s*/i, '')
+    .replace(/(\s+(full[- ]time|contract))+\s*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function withArticle(noun: string): string {
+  return `${/^[aeiou]/i.test(noun) ? 'an' : 'a'} ${noun}`
+}
+
 export type ReasonKind = 'school' | 'company' | 'interest' | 'skill' | 'role' | 'city' | 'hiring'
 
 // `fact` is one true sentence about the overlap; the email step may quote it verbatim.
@@ -74,21 +94,23 @@ export function matchFounder(p: UserProfile, s: Startup, f: Founder, lexicon: Le
     add('interest', t, `You're interested in ${t}, and ${s.name} works in ${t}.`, WEIGHTS.interest)
 
   const text = [s.hiring?.role, s.oneLiner, s.description, ...s.tags].filter(Boolean).join(' ')
+  const tags = s.tags.map((t) => t.toLowerCase())
   const skills = findEntries(text, lexicon.skills)
-    .filter((k) => p.skills.includes(k))
+    .filter((k) => p.skills.includes(k) && !NOT_SKILL_FACTS.has(k) && !tags.includes(k.toLowerCase()))
     .slice(0, WEIGHTS.maxSkills)
   if (skills.length)
     add(
       'skill',
       skills.join(', '),
-      `${s.name}'s work involves ${joinAnd(skills)}, which you know.`,
+      `${s.name}'s work involves ${joinAnd(skills)}, which ${skills.length > 1 ? 'are' : 'is'} on your CV.`,
       WEIGHTS.skill * skills.length,
     )
 
   if (s.hiring) {
-    const role = s.hiring.role
-    if (p.roles.some((r) => ROLE_KEYWORDS[r]?.test(role)))
-      add('role', role, `${s.name} is hiring a ${role}.`, WEIGHTS.role)
+    if (p.roles.some((r) => ROLE_KEYWORDS[r]?.test(s.hiring!.role))) {
+      const role = cleanRole(s.hiring.role)
+      add('role', role, `${s.name} is hiring ${withArticle(role)}.`, WEIGHTS.role)
+    }
   }
 
   const city = startupCities(s).find((c) => p.cities.includes(c))
@@ -98,7 +120,7 @@ export function matchFounder(p: UserProfile, s: Startup, f: Founder, lexicon: Le
     add(
       'hiring',
       'Hiring',
-      `${s.name} had an open ${s.hiring.role} role on YC as of 3 Nov 2026.`,
+      `${s.name} had an open ${cleanRole(s.hiring.role)} role on YC as of 3 Nov 2026.`,
       WEIGHTS.hiring,
     )
 
