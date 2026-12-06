@@ -45,10 +45,13 @@ export function cleanRole(role: string): string {
   return role
     .replace(/\([^)]*\)/g, '')
     .replace(/^\s*part[- ]time:\s*/i, '')
+    .replace(/\s+[-–]\s+.*$/, '')
     .replace(/(\s+(full[- ]time|contract))+\s*$/i, '')
     .replace(/\s+/g, ' ')
     .trim()
 }
+
+export const possessive = (name: string) => (/s$/i.test(name) ? `${name}'` : `${name}'s`)
 
 export function withArticle(noun: string): string {
   return `${/^[aeiou]/i.test(noun) ? 'an' : 'a'} ${noun}`
@@ -76,7 +79,7 @@ export function startupCities(s: Startup): string[] {
   return CITIES.filter((c) => c.aliases.some((a) => text.includes(a.toLowerCase()))).map((c) => c.name)
 }
 
-const joinAnd = (xs: string[]) =>
+export const joinAnd = (xs: string[]) =>
   xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`
 
 export function matchFounder(p: UserProfile, s: Startup, f: Founder, lexicon: Lexicon): Match {
@@ -102,7 +105,7 @@ export function matchFounder(p: UserProfile, s: Startup, f: Founder, lexicon: Le
     add(
       'skill',
       skills.join(', '),
-      `${s.name}'s work involves ${joinAnd(skills)}, which ${skills.length > 1 ? 'are' : 'is'} on your CV.`,
+      `${possessive(s.name)} work involves ${joinAnd(skills)}, which ${skills.length > 1 ? 'are' : 'is'} on your CV.`,
       WEIGHTS.skill * skills.length,
     )
 

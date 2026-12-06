@@ -1,11 +1,15 @@
 import { useMemo, useState } from 'react'
 import BackgroundStep from './components/BackgroundStep'
+import OutreachStep from './components/OutreachStep'
 import PeopleStep from './components/PeopleStep'
 import ProfileDrawer from './components/ProfileDrawer'
 import emailsJson from './data/emails.json'
 import lexiconJson from './data/lexicon.json'
 import startupsJson from './data/startups.json'
+import { draftEmail } from './lib/draft'
 import { rankAll } from './lib/match'
+import { newRecord, OUTREACH_KEY } from './lib/outreach'
+import type { OutreachRecord } from './lib/outreach'
 import { emptyProfile, usePersistentState } from './lib/store'
 import type { EmailGuess, Lexicon, Startup, UserProfile } from './types'
 
@@ -19,24 +23,25 @@ const STEPS: { id: Step; label: string }[] = [
   { id: 'outreach', label: '3 Outreach' },
 ]
 
-function ComingNext({ title }: { title: string }) {
-  return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-      <p className="mt-1 text-sm text-slate-600">Coming next.</p>
-    </section>
-  )
-}
-
 function App() {
   const [step, setStep] = useState<Step>('background')
   const [profile, setProfile] = usePersistentState<UserProfile>('proofr.profile.v1', emptyProfile)
   const [openId, setOpenId] = useState<string | null>(null)
+  const [records, setRecords] = usePersistentState<Record<string, OutreachRecord>>(OUTREACH_KEY, {})
+  const [selectedId, setSelectedId] = useState<string | null>(null)
   const matches = useMemo(
     () => rankAll(profile, startupsJson as Startup[], lexiconJson as Lexicon),
     [profile],
   )
   const open = openId ? matches.find((m) => m.founder.id === openId) : undefined
+  const onDraft = (founderId: string) => {
+    const m = matches.find((x) => x.founder.id === founderId)
+    if (!m) return
+    setRecords((r) => (r[founderId] ? r : { ...r, [founderId]: newRecord(m, draftEmail(profile, m), new Date()) }))
+    setSelectedId(founderId)
+    setOpenId(null)
+    setStep('outreach')
+  }
   const ready = profile.education.length + profile.companies.length + profile.skills.length > 0
 
   return (
@@ -82,13 +87,31 @@ function App() {
             onClear={() => setProfile(emptyProfile)}
           />
         )}
-        {step === 'people' && <PeopleStep profile={profile} onOpen={setOpenId} />}
-        {step === 'outreach' && <ComingNext title="3 Outreach" />}
+        {step === 'people' && <PeopleStep profile={profile} records={records} onOpen={setOpenId} />}
+        {step === 'outreach' && (
+          <OutreachStep
+            profile={profile}
+            matches={matches}
+            records={records}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+            onChange={(r) => setRecords((all) => ({ ...all, [r.founderId]: r }))}
+            onDelete={(id) =>
+              setRecords((all) => {
+                const { [id]: _gone, ...rest } = all
+                return rest
+              })
+            }
+            onGoPeople={() => setStep('people')}
+          />
+        )}
       </div>
       {open && (
         <ProfileDrawer
           match={open}
           email={emails.find((e) => e.founderId === open.founder.id)}
+          hasDraft={Boolean(records[open.founder.id])}
+          onDraft={() => onDraft(open.founder.id)}
           onClose={() => setOpenId(null)}
         />
       )}

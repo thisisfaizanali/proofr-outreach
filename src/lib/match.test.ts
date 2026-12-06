@@ -5,7 +5,7 @@ import startups from '../data/startups.json'
 import type { Founder, Lexicon, Startup, UserProfile } from '../types'
 import { extractProfile } from './extract'
 import { emptyProfile } from './store'
-import { cleanRole, matchFounder, matchLevel, rankAll, startupCities, withArticle } from './match'
+import { cleanRole, matchFounder, matchLevel, possessive, rankAll, startupCities, withArticle } from './match'
 
 const lexicon = lexiconJson as Lexicon
 
@@ -104,6 +104,21 @@ describe('cleanRole and withArticle', () => {
     expect(cleanRole('Part-time: IB and Olympiad Math Teacher (Online)')).toBe('IB and Olympiad Math Teacher')
     expect(cleanRole('Part time:  Tutor  Full-time Contract')).toBe('Tutor')
     expect(cleanRole('Fullstack Engineer')).toBe('Fullstack Engineer')
+  })
+  it('strips a trailing dash suffix', () => {
+    expect(cleanRole('Senior Frontend Developer - Analytics Platform')).toBe('Senior Frontend Developer')
+    expect(cleanRole('Sales Engineer – Robotics & Automation')).toBe('Sales Engineer')
+    expect(cleanRole('Full-stack Engineer')).toBe('Full-stack Engineer')
+  })
+  it('makes possessives', () => {
+    expect(possessive('Acme')).toBe("Acme's")
+    expect(possessive('Kalpa Labs')).toBe("Kalpa Labs'")
+    expect(possessive('SuperKalam')).toBe("SuperKalam's")
+  })
+  it('uses the possessive in the skill fact', () => {
+    const s = startup({ name: 'Kalpa Labs', oneLiner: 'Python tools' })
+    const m = matchFounder(profile, s, founder('x', 'X'), lexicon)
+    expect(m.reasons.find((r) => r.kind === 'skill')?.fact).toBe("Kalpa Labs' work involves Python, which is on your CV.")
   })
   it('picks a or an', () => {
     expect(withArticle('Applied AI Engineer')).toBe('an Applied AI Engineer')
