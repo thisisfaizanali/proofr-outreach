@@ -37,14 +37,34 @@ export interface Startup {
 
 export type MxProvider = 'google' | 'microsoft' | 'zoho' | 'other'
 
+export type EmailStatus =
+  | 'verified'
+  | 'published'
+  | 'pattern-learned'
+  | 'catch-all'
+  | 'guess'
+  | 'no-mx'
+  | 'no-domain'
+
 export interface EmailGuess {
   founderId: string
   domain: string
   mx: boolean
   mxProvider: MxProvider | null
-  candidates: { email: string; pattern: string }[]
+  candidates: { email: string; pattern: string; smtp: 'accepted' | 'rejected' | 'unknown' | null }[]
   best: string | null
-  status: 'pattern-guess-mx-ok' | 'no-mx' | 'no-domain'
+  status: EmailStatus
+  evidence: string
+  sources: string[]
+}
+
+export interface DomainInfo {
+  startupId: string
+  domain: string
+  emails: { email: string; kind: 'role' | 'personal'; source: string }[]
+  learnedPattern: string | null
+  catchAll: boolean | null
+  smtp: 'ok' | 'blocked' | 'not-run'
 }
 
 export interface Entry {
