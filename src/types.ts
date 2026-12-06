@@ -1,0 +1,58 @@
+export interface Founder {
+  id: string
+  name: string
+  title: string | null
+  bio: string | null
+  linkedin: string | null
+  education: string[]
+  pastCompanies: string[]
+  source: string
+}
+
+export interface Startup {
+  id: string
+  name: string
+  website: string | null
+  domain: string | null
+  oneLiner: string | null
+  description: string | null
+  industry: string | null
+  tags: string[]
+  city: string | null
+  batch: string | null
+  teamSize: number | null
+  hiring: {
+    role: string
+    location: string
+    experience: string
+    postingAge: string
+    listedRoles: number | null
+  } | null
+  selection: 'hiring-list' | 'yc-india-hiring'
+  jobsUrl: string
+  ycUrl: string
+  founders: Founder[]
+}
+
+export type MxProvider = 'google' | 'microsoft' | 'zoho' | 'other'
+
+export interface EmailGuess {
+  founderId: string
+  domain: string
+  mx: boolean
+  mxProvider: MxProvider | null
+  candidates: { email: string; pattern: string }[]
+  best: string | null
+  status: 'pattern-guess-mx-ok' | 'no-mx' | 'no-domain'
+}
+
+export interface Entry {
+  name: string
+  aliases: string[]
+}
+
+export interface Lexicon {
+  institutions: Entry[]
+  companies: Entry[]
+  skills: Entry[]
+}
