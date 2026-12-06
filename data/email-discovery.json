@@ -1,0 +1,19 @@
+{
+  "domainsCrawled": 38,
+  "pagesRequested": 456,
+  "pagesWithHtml": 159,
+  "robotsBlocked": 0,
+  "addressesFound": {
+    "role": 40,
+    "personal": 22
+  },
+  "foundersByStatus": {
+    "guess": 71,
+    "pattern-learned": 2,
+    "published": 5
+  },
+  "catchAllDomains": 0,
+  "smtp": {
+    "stage": "not-run"
+  }
+}
