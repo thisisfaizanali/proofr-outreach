@@ -89,6 +89,35 @@ def extract(text, entries):
     return found
 
 
+# A company counts as a past employer only with one of these words in the 4 words before it.
+EMPLOYMENT_CUES = {
+    "ex", "former", "formerly", "previously", "prev", "worked", "working", "work", "at", "from",
+    "joined", "alum", "alumni", "led", "leading", "built", "founding", "engineer", "pm",
+    "manager", "intern",
+}
+
+
+def is_employer(before):
+    """True when an employment cue is in the last 4 words of `before` and no investor word is."""
+    words = [w.lower() for w in re.findall(r"[A-Za-z0-9@]+", before)[-4:]]
+    if "backed" in words or "funded" in words:
+        return False
+    return any(w in EMPLOYMENT_CUES or "@" in w for w in words)
+
+
+def extract_employers(text, entries):
+    """Like extract(), but a match only counts when an employment cue (or '@') is within the
+    previous 4 words, so 'backed by Coinbase' is not a past employer."""
+    found = []
+    for e in entries:
+        for alias in e["aliases"]:
+            pat = r"(?<![A-Za-z0-9])" + re.escape(alias).replace(r"\ ", r"\s+") + r"(?![A-Za-z0-9])"
+            if any(is_employer(text[: m.start()]) for m in re.finditer(pat, text, re.IGNORECASE)):
+                found.append(e["name"])
+                break
+    return found
+
+
 def read_sheet():
     rows = list(csv.reader(fetch(SHEET_URL, PRIVATE / "yc-hiring-sheet.csv").splitlines(True)))
     h = next(i for i, r in enumerate(rows) if r and r[0] == "#")
@@ -121,7 +150,7 @@ def yc_founders(slug, lex):
                 "bio": bio,
                 "linkedin": f.get("linkedin_url") or None,
                 "education": extract(bio, lex["institutions"]) if bio else [],
-                "pastCompanies": extract(bio, lex["companies"]) if bio else [],
+                "pastCompanies": extract_employers(bio, lex["companies"]) if bio else [],
                 "source": yc_url,
             }
         )

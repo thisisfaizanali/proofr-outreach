@@ -20,7 +20,7 @@ Two tiers, tagged on each startup in `selection`:
 
 **Tier 2, `yc-india-hiring`.** A top-up from yc-oss only, up to 50 startups in total: status Active, `isHiring` true, not a nonprofit, the first location of `all_locations` contains "India", batch year 2022 or later, and not already in tier 1. Sorted by batch year (newest first), then team size (largest first), then name. These have no sheet row, so `hiring` is `null`. The pool holds fewer than the 50-startup target, so all matches are taken.
 
-Founders come from each company's public YC page (`/companies/<slug>`, allowed by robots.txt). Education and past companies are extracted from the founder bio only, by whole-word, case-insensitive alias matching against the lexicon. A match means the bio mentions the name, not that the founder studied or worked there (for example "backed by X" also matches). Anything not in a source is `null` or an empty array.
+Founders come from each company's public YC page (`/companies/<slug>`, allowed by robots.txt). Education and past companies are extracted from the founder bio only, by whole-word, case-insensitive alias matching against the lexicon. Education counts any mention. A past company counts only when an employment cue (ex, former, previously, worked, at, from, joined, led, built, founding, engineer, pm, manager, intern, "@" and similar) is within the 4 words before it and the window has no "backed" or "funded", so "backed by X" does not match. This favours precision: a company far from its cue in a long list is missed. Anything not in a source is `null` or an empty array.
 
 ## Fetch etiquette
 

@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_dataset import extract, fix_mojibake, kebab  # noqa: E402
+from build_dataset import extract, extract_employers, fix_mojibake, kebab  # noqa: E402
 from find_emails import candidates, classify_mx, split_name  # noqa: E402
 
 LEX = json.loads((Path(__file__).resolve().parent.parent / "src" / "data" / "lexicon.json").read_text(encoding="utf-8"))
@@ -39,6 +39,14 @@ assert extract("I like IIT Bombays", LEX["institutions"]) == []  # whole word on
 assert extract("worked at AWS and the Visa office", LEX["companies"]) == ["Amazon"]
 assert extract("studied at IIT Bhilai", LEX["institutions"]) == []  # no partial alias hits
 assert extract("IIT B and IITB", LEX["institutions"]) == ["IIT Bombay"]
+C = LEX["companies"]
+assert extract_employers("PYOR (backed by Coinbase and Castle Island)", C) == []
+assert extract_employers("first engineer at PYOR (backed by Coinbase and Castle Island)", C) == []
+assert extract_employers("Ex-Flipkart, IIT Bombay", C) == ["Flipkart"]
+assert extract_employers("Previously at Razorpay, now building", C) == ["Razorpay"]
+assert extract_employers("CS grad @ Rippling", C) == ["Rippling"]
+assert extract_employers("Billing API (equivalent to Google Billing Library)", C) == []
+assert extract_employers("worked at Google Billing", C) == ["Google"]  # known edge case: a product name after a cue still matches
 assert fix_mojibake("a" + chr(0x2014) + "b") == "a-b"
 assert fix_mojibake(("it" + chr(0x2019) + "s").encode("utf-8").decode("cp1252")) == "it" + chr(0x2019) + "s"
 assert kebab("Zoë Müller") == "zoe-muller"
