@@ -194,9 +194,7 @@
         "bio": "I grew up in a lower-middle-class family in India. Neither of my parents had been to high school or college. The first life-changing event occurred in 2005 when I won a full scholarship to study engineering in Singapore. The drive to prove myself then sent me on a journey through prestigious institutions, including Barclays Investment Bank, McKinsey, and Dartmouth College. While I always felt like an outsider in these institutions, the journey eventually led me to build Alaan.",
         "linkedin": "https://www.linkedin.com/in/parthiduraisamy",
         "education": [],
-        "pastCompanies": [
-          "McKinsey"
-        ],
+        "pastCompanies": [],
         "source": "https://www.ycombinator.com/companies/alaan"
       },
       {
@@ -206,9 +204,7 @@
         "bio": "Karun started his career as a software engineer and then spent a few years consulting with McKinsey Digital. Most recently, he has focussed on building products for startups. He now leads product and tech. at Alaan.",
         "linkedin": "https://www.linkedin.com/in/karun-kurien-3020504b",
         "education": [],
-        "pastCompanies": [
-          "McKinsey"
-        ],
+        "pastCompanies": [],
         "source": "https://www.ycombinator.com/companies/alaan"
       }
     ]
@@ -434,8 +430,6 @@
         "education": [],
         "pastCompanies": [
           "Zomato",
-          "Atlassian",
-          "BrowserStack",
           "Tata"
         ],
         "source": "https://www.ycombinator.com/companies/bolna-ai"
@@ -474,9 +468,7 @@
         "education": [
           "BITS Pilani"
         ],
-        "pastCompanies": [
-          "Coinbase"
-        ],
+        "pastCompanies": [],
         "source": "https://www.ycombinator.com/companies/cardboard"
       },
       {
@@ -1041,7 +1033,6 @@
         ],
         "pastCompanies": [
           "Paytm",
-          "Google",
           "Amazon",
           "MakeMyTrip"
         ],
@@ -1675,9 +1666,7 @@
           "IIT Delhi",
           "Carnegie Mellon"
         ],
-        "pastCompanies": [
-          "Meta"
-        ],
+        "pastCompanies": [],
         "source": "https://www.ycombinator.com/companies/ramain"
       }
     ]
@@ -1939,9 +1928,7 @@
         "bio": "Founder of xPay - An international payment acceptance solution. Been building products for the last 7 years. Have led tech teams at multiple startups namely Observe.AI & Flipkart.",
         "linkedin": "https://linkedin.com/in/rakshitbansal",
         "education": [],
-        "pastCompanies": [
-          "Flipkart"
-        ],
+        "pastCompanies": [],
         "source": "https://www.ycombinator.com/companies/xpay"
       }
     ]
