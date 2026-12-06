@@ -1,5 +1,6 @@
 """Plain-assert checks. Run: py -3.12 scripts/test_scripts.py"""
 import json
+import smtplib
 import sys
 from pathlib import Path
 
@@ -8,7 +9,7 @@ from build_dataset import extract, extract_employers, fix_mojibake, kebab  # noq
 import find_emails  # noqa: E402
 from find_emails import (  # noqa: E402
     candidates, classify_mx, cf_decode, crawl_domain, email_kind, extract_emails, homepage_links, learn,
-    load_site, make_guess, pattern_of, split_name,
+    load_site, make_guess, parse_mx, pattern_of, probe_domain, split_name,
 )
 
 LEX = json.loads((Path(__file__).resolve().parent.parent / "src" / "data" / "lexicon.json").read_text(encoding="utf-8"))
@@ -142,5 +143,106 @@ with tempfile.TemporaryDirectory() as tmp:
     assert site["found"] == {"hello@acme.com": "https://acme.com/", "ravi.sharma@acme.com": "https://acme.com/contact"}
     assert (site["pages"], site["ok"], site["blocked"]) == (12, 11, 1)
     assert load_site("never.com") is None
+
+# MX parsing keeps preference order
+assert parse_mx([{"type": 15, "data": "20 alt.x.com."}, {"type": 15, "data": "5 mx.x.com."}, {"type": 15, "data": "0 ."}, {"type": 1, "data": "1.2.3.4"}]) == [(5, "mx.x.com"), (20, "alt.x.com")]
+
+
+# SMTP probe against a fake server. The fake has no data(): the stage cannot send a message.
+class FakeSMTP:
+    cfg = {}
+    log = []
+
+    def __init__(self, host, port, timeout, local_hostname):
+        FakeSMTP.log = [("connect", host, port)]
+        if "connect" in FakeSMTP.cfg:
+            raise FakeSMTP.cfg["connect"]
+
+    def ehlo(self):
+        FakeSMTP.log.append(("ehlo",))
+        return FakeSMTP.cfg.get("ehlo", (250, b"ok"))
+
+    def helo(self):
+        FakeSMTP.log.append(("helo",))
+        return 250, b"ok"
+
+    def mail(self, sender):
+        FakeSMTP.log.append(("mail", sender))
+        return FakeSMTP.cfg.get("mail", (250, b"ok"))
+
+    def rcpt(self, addr):
+        FakeSMTP.log.append(("rcpt", addr))
+        cfg = FakeSMTP.cfg
+        if addr in cfg.get("codes", {}):
+            return cfg["codes"][addr], b"x"
+        return cfg.get("catch_all_code", 550), b"no such user"
+
+    def rset(self):
+        FakeSMTP.log.append(("rset",))
+        return 250, b"ok"
+
+    def quit(self):
+        FakeSMTP.log.append(("quit",))
+        return 221, b"bye"
+
+
+def probe(founders, **cfg):
+    FakeSMTP.cfg = cfg
+    return probe_domain("acme.com", "mx.acme.com", founders, FakeSMTP)
+
+
+def rcpts():
+    return [e[1] for e in FakeSMTP.log if e[0] == "rcpt"]
+
+
+F2 = [{"id": "f1", "emails": ["a@acme.com", "b@acme.com", "c@acme.com"]}, {"id": "f2", "emails": ["d@acme.com"]}]
+# catch-all: the random probe is accepted, no real candidate is tested
+r = probe(F2, catch_all_code=250)
+assert r["catchAll"] is True and r["founders"] == {} and r["status"] == "ok" and len(rcpts()) == 1
+assert rcpts()[0].endswith("@acme.com") and len(rcpts()[0].split("@")[0]) == 16
+assert FakeSMTP.log[-1] == ("quit",) and ("mail", "") in FakeSMTP.log
+# verified on the 2nd candidate: stops there, the 3rd is never asked; rset + null sender between founders
+r = probe(F2, codes={"b@acme.com": 250, "d@acme.com": 550})
+assert r["catchAll"] is False
+assert r["founders"]["f1"] == [{"email": "a@acme.com", "result": "rejected"}, {"email": "b@acme.com", "result": "accepted"}]
+assert "c@acme.com" not in rcpts() and rcpts()[-1] == "d@acme.com"
+assert [e[0] for e in FakeSMTP.log].count("rset") == 1 and FakeSMTP.log.count(("mail", "")) == 2
+# all rejected
+r = probe(F2)
+assert [x["result"] for x in r["founders"]["f1"]] == ["rejected"] * 3 and r["founders"]["f2"][0]["result"] == "rejected"
+# 4xx is unknown and the next candidate is still tried; 4xx on the catch-all probe tests nothing
+r = probe(F2, codes={"a@acme.com": 450, "b@acme.com": 251})
+assert [x["result"] for x in r["founders"]["f1"]] == ["unknown", "accepted"]
+r = probe(F2, catch_all_code=451)
+assert r["status"] == "ok" and r["catchAll"] is None and r["founders"] == {} and len(rcpts()) == 1
+# blocked: refused connection, 554 greeting, null sender refused, policy answer to the first RCPT
+r = probe(F2, connect=ConnectionRefusedError("refused"))
+assert r["status"] == "blocked" and "refused" in r["message"] and r["founders"] == {}
+r = probe(F2, connect=smtplib.SMTPConnectError(554, b"blocked using zen.spamhaus.org"))
+assert r["status"] == "blocked" and "spamhaus" in r["message"]
+r = probe(F2, mail=(550, b"sender blocked"))
+assert r["status"] == "blocked" and "sender blocked" in r["message"] and rcpts() == []
+r = probe(F2, catch_all_code=554)
+assert r["status"] == "blocked" and len(rcpts()) == 1
+# caps: 4 candidates per founder, 12 RCPTs per connection including the probe
+BIG = [{"id": f"f{i}", "emails": [f"{c}{i}@acme.com" for c in "abcdef"]} for i in range(5)]
+r = probe(BIG)
+assert len(rcpts()) == 12 and all(len(v) <= 4 for v in r["founders"].values())
+assert FakeSMTP.log[-1] == ("quit",) and not any(e[0] == "data" for e in FakeSMTP.log)
+
+# SMTP results feed the guess: verified beats published, catch-all keeps the best, rejected is noted
+rec_ok = {"status": "ok", "catchAll": False, "founders": {"a--meera": [
+    {"email": "meera@acme.com", "result": "rejected"}, {"email": "meera.iyer@acme.com", "result": "accepted"}]}}
+g = make_guess(FS[1], "acme.com", G, None, None, rec_ok)
+assert (g["status"], g["best"]) == ("verified", "meera.iyer@acme.com") and g["candidates"][0]["smtp"] == "accepted"
+assert g["candidates"][1]["smtp"] == "rejected"
+g = make_guess(FS[0], "acme.com", G, pub["a--ravi"], learned, {"status": "ok", "catchAll": True, "founders": {}})
+assert g["status"] == "published"  # published outranks catch-all
+g = make_guess(FS[1], "acme.com", G, None, None, {"status": "ok", "catchAll": True, "founders": {}})
+assert (g["status"], g["best"]) == ("catch-all", "meera@acme.com")
+g = make_guess(FS[1], "acme.com", G, None, None, {"status": "ok", "catchAll": False, "founders": {"a--meera": [{"email": "meera@acme.com", "result": "rejected"}]}})
+assert g["status"] == "guess" and g["evidence"].endswith("rejected every address it was asked about.")
+g = make_guess(FS[1], "acme.com", G, None, None, {"status": "blocked", "catchAll": None, "founders": {}})
+assert g["status"] == "guess"
 
 print("ok")
