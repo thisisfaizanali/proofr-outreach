@@ -15,6 +15,10 @@ import type { EmailGuess, Lexicon, Startup, UserProfile } from './types'
 
 const emails = emailsJson as EmailGuess[]
 
+const startupCount = startupsJson.length
+const founderCount = (startupsJson as Startup[]).reduce((n, s) => n + s.founders.length, 0)
+const REPO = 'https://github.com/thisisfaizanali/proofr-outreach'
+
 type Step = 'background' | 'people' | 'outreach'
 
 const STEPS: { id: Step; label: string }[] = [
@@ -105,6 +109,26 @@ function App() {
             onGoPeople={() => setStep('people')}
           />
         )}
+
+        <footer className="mt-10 border-t border-slate-200 pt-4 text-xs text-slate-500">
+          <p>
+            Data: {startupCount} India-based YC startups and {founderCount} founders from public YC pages. Test mode:
+            every email is addressed to you. Your profile and drafts stay in this browser.
+          </p>
+          <p className="mt-1 space-x-3">
+            <a
+              href={`${REPO}/blob/main/docs/methodology.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-slate-700"
+            >
+              Methodology
+            </a>
+            <a href={REPO} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-700">
+              Source
+            </a>
+          </p>
+        </footer>
       </div>
       {open && (
         <ProfileDrawer
