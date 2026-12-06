@@ -54,6 +54,9 @@ export default function BackgroundStep({ saved, onSave, onClear }: Props) {
   const set = <K extends keyof UserProfile>(k: K, v: UserProfile[K]) =>
     setForm((f) => ({ ...f, [k]: v }))
 
+  const flip = (k: 'interests' | 'roles' | 'cities', v: string) =>
+    setForm((f) => ({ ...f, [k]: toggle(f[k], v) }))
+
   const ingest = (text: string) => {
     const x = extractProfile(text, lexicon)
     const facts =
@@ -226,7 +229,7 @@ export default function BackgroundStep({ saved, onSave, onClear }: Props) {
           <legend className="mb-2 text-sm font-medium text-slate-700">Interests</legend>
           <div className="flex flex-wrap gap-2">
             {topTags.map((t) => (
-              <Chip key={t} label={t} active={form.interests.includes(t)} onToggle={() => set('interests', toggle(form.interests, t))} />
+              <Chip key={t} label={t} active={form.interests.includes(t)} onToggle={() => flip('interests', t)} />
             ))}
           </div>
         </fieldset>
@@ -235,7 +238,7 @@ export default function BackgroundStep({ saved, onSave, onClear }: Props) {
           <legend className="mb-2 text-sm font-medium text-slate-700">Roles you want</legend>
           <div className="flex flex-wrap gap-2">
             {ROLES.map((r) => (
-              <Chip key={r} label={r} active={form.roles.includes(r)} onToggle={() => set('roles', toggle(form.roles, r))} />
+              <Chip key={r} label={r} active={form.roles.includes(r)} onToggle={() => flip('roles', r)} />
             ))}
           </div>
         </fieldset>
@@ -244,7 +247,7 @@ export default function BackgroundStep({ saved, onSave, onClear }: Props) {
           <legend className="mb-2 text-sm font-medium text-slate-700">Cities</legend>
           <div className="flex flex-wrap gap-2">
             {CITIES.map((c) => c.name).map((c) => (
-              <Chip key={c} label={c} active={form.cities.includes(c)} onToggle={() => set('cities', toggle(form.cities, c))} />
+              <Chip key={c} label={c} active={form.cities.includes(c)} onToggle={() => flip('cities', c)} />
             ))}
           </div>
         </fieldset>
