@@ -1,0 +1,743 @@
+[
+  {
+    "id": "cardboard",
+    "name": "Cardboard",
+    "website": "https://cardboard.ai",
+    "domain": "cardboard.ai",
+    "oneLiner": "AI video editor (raw footage into finished videos)",
+    "description": "Cardboard (cardboard.ai) is an AI video editor that turns raw footage into finished videos, from social clips and highlight reels to product demos, launch videos and event recaps. Describe the video you want, and Cardboard turns your clips, photos, recordings or a link into an edit you can watch, change and export, in the browser, in the Mac app, or right inside ChatGPT and Claude. It pulls out the best moments, removes pauses and filler words, adds captions, titles, music and B-roll, and reframes for Reels, Shorts and TikTok. It’s built for marketing teams, founders and creators who need video every week without learning a timeline.\r\n\r\nSay what you need, like “three 30-second ad variants” or “a customer testimonial from these interviews”, and Cardboard’s AI agent, Director, builds a first cut in minutes. You refine it by chatting or on a full timeline, with your team. Cardboard edits the footage you already have. Unlike AI video generators such as Runway or Sora, it doesn’t create new video from a text prompt.\r\n\r\n- Recreate the style of a reference video with your own footage.\r\n- Make motion graphics from a prompt, from animated titles to 3D scenes like a spinning product shot.\r\n- Cut to the beat, with match cuts, transitions and effects synced to the music.\r\n- 80+ ready-made recipes (templates) for videos like launch videos, product showcases, podcast clips, webinar highlights, and testimonials.\r\n- Export the finished video, or hand the timeline off to Premiere Pro or DaVinci Resolve.\r\n\r\nWhy now: AI models can finally understand video, and WebGPU makes a professional editor possible in a browser tab. Most AI video tools are either an old editor with AI bolted on, or an agent with no real editor behind it. Cardboard is built to be both.\r\n\r\nTeam: Saksham Aggarwal (CEO) and Ishan Sharma (CTO) have been friends for 15 years, since school. Saksham studied computer science at BITS Pilani, was co-founder and CTO of Iterate AI (backed by Entrepreneur First), and worked in growth at Sequoia-backed Flint. Ishan spent nearly five years building performance-critical browser apps at HackerRank (YC S11), and at 14 built Hotspoter, a Windows app with over 5 million downloads.\r\n\r\nTogether, they are unusually suited to build the editor core others avoid.\r\n\r\nVideo is becoming the default distribution channel, and the team that iterates fastest compounds attention. Cardboard becomes the default workspace for video production, the way Canva/Figma became the workspace for design - because it’s collaborative, fast, and does the tedious parts for you.\r\n\r\n(formerly usecardboard.com or cardboard.sh)",
+    "industry": "B2B",
+    "tags": [],
+    "city": "Bengaluru, KA, India",
+    "batch": "Winter 2026",
+    "teamSize": 8,
+    "hiring": {
+      "role": "Fullstack Engineer",
+      "location": "Bengaluru",
+      "experience": "Any (new grads ok)",
+      "postingAge": "2 months",
+      "listedRoles": 5
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/cardboard/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/cardboard",
+    "founders": [
+      {
+        "id": "cardboard--saksham-aggarwal",
+        "name": "Saksham Aggarwal",
+        "title": "Founder/CEO",
+        "bio": "Saksham Aggarwal is the founder of Cardboard (W26). He studied CS at BITS Pilani and previously built AI products at Iterate AI (EF-backed startup). \n\nHe has published at ACL and has spoken internationally on AI evaluations. He was the first engineer at PYOR (backed by Coinbase and Castle Island) and worked in growth at Sequoia-backed Flint.",
+        "linkedin": "https://linkedin.com/in/sakshamagg27",
+        "education": [
+          "BITS Pilani"
+        ],
+        "pastCompanies": [
+          "Coinbase"
+        ],
+        "source": "https://www.ycombinator.com/companies/cardboard"
+      },
+      {
+        "id": "cardboard--ishan-sharma",
+        "name": "Ishan Sharma",
+        "title": "Founder/CTO",
+        "bio": "Ishan Sharma is the founder of Cardboard (W26). He is a full-stack engineer with deep experience in high-performance web systems, creative tooling, and applied AI.\n\nPreviously, he spent ~4.5 years at HackerRank (S11), where he led multiple 0→1 products used by millions.\n\nHe started programming in 6th grade and built a Windows app in school that crossed 5.7M+ downloads and was featured on CNET and Softonic",
+        "linkedin": "https://www.linkedin.com/in/ishandeveloper",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/cardboard"
+      }
+    ]
+  },
+  {
+    "id": "clickpe",
+    "name": "ClickPe",
+    "website": "https://clickpe.ai/",
+    "domain": "clickpe.ai",
+    "oneLiner": "Finance on a Click",
+    "description": "Small shop owners earn daily unlike salaried people but when it comes to loan repayment both are asked to pay monthly. For these shop owners it is difficult to calculate how much to save daily so that they will have the required installment amount at the end of the month and also at the time of repayment they have a big hole in their working capital.\r\n\r\nTherefore, when you earn daily why not pay daily and get away from the stress of huge one-time installments. \r\n\r\nEvery day a small amount of $X is deducted from your digital wallet which is on the auto-debit mandate and you don't need to worry about keeping your balance of $XXXX. You never default and also good credit scores are created.",
+    "industry": "Fintech",
+    "tags": [
+      "Fintech",
+      "Marketplace",
+      "B2B"
+    ],
+    "city": "Surat, GJ, India",
+    "batch": "Winter 2023",
+    "teamSize": 2,
+    "hiring": {
+      "role": "Backend Engineer Full Time",
+      "location": "Bengaluru, KA, IN / Bengaluru, Karnataka, IN",
+      "experience": "Any (new grads ok)",
+      "postingAge": "about 2 years",
+      "listedRoles": 2
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/clickpe/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/clickpe",
+    "founders": [
+      {
+        "id": "clickpe--shashwat-shrikhande",
+        "name": "Shashwat Shrikhande",
+        "title": "Founder",
+        "bio": "I enjoy working on problems related to the lending tech industry and want to help reduce the credit gap in the Indian economy.\n\nI graduated from IIT Kharagpur in 2021 and then worked at ICICI bank & Lenskart.com before starting up DailyPe.\n\nI am an ardent Chelsea football club fan, DM me anytime to discuss football 😁😎",
+        "linkedin": "https://www.linkedin.com/in/shashwat-shrikhande",
+        "education": [
+          "IIT Kharagpur"
+        ],
+        "pastCompanies": [
+          "Lenskart"
+        ],
+        "source": "https://www.ycombinator.com/companies/clickpe"
+      },
+      {
+        "id": "clickpe--saurabh-gupta",
+        "name": "Saurabh Gupta",
+        "title": "Founder",
+        "bio": "Co-Founder of DailyPe. I have 2 years of experience building products in the lending tech domain at FinBox. I have created products such as Device Connect and Bank statement analyzer to evaluate New to Credit customers. During my college, I opened a glass bottle recycling factory.",
+        "linkedin": "https://www.linkedin.com/in/saurabh-gupta2104",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/clickpe"
+      }
+    ]
+  },
+  {
+    "id": "clinikally",
+    "name": "Clinikally",
+    "website": "https://www.clinikally.com/",
+    "domain": "clinikally.com",
+    "oneLiner": "India's Telemedicine Platform & Online Pharmacy for Dermatology Care",
+    "description": "India's leading digital health destination for Dermatology, Nutrition & Wellness. A multi-condition health platform providing Telehealth, AI-powered treatment plans, and Rx-grade products. Our virtual care is entirely science-based and personalized to each patient, based on prescription history, medical parameters, family history, lifestyle, surroundings and preexisting health issues.",
+    "industry": "Healthcare",
+    "tags": [
+      "Consumer Health Services",
+      "Telehealth",
+      "Consumer",
+      "Digital Health",
+      "E-commerce"
+    ],
+    "city": "Gurugram, HR, India",
+    "batch": "Summer 2022",
+    "teamSize": 125,
+    "hiring": {
+      "role": "Brand Manager",
+      "location": "Gurugram, HR, IN / Gurugram, Haryana, IN",
+      "experience": "6+ years",
+      "postingAge": "4 days",
+      "listedRoles": 26
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/clinikally/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/clinikally",
+    "founders": [
+      {
+        "id": "clinikally--arjun-soin",
+        "name": "Arjun Soin",
+        "title": "Founder",
+        "bio": "Previously, Arjun worked in Data Engineering & AI Research at Amazon, Microsoft Healthcare & Curai Health. Later, he was a Founding Member of Web3 infrastructure project GetSafle. \n\nArjun is a Stanford Grad, where he was a Graduate Researcher at the Center for Artificial Intelligence in Medical Imaging (AIMI) focused on building digital health tools for Radiology & Dermatology imaging use cases.",
+        "linkedin": "https://www.linkedin.com/in/arjun-soin-97a568114/",
+        "education": [
+          "Stanford"
+        ],
+        "pastCompanies": [
+          "Microsoft",
+          "Amazon"
+        ],
+        "source": "https://www.ycombinator.com/companies/clinikally"
+      }
+    ]
+  },
+  {
+    "id": "coulomb-ai",
+    "name": "Coulomb AI",
+    "website": "https://coulomb.ai/",
+    "domain": "coulomb.ai",
+    "oneLiner": "Battery Observability Platform for Electric Vehicles",
+    "description": "At Coulomb AI, we envision a future powered by the seamless integration of AI and battery technologies, creating a powerful synergy to combat climate change. We build category-leading software that can significantly improve battery lifespan and performance by employing advanced predictive analytics, real-time monitoring, and adaptive battery management algorithms. \r\n\r\n",
+    "industry": "B2B",
+    "tags": [
+      "Climate",
+      "Electric Vehicles",
+      "AI"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Summer 2021",
+    "teamSize": 10,
+    "hiring": {
+      "role": "Senior Frontend Developer - Analytics Platform",
+      "location": "Bangalore",
+      "experience": "6+ years",
+      "postingAge": "11 months",
+      "listedRoles": 8
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/coulomb-ai/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/coulomb-ai",
+    "founders": [
+      {
+        "id": "coulomb-ai--khushboo-shrivastava",
+        "name": "Khushboo Shrivastava",
+        "title": "Founder",
+        "bio": "Khushboo is currently the CEO of Coulomb AI. She is an award-winning Data Scientist with over 6 years of experience in automotive enterprise products development such as car-sharing Platforms and Fleet Management Software.",
+        "linkedin": "https://www.linkedin.com/in/khushboo-shrivastava-18575aa7/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/coulomb-ai"
+      },
+      {
+        "id": "coulomb-ai--santanu-mondal",
+        "name": "Santanu Mondal",
+        "title": "Founder",
+        "bio": "Santanu is the Co Founder and CTO of Coulomb. He has extensive experience of working as a product lead in Electric vehicles, Battery Management and charging systems. He has spent 6 years working on Automobiles  at General Motors. He graduated in Mechanical Engineering from IIT Bombay, India.",
+        "linkedin": "https://www.linkedin.com/in/santanumondal/",
+        "education": [
+          "IIT Bombay"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/coulomb-ai"
+      }
+    ]
+  },
+  {
+    "id": "gosats",
+    "name": "GoSats",
+    "website": "https://gosats.io",
+    "domain": "gosats.io",
+    "oneLiner": "GoSats helps you earn free bitcoin when you shop in India.",
+    "description": "GoSats is a bitcoin rewards app. We help people accumulate free bitcoin as cashbacks and rewards every time they shop in India.",
+    "industry": "Fintech",
+    "tags": [
+      "Fintech",
+      "India",
+      "Investing",
+      "Consumer Finance"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Winter 2022",
+    "teamSize": 26,
+    "hiring": {
+      "role": "Head of Revenue & Monetisation",
+      "location": "Bengaluru, KA, IN / Bengaluru, Karnataka, IN / IN",
+      "experience": "6+ years",
+      "postingAge": "3 months",
+      "listedRoles": 9
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/gosats/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/gosats",
+    "founders": [
+      {
+        "id": "gosats--mohammed-roshan",
+        "name": "Mohammed Roshan",
+        "title": "Founder",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/mohammed-roshan-25391a43/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/gosats"
+      },
+      {
+        "id": "gosats--roshni-aslam",
+        "name": "Roshni Aslam",
+        "title": "Founder",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/roshni-aslam-b46a88130/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/gosats"
+      }
+    ]
+  },
+  {
+    "id": "infer",
+    "name": "Infer",
+    "website": "https://www.infer.so/",
+    "domain": "infer.so",
+    "oneLiner": "Operating system for insurance agencies",
+    "description": null,
+    "industry": "B2B",
+    "tags": [],
+    "city": "Bengaluru, KA, India",
+    "batch": "Summer 2021",
+    "teamSize": 9,
+    "hiring": {
+      "role": "Applied AI Engineer",
+      "location": "Bengaluru, KA, IN / Bengaluru, Karnataka, IN",
+      "experience": "3+ years",
+      "postingAge": "6 months",
+      "listedRoles": 4
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/infer/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/infer",
+    "founders": [
+      {
+        "id": "infer--urvin-soneta",
+        "name": "Urvin Soneta",
+        "title": "Founder",
+        "bio": "hiring for engineering and product roles",
+        "linkedin": "https://www.linkedin.com/in/urvinsoneta/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/infer"
+      },
+      {
+        "id": "infer--suneel-matham",
+        "name": "Suneel Matham",
+        "title": "Founder",
+        "bio": "Alum of IIT Madras and Plaksha AI fellowship.\nHappy to talk about applications of deep learning and language models for retrieval.",
+        "linkedin": "https://www.linkedin.com/in/suneel-matham/",
+        "education": [
+          "IIT Madras"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/infer"
+      },
+      {
+        "id": "infer--vaibhav-saxena",
+        "name": "Vaibhav Saxena",
+        "title": "Founder",
+        "bio": "Previously AI Researcher at Purdue University",
+        "linkedin": "https://www.linkedin.com/in/vaib93/",
+        "education": [
+          "Purdue"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/infer"
+      }
+    ]
+  },
+  {
+    "id": "infinity",
+    "name": "Infinity",
+    "website": "https://www.infinityapp.in/",
+    "domain": "infinityapp.in",
+    "oneLiner": "Business banking for cross-border SMBs & Startups",
+    "description": "Infinity is a banking and payments platform for cross-border businesses in India. We help our customers make cross-border payments that are 70% cheaper than traditional methods and earn income on idle cash by investing in government securities.",
+    "industry": "Fintech",
+    "tags": [
+      "Fintech",
+      "Payments",
+      "B2B",
+      "Investing",
+      "International"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Winter 2024",
+    "teamSize": 15,
+    "hiring": {
+      "role": "Software Engineer - Backend",
+      "location": "Bengaluru, KA, IN / Bengaluru, Karnataka, IN",
+      "experience": "1+ years",
+      "postingAge": "over 1 year",
+      "listedRoles": 1
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/infinity/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/infinity",
+    "founders": [
+      {
+        "id": "infinity--sourav-choraria",
+        "name": "Sourav Choraria",
+        "title": "Founder/CEO",
+        "bio": "Sourav is the founder & CEO of Infinity, a business banking platform for cross-border SMBs. Prior to Infinity, Sourav co-founded ClinMD(2016), healthcare data analytics company. Sourav was former head of growth at Paytm Money, India's largest wealth management platform and scaled it to 20 million MAU. He also launched India's first FD-backed secured credit card and scaled it to 100,000 users in 1 year.",
+        "linkedin": "https://linkedin.com/in/sourav-choraria-9b389776",
+        "education": [],
+        "pastCompanies": [
+          "Paytm"
+        ],
+        "source": "https://www.ycombinator.com/companies/infinity"
+      },
+      {
+        "id": "infinity--sidharth-choraria",
+        "name": "Sidharth Choraria",
+        "title": "Founder/CTO",
+        "bio": "Was previously an Amazon engineer and PM working on Appstore. Launched Amazon Appstore  IAP module (equivalent to Google Billing Library) used by app developers to monetise digital goods. Developed an instant electronic payment system to pay out app developers across 135 countries. Founding engineer of Paytm Travel & Platform Engineer at MakeMyTrip,developing systems to handle 100M daily requests. CS grad from Birla Institute of Technology & MBA in Finance from Indian School of Business.",
+        "linkedin": "https://www.linkedin.com/in/sidharth-choraria-25411b65/details/experience/",
+        "education": [
+          "ISB"
+        ],
+        "pastCompanies": [
+          "Paytm",
+          "Google",
+          "Amazon",
+          "MakeMyTrip"
+        ],
+        "source": "https://www.ycombinator.com/companies/infinity"
+      }
+    ]
+  },
+  {
+    "id": "kalam-labs",
+    "name": "Kalam Labs",
+    "website": "http://www.kalamlabs.in",
+    "domain": "kalamlabs.in",
+    "oneLiner": "Autonomous Stratospheric UAVs",
+    "description": "Kalam Labs has developed autonomous spaceplanes, capable of flying from 100,000+ ft altitude to conduct upper atmospheric sensing, currently limited to non-maneuverable balloons and expensive satellites.\r\nWe are one of the world's highest flying UAVs, and have $330 Mn+ contracts from global goverments to deploy the autonomous spaceplanes and replace traditional satellites and ground-borne UAVs",
+    "industry": "Industrials",
+    "tags": [
+      "Hard Tech",
+      "Hardware",
+      "Drones",
+      "Aerospace",
+      "AI"
+    ],
+    "city": "India",
+    "batch": "Summer 2021",
+    "teamSize": 10,
+    "hiring": {
+      "role": "PCB Designer",
+      "location": "Lucknow, UP, IN",
+      "experience": "Any (new grads ok)",
+      "postingAge": "over 1 year",
+      "listedRoles": 2
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/kalam-labs/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/kalam-labs",
+    "founders": [
+      {
+        "id": "kalam-labs--ahmad-faraaz",
+        "name": "Ahmad Faraaz",
+        "title": "Founder",
+        "bio": "Building ambitious space missions",
+        "linkedin": "https://www.linkedin.com/feed/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/kalam-labs"
+      },
+      {
+        "id": "kalam-labs--sashakt-tripathi",
+        "name": "Sashakt Tripathi",
+        "title": "Founder",
+        "bio": "Hard Tech ❤️",
+        "linkedin": "https://www.linkedin.com/in/sashakt-tripathi",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/kalam-labs"
+      },
+      {
+        "id": "kalam-labs--harshit-awasthi",
+        "name": "Harshit Awasthi",
+        "title": "Founder",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/harshit016/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/kalam-labs"
+      }
+    ]
+  },
+  {
+    "id": "lab0",
+    "name": "Lab0",
+    "website": "https://lab0.ai",
+    "domain": "lab0.ai",
+    "oneLiner": "Agent harness for ERP implementations",
+    "description": "Enterprise software implementation is broken,  and it has been for decades. \r\nEvery rollout, whether it's a traditional ERP or a new AI system, requires months of manual integration, configuration, and tuning done by armies of system integrators and forward-deployed engineers. \r\nLab0 builds agentic systems that automate this layer, compressing months-long implementations into weeks.",
+    "industry": "B2B",
+    "tags": [
+      "SaaS",
+      "B2B",
+      "Enterprise",
+      "AI"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Spring 2026",
+    "teamSize": 10,
+    "hiring": {
+      "role": "Founding GTM (AI-native)",
+      "location": "Bengaluru, KA, IN",
+      "experience": "1+ years",
+      "postingAge": "25 days",
+      "listedRoles": 4
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/lab0/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/lab0",
+    "founders": [
+      {
+        "id": "lab0--onkar-borade",
+        "name": "Onkar Borade",
+        "title": "Founder/CEO",
+        "bio": "Lab0 | IITB CSE | \nRebuilding the services industry through a Productized Approach",
+        "linkedin": "https://www.linkedin.com/in/onkar-borade/",
+        "education": [
+          "IIT Bombay"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/lab0"
+      },
+      {
+        "id": "lab0--lakshya-gupta",
+        "name": "Lakshya Gupta",
+        "title": "Founder/CTO",
+        "bio": "Co-founder & CTO at Lab0 (YC P26), building the agent harness for ERP implementations. We work with Fortune 500 companies and Big Four firms.\n\nPreviously a founding engineer at Emergent (YC S24), leading integrations, evals, and deployments. IIT Bombay CS.\n\nHiring MTS and FDEs who want to build reliable agents and go deep into ERP internals and finance workflows.",
+        "linkedin": "https://www.linkedin.com/in/lakshya-gupta-0030771ba/",
+        "education": [
+          "IIT Bombay"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/lab0"
+      },
+      {
+        "id": "lab0--sujay-srivastava",
+        "name": "Sujay Srivastava",
+        "title": "Founder",
+        "bio": "Striving towards 0-day Enterprise software Implementation with Lab0 (YC P26)\nIIT Madras Quantum Computing grad",
+        "linkedin": "https://www.linkedin.com/in/sujaysriv/",
+        "education": [
+          "IIT Madras"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/lab0"
+      }
+    ]
+  },
+  {
+    "id": "landeed",
+    "name": "Landeed",
+    "website": "https://www.landeed.com/",
+    "domain": "landeed.com",
+    "oneLiner": "Landeed is India’s digital infrastructure for property intelligence,…",
+    "description": "Landeed is the AI-native digital infrastructure for property intelligence, verification, and transactions in India. We provide read/write rails that transform fragmented property and regulatory systems into continuously verified, machine-interpretable state. Powered by Terra, our proprietary property intelligence engine, Landeed converts messy, multi-source records into structured, queryable knowledge that supports legal-grade due diligence, collateral verification, title search, transfers, and property payments. With coverage across 24 states, enterprises go live nationally from day one. We are trusted by Fortune India 500 companies across BFSI, real estate, and retail.\r\n\r\nLandeed is the blue tick for property.",
+    "industry": "Fintech",
+    "tags": [
+      "Documents",
+      "Fintech",
+      "Legal",
+      "Proptech",
+      "AI"
+    ],
+    "city": "Hyderabad, Telangana, India",
+    "batch": "Summer 2022",
+    "teamSize": 35,
+    "hiring": {
+      "role": "Valuation Lead",
+      "location": "Hyderabad, TS, IN / Hyderabad, Telangana, IN",
+      "experience": "3+ years",
+      "postingAge": "12 days",
+      "listedRoles": 25
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/landeed/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/landeed",
+    "founders": [
+      {
+        "id": "landeed--sanjay-mandava",
+        "name": "Sanjay Mandava",
+        "title": "Founder",
+        "bio": "2x YC founder. First time with GoLorry and now Landeed. Before startups, I worked as proprietary trader/investment analyst at Knight Vinke (Activist Hedge Fund) and as a real estate developer. Currently, I am CEO and Founder of Landeed with focus on building India's (later for the developing world) fastest and most comprehensive property title search engine.",
+        "linkedin": "https://www.linkedin.com/pub/sanjay-mandava/24/6aa/206",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/landeed"
+      },
+      {
+        "id": "landeed--j-richards",
+        "name": "J Richards",
+        "title": "Founder",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/jonathan-richards-26259bb6/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/landeed"
+      }
+    ]
+  },
+  {
+    "id": "optifye-ai",
+    "name": "Optifye.ai",
+    "website": "https://www.optifye.ai",
+    "domain": "optifye.ai",
+    "oneLiner": "AI cameras for workforce monitoring ",
+    "description": "Optifye deploys AI cameras in factories to monitor operator productivity & SOP adherence in real-time.\r\n\r\nWe work with 5 out of the 10 largest autocomponent manufacturers in India! ",
+    "industry": "B2B",
+    "tags": [
+      "Hard Tech",
+      "Computer Vision",
+      "Manufacturing"
+    ],
+    "city": "New Delhi, DL, India",
+    "batch": "Winter 2025",
+    "teamSize": 12,
+    "hiring": {
+      "role": "Founding Engineer - AI/ML",
+      "location": "Gurugram, HR, IN / Gurugram, Haryana, IN",
+      "experience": "Any (new grads ok)",
+      "postingAge": "over 1 year",
+      "listedRoles": 2
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/optifye-ai/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/optifye-ai",
+    "founders": [
+      {
+        "id": "optifye-ai--vivaan-baid",
+        "name": "Vivaan Baid",
+        "title": "Founder/CEO",
+        "bio": "I studied computer science & psychology at Duke. My family has been running a manufacturing company since before I was born. I've been around assembly lines for as long as I can remember.\n\nAt Optifye, I am using my expertise in computer vision to enable supervisors to solve shop-floor inefficiencies in real-time.",
+        "linkedin": "https://www.linkedin.com/in/vivaan-baid-119415177/",
+        "education": [
+          "Duke"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/optifye-ai"
+      },
+      {
+        "id": "optifye-ai--kushal-mohta",
+        "name": "Kushal Mohta",
+        "title": "Founder",
+        "bio": "Building Optifye.ai. Previously built a system to boost efficiency by 105% of semi-automated lines at an automobile gears manufacturing company. My family also runs several manufacturing plants in various industries, which has given me unrestricted access to assembly lines since I was 15.\n\n Studied for a B.S.E in Electrical and Computer Engineering and B.S. in Computer Science at Duke University.",
+        "linkedin": "https://www.linkedin.com/in/kushal-mohta-6926931b4/",
+        "education": [
+          "Duke"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/optifye-ai"
+      }
+    ]
+  },
+  {
+    "id": "primevault",
+    "name": "PrimeVault",
+    "website": "https://www.primevault.com",
+    "domain": "primevault.com",
+    "oneLiner": "Infrastructure powering stablecoin and digital finance",
+    "description": "PrimeVault is the all-in-one digital asset and stablecoin platform for enterprises and financial institutions. Built for modern finance, PrimeVault combines secure wallets, programmable treasury, compliance, and market access in one seamless solution. \r\n\r\nWith robust security and modular infrastructure, PrimeVault empowers institutions to issue, manage, and move digital assets at scale.\r\n\r\nDiscover how we makes digital asset finance simple at primevault.com.",
+    "industry": "Fintech",
+    "tags": [
+      "Fintech",
+      "Crypto / Web3",
+      "Payments",
+      "B2B",
+      "Infrastructure"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Summer 2022",
+    "teamSize": 11,
+    "hiring": {
+      "role": "Marketing & Growth Lead",
+      "location": "Bengaluru, KA, IN / Bengaluru, Karnataka, IN / Dubai, Dubai, AE",
+      "experience": "3+ years",
+      "postingAge": "about 1 year",
+      "listedRoles": 2
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/primevault/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/primevault",
+    "founders": [
+      {
+        "id": "primevault--prashant-upadhyay",
+        "name": "Prashant Upadhyay",
+        "title": "Founder",
+        "bio": "Co-founder @ PrimeVault - turnkey technology platform for enterprises and financial institutions to launch and scale their digital assets use case: stablecoin-powered payments and issuance, RWA tokenization, crypto trading / brokerage and more. Formerly, first PM @ Rippling (YC W17) building and scaling payroll, payments, compliance, risk and accounting products. Math, payments and travel nerd.",
+        "linkedin": "https://www.linkedin.com/in/prashant-upadhyay/",
+        "education": [],
+        "pastCompanies": [
+          "Rippling"
+        ],
+        "source": "https://www.ycombinator.com/companies/primevault"
+      },
+      {
+        "id": "primevault--vivek-kumar",
+        "name": "Vivek Kumar",
+        "title": "Founder",
+        "bio": "Co-founder @ PrimeVault,\nFormer Tech lead at Rippling",
+        "linkedin": "https://www.linkedin.com/in/vivek-kumar-578013119/",
+        "education": [],
+        "pastCompanies": [
+          "Rippling"
+        ],
+        "source": "https://www.ycombinator.com/companies/primevault"
+      }
+    ]
+  },
+  {
+    "id": "superkalam",
+    "name": "SuperKalam",
+    "website": "https://superkalam.com",
+    "domain": "superkalam.com",
+    "oneLiner": "AI-Powered Super Mentor for Test Prep",
+    "description": "Every student deserve personal attention. With AI, we can infinitely scale personalised learning experience at scale to every student. That's what we are building at SuperKalam.\r\n\r\n",
+    "industry": "Education",
+    "tags": [
+      "AI-Enhanced Learning",
+      "Education",
+      "Edtech",
+      "AI"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Winter 2023",
+    "teamSize": 20,
+    "hiring": {
+      "role": "Founding Product Manager",
+      "location": "Bengaluru, Karnataka, IN",
+      "experience": "Any (new grads ok)",
+      "postingAge": "7 months",
+      "listedRoles": 10
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/superkalam/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/superkalam",
+    "founders": [
+      {
+        "id": "superkalam--vimal-singh-rathore",
+        "name": "Vimal Singh Rathore",
+        "title": "Founder",
+        "bio": "Founder & CEO, SuperKalam,\npreviously bootstrapped coursavy to a multi-million exit,\nfounding team member & growth leader at unacademy,",
+        "linkedin": "https://www.linkedin.com/in/vimalsinghrathore",
+        "education": [],
+        "pastCompanies": [
+          "Unacademy"
+        ],
+        "source": "https://www.ycombinator.com/companies/superkalam"
+      },
+      {
+        "id": "superkalam--aseem-gupta",
+        "name": "Aseem Gupta",
+        "title": "Founder/CTO",
+        "bio": "Founder & CTO at SuperKalam,\npreviously in early engineering team at razorpay,\nhave built consumer products grossing $3B+ in transaction volume",
+        "linkedin": "https://www.linkedin.com/in/-aseemgupta/",
+        "education": [],
+        "pastCompanies": [
+          "Razorpay"
+        ],
+        "source": "https://www.ycombinator.com/companies/superkalam"
+      }
+    ]
+  },
+  {
+    "id": "xpay",
+    "name": "xPay",
+    "website": "https://www.xpaycheckout.com/",
+    "domain": "xpaycheckout.com",
+    "oneLiner": "International Billing Ops, Sales Tax and Payments for SaaS businesses",
+    "description": "We're building a commerce solution for SaaS companies globally that have overseas customers. We especially help them with streamlining billing operations like invoicing and reconciliation, managing foreign sales tax and accepting payments.  We abstract out the complexities of compliance, remittance and integration for these merchants by running all that machinery in the background. ",
+    "industry": "Fintech",
+    "tags": [],
+    "city": "Bengaluru, KA, India",
+    "batch": "Winter 2024",
+    "teamSize": 3,
+    "hiring": {
+      "role": "Founding Sales lead",
+      "location": "Bengaluru, KA, IN / Bengaluru, Karnataka, IN",
+      "experience": "3+ years",
+      "postingAge": "6 months",
+      "listedRoles": 1
+    },
+    "jobsUrl": "https://www.ycombinator.com/companies/xpay/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/xpay",
+    "founders": [
+      {
+        "id": "xpay--aniket-gupta",
+        "name": "Aniket Gupta",
+        "title": "Founder/CEO",
+        "bio": "Founder of xPay - An international payment acceptance solution. In the past, I've started DisruptX Labs, a globally acclaimed dev studio and ingig, an online live streaming platform for musicians. Been running startups for 3 years and probably will for a lifetime more.",
+        "linkedin": "https://linkedin.com/in/theaniketg",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/xpay"
+      },
+      {
+        "id": "xpay--rakshit-bansal",
+        "name": "Rakshit Bansal",
+        "title": "Founder",
+        "bio": "Founder of xPay - An international payment acceptance solution. Been building products for the last 7 years. Have led tech teams at multiple startups namely Observe.AI & Flipkart.",
+        "linkedin": "https://linkedin.com/in/rakshitbansal",
+        "education": [],
+        "pastCompanies": [
+          "Flipkart"
+        ],
+        "source": "https://www.ycombinator.com/companies/xpay"
+      }
+    ]
+  }
+]

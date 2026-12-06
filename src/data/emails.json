@@ -1,0 +1,1142 @@
+[
+  {
+    "founderId": "cardboard--saksham-aggarwal",
+    "domain": "cardboard.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "saksham@cardboard.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "saksham.aggarwal@cardboard.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "sakshamaggarwal@cardboard.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "saggarwal@cardboard.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "s.aggarwal@cardboard.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "saksham_aggarwal@cardboard.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "aggarwal@cardboard.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "saksham@cardboard.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "cardboard--ishan-sharma",
+    "domain": "cardboard.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "ishan@cardboard.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "ishan.sharma@cardboard.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "ishansharma@cardboard.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "isharma@cardboard.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "i.sharma@cardboard.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "ishan_sharma@cardboard.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "sharma@cardboard.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "ishan@cardboard.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "clickpe--shashwat-shrikhande",
+    "domain": "clickpe.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "shashwat@clickpe.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "shashwat.shrikhande@clickpe.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "shashwatshrikhande@clickpe.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "sshrikhande@clickpe.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "s.shrikhande@clickpe.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "shashwat_shrikhande@clickpe.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "shrikhande@clickpe.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "shashwat@clickpe.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "clickpe--saurabh-gupta",
+    "domain": "clickpe.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "saurabh@clickpe.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "saurabh.gupta@clickpe.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "saurabhgupta@clickpe.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "sgupta@clickpe.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "s.gupta@clickpe.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "saurabh_gupta@clickpe.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "gupta@clickpe.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "saurabh@clickpe.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "clinikally--arjun-soin",
+    "domain": "clinikally.com",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "arjun@clinikally.com",
+        "pattern": "first"
+      },
+      {
+        "email": "arjun.soin@clinikally.com",
+        "pattern": "first.last"
+      },
+      {
+        "email": "arjunsoin@clinikally.com",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "asoin@clinikally.com",
+        "pattern": "flast"
+      },
+      {
+        "email": "a.soin@clinikally.com",
+        "pattern": "f.last"
+      },
+      {
+        "email": "arjun_soin@clinikally.com",
+        "pattern": "first_last"
+      },
+      {
+        "email": "soin@clinikally.com",
+        "pattern": "last"
+      }
+    ],
+    "best": "arjun@clinikally.com",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "coulomb-ai--khushboo-shrivastava",
+    "domain": "coulomb.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "khushboo@coulomb.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "khushboo.shrivastava@coulomb.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "khushbooshrivastava@coulomb.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "kshrivastava@coulomb.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "k.shrivastava@coulomb.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "khushboo_shrivastava@coulomb.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "shrivastava@coulomb.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "khushboo@coulomb.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "coulomb-ai--santanu-mondal",
+    "domain": "coulomb.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "santanu@coulomb.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "santanu.mondal@coulomb.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "santanumondal@coulomb.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "smondal@coulomb.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "s.mondal@coulomb.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "santanu_mondal@coulomb.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "mondal@coulomb.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "santanu@coulomb.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "gosats--mohammed-roshan",
+    "domain": "gosats.io",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "mohammed@gosats.io",
+        "pattern": "first"
+      },
+      {
+        "email": "mohammed.roshan@gosats.io",
+        "pattern": "first.last"
+      },
+      {
+        "email": "mohammedroshan@gosats.io",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "mroshan@gosats.io",
+        "pattern": "flast"
+      },
+      {
+        "email": "m.roshan@gosats.io",
+        "pattern": "f.last"
+      },
+      {
+        "email": "mohammed_roshan@gosats.io",
+        "pattern": "first_last"
+      },
+      {
+        "email": "roshan@gosats.io",
+        "pattern": "last"
+      }
+    ],
+    "best": "mohammed@gosats.io",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "gosats--roshni-aslam",
+    "domain": "gosats.io",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "roshni@gosats.io",
+        "pattern": "first"
+      },
+      {
+        "email": "roshni.aslam@gosats.io",
+        "pattern": "first.last"
+      },
+      {
+        "email": "roshniaslam@gosats.io",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "raslam@gosats.io",
+        "pattern": "flast"
+      },
+      {
+        "email": "r.aslam@gosats.io",
+        "pattern": "f.last"
+      },
+      {
+        "email": "roshni_aslam@gosats.io",
+        "pattern": "first_last"
+      },
+      {
+        "email": "aslam@gosats.io",
+        "pattern": "last"
+      }
+    ],
+    "best": "roshni@gosats.io",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "infer--urvin-soneta",
+    "domain": "infer.so",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "urvin@infer.so",
+        "pattern": "first"
+      },
+      {
+        "email": "urvin.soneta@infer.so",
+        "pattern": "first.last"
+      },
+      {
+        "email": "urvinsoneta@infer.so",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "usoneta@infer.so",
+        "pattern": "flast"
+      },
+      {
+        "email": "u.soneta@infer.so",
+        "pattern": "f.last"
+      },
+      {
+        "email": "urvin_soneta@infer.so",
+        "pattern": "first_last"
+      },
+      {
+        "email": "soneta@infer.so",
+        "pattern": "last"
+      }
+    ],
+    "best": "urvin@infer.so",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "infer--suneel-matham",
+    "domain": "infer.so",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "suneel@infer.so",
+        "pattern": "first"
+      },
+      {
+        "email": "suneel.matham@infer.so",
+        "pattern": "first.last"
+      },
+      {
+        "email": "suneelmatham@infer.so",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "smatham@infer.so",
+        "pattern": "flast"
+      },
+      {
+        "email": "s.matham@infer.so",
+        "pattern": "f.last"
+      },
+      {
+        "email": "suneel_matham@infer.so",
+        "pattern": "first_last"
+      },
+      {
+        "email": "matham@infer.so",
+        "pattern": "last"
+      }
+    ],
+    "best": "suneel@infer.so",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "infer--vaibhav-saxena",
+    "domain": "infer.so",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "vaibhav@infer.so",
+        "pattern": "first"
+      },
+      {
+        "email": "vaibhav.saxena@infer.so",
+        "pattern": "first.last"
+      },
+      {
+        "email": "vaibhavsaxena@infer.so",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "vsaxena@infer.so",
+        "pattern": "flast"
+      },
+      {
+        "email": "v.saxena@infer.so",
+        "pattern": "f.last"
+      },
+      {
+        "email": "vaibhav_saxena@infer.so",
+        "pattern": "first_last"
+      },
+      {
+        "email": "saxena@infer.so",
+        "pattern": "last"
+      }
+    ],
+    "best": "vaibhav@infer.so",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "infinity--sourav-choraria",
+    "domain": "infinityapp.in",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "sourav@infinityapp.in",
+        "pattern": "first"
+      },
+      {
+        "email": "sourav.choraria@infinityapp.in",
+        "pattern": "first.last"
+      },
+      {
+        "email": "souravchoraria@infinityapp.in",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "schoraria@infinityapp.in",
+        "pattern": "flast"
+      },
+      {
+        "email": "s.choraria@infinityapp.in",
+        "pattern": "f.last"
+      },
+      {
+        "email": "sourav_choraria@infinityapp.in",
+        "pattern": "first_last"
+      },
+      {
+        "email": "choraria@infinityapp.in",
+        "pattern": "last"
+      }
+    ],
+    "best": "sourav@infinityapp.in",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "infinity--sidharth-choraria",
+    "domain": "infinityapp.in",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "sidharth@infinityapp.in",
+        "pattern": "first"
+      },
+      {
+        "email": "sidharth.choraria@infinityapp.in",
+        "pattern": "first.last"
+      },
+      {
+        "email": "sidharthchoraria@infinityapp.in",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "schoraria@infinityapp.in",
+        "pattern": "flast"
+      },
+      {
+        "email": "s.choraria@infinityapp.in",
+        "pattern": "f.last"
+      },
+      {
+        "email": "sidharth_choraria@infinityapp.in",
+        "pattern": "first_last"
+      },
+      {
+        "email": "choraria@infinityapp.in",
+        "pattern": "last"
+      }
+    ],
+    "best": "sidharth@infinityapp.in",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "kalam-labs--ahmad-faraaz",
+    "domain": "kalamlabs.in",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "ahmad@kalamlabs.in",
+        "pattern": "first"
+      },
+      {
+        "email": "ahmad.faraaz@kalamlabs.in",
+        "pattern": "first.last"
+      },
+      {
+        "email": "ahmadfaraaz@kalamlabs.in",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "afaraaz@kalamlabs.in",
+        "pattern": "flast"
+      },
+      {
+        "email": "a.faraaz@kalamlabs.in",
+        "pattern": "f.last"
+      },
+      {
+        "email": "ahmad_faraaz@kalamlabs.in",
+        "pattern": "first_last"
+      },
+      {
+        "email": "faraaz@kalamlabs.in",
+        "pattern": "last"
+      }
+    ],
+    "best": "ahmad@kalamlabs.in",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "kalam-labs--sashakt-tripathi",
+    "domain": "kalamlabs.in",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "sashakt@kalamlabs.in",
+        "pattern": "first"
+      },
+      {
+        "email": "sashakt.tripathi@kalamlabs.in",
+        "pattern": "first.last"
+      },
+      {
+        "email": "sashakttripathi@kalamlabs.in",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "stripathi@kalamlabs.in",
+        "pattern": "flast"
+      },
+      {
+        "email": "s.tripathi@kalamlabs.in",
+        "pattern": "f.last"
+      },
+      {
+        "email": "sashakt_tripathi@kalamlabs.in",
+        "pattern": "first_last"
+      },
+      {
+        "email": "tripathi@kalamlabs.in",
+        "pattern": "last"
+      }
+    ],
+    "best": "sashakt@kalamlabs.in",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "kalam-labs--harshit-awasthi",
+    "domain": "kalamlabs.in",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "harshit@kalamlabs.in",
+        "pattern": "first"
+      },
+      {
+        "email": "harshit.awasthi@kalamlabs.in",
+        "pattern": "first.last"
+      },
+      {
+        "email": "harshitawasthi@kalamlabs.in",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "hawasthi@kalamlabs.in",
+        "pattern": "flast"
+      },
+      {
+        "email": "h.awasthi@kalamlabs.in",
+        "pattern": "f.last"
+      },
+      {
+        "email": "harshit_awasthi@kalamlabs.in",
+        "pattern": "first_last"
+      },
+      {
+        "email": "awasthi@kalamlabs.in",
+        "pattern": "last"
+      }
+    ],
+    "best": "harshit@kalamlabs.in",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "lab0--onkar-borade",
+    "domain": "lab0.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "onkar@lab0.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "onkar.borade@lab0.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "onkarborade@lab0.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "oborade@lab0.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "o.borade@lab0.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "onkar_borade@lab0.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "borade@lab0.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "onkar@lab0.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "lab0--lakshya-gupta",
+    "domain": "lab0.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "lakshya@lab0.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "lakshya.gupta@lab0.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "lakshyagupta@lab0.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "lgupta@lab0.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "l.gupta@lab0.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "lakshya_gupta@lab0.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "gupta@lab0.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "lakshya@lab0.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "lab0--sujay-srivastava",
+    "domain": "lab0.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "sujay@lab0.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "sujay.srivastava@lab0.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "sujaysrivastava@lab0.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "ssrivastava@lab0.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "s.srivastava@lab0.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "sujay_srivastava@lab0.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "srivastava@lab0.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "sujay@lab0.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "landeed--sanjay-mandava",
+    "domain": "landeed.com",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "sanjay@landeed.com",
+        "pattern": "first"
+      },
+      {
+        "email": "sanjay.mandava@landeed.com",
+        "pattern": "first.last"
+      },
+      {
+        "email": "sanjaymandava@landeed.com",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "smandava@landeed.com",
+        "pattern": "flast"
+      },
+      {
+        "email": "s.mandava@landeed.com",
+        "pattern": "f.last"
+      },
+      {
+        "email": "sanjay_mandava@landeed.com",
+        "pattern": "first_last"
+      },
+      {
+        "email": "mandava@landeed.com",
+        "pattern": "last"
+      }
+    ],
+    "best": "sanjay@landeed.com",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "landeed--j-richards",
+    "domain": "landeed.com",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "j@landeed.com",
+        "pattern": "first"
+      },
+      {
+        "email": "j.richards@landeed.com",
+        "pattern": "first.last"
+      },
+      {
+        "email": "jrichards@landeed.com",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "jrichards@landeed.com",
+        "pattern": "flast"
+      },
+      {
+        "email": "j.richards@landeed.com",
+        "pattern": "f.last"
+      },
+      {
+        "email": "j_richards@landeed.com",
+        "pattern": "first_last"
+      },
+      {
+        "email": "richards@landeed.com",
+        "pattern": "last"
+      }
+    ],
+    "best": "j@landeed.com",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "optifye-ai--vivaan-baid",
+    "domain": "optifye.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "vivaan@optifye.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "vivaan.baid@optifye.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "vivaanbaid@optifye.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "vbaid@optifye.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "v.baid@optifye.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "vivaan_baid@optifye.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "baid@optifye.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "vivaan@optifye.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "optifye-ai--kushal-mohta",
+    "domain": "optifye.ai",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "kushal@optifye.ai",
+        "pattern": "first"
+      },
+      {
+        "email": "kushal.mohta@optifye.ai",
+        "pattern": "first.last"
+      },
+      {
+        "email": "kushalmohta@optifye.ai",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "kmohta@optifye.ai",
+        "pattern": "flast"
+      },
+      {
+        "email": "k.mohta@optifye.ai",
+        "pattern": "f.last"
+      },
+      {
+        "email": "kushal_mohta@optifye.ai",
+        "pattern": "first_last"
+      },
+      {
+        "email": "mohta@optifye.ai",
+        "pattern": "last"
+      }
+    ],
+    "best": "kushal@optifye.ai",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "primevault--prashant-upadhyay",
+    "domain": "primevault.com",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "prashant@primevault.com",
+        "pattern": "first"
+      },
+      {
+        "email": "prashant.upadhyay@primevault.com",
+        "pattern": "first.last"
+      },
+      {
+        "email": "prashantupadhyay@primevault.com",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "pupadhyay@primevault.com",
+        "pattern": "flast"
+      },
+      {
+        "email": "p.upadhyay@primevault.com",
+        "pattern": "f.last"
+      },
+      {
+        "email": "prashant_upadhyay@primevault.com",
+        "pattern": "first_last"
+      },
+      {
+        "email": "upadhyay@primevault.com",
+        "pattern": "last"
+      }
+    ],
+    "best": "prashant@primevault.com",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "primevault--vivek-kumar",
+    "domain": "primevault.com",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "vivek@primevault.com",
+        "pattern": "first"
+      },
+      {
+        "email": "vivek.kumar@primevault.com",
+        "pattern": "first.last"
+      },
+      {
+        "email": "vivekkumar@primevault.com",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "vkumar@primevault.com",
+        "pattern": "flast"
+      },
+      {
+        "email": "v.kumar@primevault.com",
+        "pattern": "f.last"
+      },
+      {
+        "email": "vivek_kumar@primevault.com",
+        "pattern": "first_last"
+      },
+      {
+        "email": "kumar@primevault.com",
+        "pattern": "last"
+      }
+    ],
+    "best": "vivek@primevault.com",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "superkalam--vimal-singh-rathore",
+    "domain": "superkalam.com",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "vimal@superkalam.com",
+        "pattern": "first"
+      },
+      {
+        "email": "vimal.rathore@superkalam.com",
+        "pattern": "first.last"
+      },
+      {
+        "email": "vimalrathore@superkalam.com",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "vrathore@superkalam.com",
+        "pattern": "flast"
+      },
+      {
+        "email": "v.rathore@superkalam.com",
+        "pattern": "f.last"
+      },
+      {
+        "email": "vimal_rathore@superkalam.com",
+        "pattern": "first_last"
+      },
+      {
+        "email": "rathore@superkalam.com",
+        "pattern": "last"
+      }
+    ],
+    "best": "vimal@superkalam.com",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "superkalam--aseem-gupta",
+    "domain": "superkalam.com",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "aseem@superkalam.com",
+        "pattern": "first"
+      },
+      {
+        "email": "aseem.gupta@superkalam.com",
+        "pattern": "first.last"
+      },
+      {
+        "email": "aseemgupta@superkalam.com",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "agupta@superkalam.com",
+        "pattern": "flast"
+      },
+      {
+        "email": "a.gupta@superkalam.com",
+        "pattern": "f.last"
+      },
+      {
+        "email": "aseem_gupta@superkalam.com",
+        "pattern": "first_last"
+      },
+      {
+        "email": "gupta@superkalam.com",
+        "pattern": "last"
+      }
+    ],
+    "best": "aseem@superkalam.com",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "xpay--aniket-gupta",
+    "domain": "xpaycheckout.com",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "aniket@xpaycheckout.com",
+        "pattern": "first"
+      },
+      {
+        "email": "aniket.gupta@xpaycheckout.com",
+        "pattern": "first.last"
+      },
+      {
+        "email": "aniketgupta@xpaycheckout.com",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "agupta@xpaycheckout.com",
+        "pattern": "flast"
+      },
+      {
+        "email": "a.gupta@xpaycheckout.com",
+        "pattern": "f.last"
+      },
+      {
+        "email": "aniket_gupta@xpaycheckout.com",
+        "pattern": "first_last"
+      },
+      {
+        "email": "gupta@xpaycheckout.com",
+        "pattern": "last"
+      }
+    ],
+    "best": "aniket@xpaycheckout.com",
+    "status": "pattern-guess-mx-ok"
+  },
+  {
+    "founderId": "xpay--rakshit-bansal",
+    "domain": "xpaycheckout.com",
+    "mx": true,
+    "mxProvider": "google",
+    "candidates": [
+      {
+        "email": "rakshit@xpaycheckout.com",
+        "pattern": "first"
+      },
+      {
+        "email": "rakshit.bansal@xpaycheckout.com",
+        "pattern": "first.last"
+      },
+      {
+        "email": "rakshitbansal@xpaycheckout.com",
+        "pattern": "firstlast"
+      },
+      {
+        "email": "rbansal@xpaycheckout.com",
+        "pattern": "flast"
+      },
+      {
+        "email": "r.bansal@xpaycheckout.com",
+        "pattern": "f.last"
+      },
+      {
+        "email": "rakshit_bansal@xpaycheckout.com",
+        "pattern": "first_last"
+      },
+      {
+        "email": "bansal@xpaycheckout.com",
+        "pattern": "last"
+      }
+    ],
+    "best": "rakshit@xpaycheckout.com",
+    "status": "pattern-guess-mx-ok"
+  }
+]

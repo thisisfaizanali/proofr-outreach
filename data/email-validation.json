@@ -1,0 +1,29 @@
+{
+  "rows_total": 97,
+  "rows_used": 87,
+  "rows_skipped_by_reason": {
+    "no_email": 1,
+    "free_provider": 2,
+    "not_a_person": 7
+  },
+  "hit_at_1": {
+    "count": 9,
+    "rate": 0.103
+  },
+  "hit_at_3": {
+    "count": 72,
+    "rate": 0.828
+  },
+  "hit_any": {
+    "count": 75,
+    "rate": 0.862
+  },
+  "pattern_frequency": {
+    "first.last": 58,
+    "first": 9,
+    "firstlast": 5,
+    "flast": 3
+  },
+  "unmatched_count": 12,
+  "note": "The test set is mostly large companies, not startups, so these rates are likely higher than startup rates."
+}
