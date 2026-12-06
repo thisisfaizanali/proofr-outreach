@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { UserProfile } from '../types'
 
 export function usePersistentState<T>(
   key: string,
@@ -20,4 +21,18 @@ export function usePersistentState<T>(
     }
   }, [key, value])
   return [value, setValue]
+}
+
+export const emptyProfile: UserProfile = {
+  name: '',
+  email: '',
+  headline: '',
+  education: [],
+  companies: [],
+  skills: [],
+  interests: [],
+  roles: [],
+  cities: [],
+  pitch: '',
+  cvText: '',
 }
