@@ -3,7 +3,9 @@ import lexiconJson from '../data/lexicon.json'
 import startupsJson from '../data/startups.json'
 import { matchLevel, rankAll, startupCities } from '../lib/match'
 import type { Match, ReasonKind } from '../lib/match'
+import type { OutreachRecord } from '../lib/outreach'
 import type { Lexicon, Startup, UserProfile } from '../types'
+import { StatusBadge } from './OutreachStep'
 
 const startups = startupsJson as Startup[]
 const lexicon = lexiconJson as Lexicon
@@ -36,13 +38,14 @@ const initials = (name: string) =>
 
 interface Props {
   profile: UserProfile
+  records: Record<string, OutreachRecord>
   onOpen: (founderId: string) => void
 }
 
 const fieldCls =
   'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600'
 
-export default function PeopleStep({ profile, onOpen }: Props) {
+export default function PeopleStep({ profile, records, onOpen }: Props) {
   const [query, setQuery] = useState('')
   const [industry, setIndustry] = useState('')
   const [openOnly, setOpenOnly] = useState(false)
@@ -121,7 +124,7 @@ export default function PeopleStep({ profile, onOpen }: Props) {
       ) : (
         <ul className="space-y-3">
           {shown.map((m) => (
-            <Card key={m.founder.id} m={m} onOpen={onOpen} />
+            <Card key={m.founder.id} m={m} record={records[m.founder.id]} onOpen={onOpen} />
           ))}
         </ul>
       )}
@@ -129,7 +132,7 @@ export default function PeopleStep({ profile, onOpen }: Props) {
   )
 }
 
-function Card({ m, onOpen }: { m: Match; onOpen: (id: string) => void }) {
+function Card({ m, record, onOpen }: { m: Match; record: OutreachRecord | undefined; onOpen: (id: string) => void }) {
   const { startup: s, founder: f } = m
   const level = matchLevel(m.score)
   const where = startupCities(s).join(', ') || s.city || ''
@@ -143,7 +146,10 @@ function Card({ m, onOpen }: { m: Match; onOpen: (id: string) => void }) {
           {initials(f.name)}
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="font-semibold text-slate-900">{f.name}</h3>
+          <h3 className="flex flex-wrap items-center gap-2 font-semibold text-slate-900">
+            {f.name}
+            {record && <StatusBadge status={record.status} />}
+          </h3>
           <p className="text-sm text-slate-600">
             {[f.title, s.name].filter(Boolean).join(' at ')}
             {where && ` · ${where}`}
