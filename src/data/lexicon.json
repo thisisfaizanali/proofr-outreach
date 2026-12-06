@@ -52,6 +52,7 @@
     {"name": "NIFT", "aliases": ["NIFT", "National Institute of Fashion Technology"]},
     {"name": "XLRI", "aliases": ["XLRI", "XLRI Jamshedpur"]},
     {"name": "FMS Delhi", "aliases": ["FMS Delhi", "Faculty of Management Studies"]},
+    {"name": "Rose-Hulman", "aliases": ["Rose-Hulman", "Rose Hulman", "Rose-Hulman Institute of Technology"]},
     {"name": "Stanford", "aliases": ["Stanford", "Stanford University", "Stanford GSB"]},
     {"name": "MIT", "aliases": ["MIT", "Massachusetts Institute of Technology"]},
     {"name": "UC Berkeley", "aliases": ["UC Berkeley", "Berkeley", "UCB", "University of California, Berkeley", "University of California Berkeley"]},

@@ -1,5 +1,448 @@
 [
   {
+    "id": "adalat-ai",
+    "name": "Adalat AI",
+    "website": "https://adalat.ai/",
+    "domain": "adalat.ai",
+    "oneLiner": "AI OS transforming courts, accelerating justice",
+    "description": null,
+    "industry": "Government",
+    "tags": [
+      "GovTech",
+      "Nonprofit",
+      "Legal",
+      "NLP",
+      "AI"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Fall 2026",
+    "teamSize": 80,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/adalat-ai/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/adalat-ai",
+    "founders": [
+      {
+        "id": "adalat-ai--utkarsh-saxena",
+        "name": "Utkarsh Saxena",
+        "title": "Founder/CEO",
+        "bio": "CEO of Adalat AI - AI infrastructure for India’s courts, live in 25% of India’s courtrooms in 11 states, with statewide mandates in 3 states. Former Supreme Court of India law clerk and economist to Chief Economist of India; lead petitioner in India’s marriage equality case; argued landmark cases and won a $350M arbitration award. LLM (Harvard Law School), MPA/ID (Harvard Kennedy School), PhD (Oxford)",
+        "linkedin": "https://linkedin.com/in/utkarsh-saxena-2048636a",
+        "education": [
+          "Harvard",
+          "Oxford"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/adalat-ai"
+      },
+      {
+        "id": "adalat-ai--arghya-bhattacharya",
+        "name": "Arghya Bhattacharya",
+        "title": "Founder/CTO",
+        "bio": "CTO and co-founder of Adalat AI, building AI infrastructure for India’s courts, live in 25% of courtrooms across 11 states. First engineer at Enterpret, building ML systems used by Notion, Canva, Linear, Strava, Loom, and Monday.com. Previously led ML engineering at Equal. Published NLP/legal AI/Indic speech researcher at CoNLL, ACL workshops, NLLP, and Interspeech. MS + BTech, IIIT Hyderabad.",
+        "linkedin": "https://www.linkedin.com/in/arghya-bhattacharya/",
+        "education": [
+          "IIIT Hyderabad"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/adalat-ai"
+      }
+    ]
+  },
+  {
+    "id": "aiprise",
+    "name": "AiPrise",
+    "website": "https://aiprise.com/",
+    "domain": "aiprise.com",
+    "oneLiner": "AI-powered Global Compliance Platform",
+    "description": "AiPrise is an AI-powered compliance platform for KYB, KYC and AML. Fintechs, payment companies, crypto and stablecoin platforms, and marketplaces use AiPrise to verify and onboard businesses and individuals in 200+ countries in minutes, not weeks. One API connects to 500+ government registries and data sources. AI agents review KYB cases, detect identity fraud, screen against sanctions and watchlists, read documents and check business websites. AiPrise is SOC 2 Type II compliant, backed by Y Combinator and Headline, and trusted by 150+ companies worldwide. Headquartered in San Jose, California.",
+    "industry": "Fintech",
+    "tags": [
+      "Fintech",
+      "B2B",
+      "Identity",
+      "Compliance",
+      "Regtech"
+    ],
+    "city": "San Francisco, CA, USA",
+    "batch": "Summer 2022",
+    "teamSize": 65,
+    "hiring": {
+      "role": "Staff Software Engineer (Bangalore, India)",
+      "location": "Bengaluru",
+      "experience": "8+ years",
+      "postingAge": "4 days",
+      "listedRoles": 30
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/aiprise/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/aiprise",
+    "founders": [
+      {
+        "id": "aiprise--chaitanya-sarda",
+        "name": "Chaitanya Sarda",
+        "title": "Founder/CEO",
+        "bio": "I am the co-founder & CEO at AiPrise. Previously led spam protection and Caller ID at Google.",
+        "linkedin": "http://www.linkedin.com/in/chaitanyasarda",
+        "education": [],
+        "pastCompanies": [
+          "Google"
+        ],
+        "source": "https://www.ycombinator.com/companies/aiprise"
+      },
+      {
+        "id": "aiprise--rushabh-shah",
+        "name": "Rushabh Shah",
+        "title": "Founder/Co-CEO",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/rushabh-shah-b7197198/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/aiprise"
+      }
+    ]
+  },
+  {
+    "id": "aktoria-robotics",
+    "name": "Aktoria Robotics",
+    "website": "https://aktoria.com/",
+    "domain": "aktoria.com",
+    "oneLiner": "Human as API for robots",
+    "description": "Aktoria is the teleoperation layer for robotics: deployments, data collection and interventions.\r\n\r\n",
+    "industry": "Industrials",
+    "tags": [
+      "Robotics",
+      "Enterprise Software"
+    ],
+    "city": "San Francisco, CA, USA",
+    "batch": "Summer 2026",
+    "teamSize": 2,
+    "hiring": {
+      "role": "Forward Deployed Engineer",
+      "location": "Noida, UP, IN / Noida, Uttar Pradesh, IN",
+      "experience": "Any (new grads ok)",
+      "postingAge": "5 days",
+      "listedRoles": 7
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/aktoria-robotics/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/aktoria-robotics",
+    "founders": [
+      {
+        "id": "aktoria-robotics--jaskaran-singh-walia",
+        "name": "Jaskaran Singh Walia",
+        "title": "Founder",
+        "bio": "Ex - Researcher @ (Microsoft, MIT, CMU, Cambridge, NUS)",
+        "linkedin": "https://www.linkedin.com/in/jaskaranwalia",
+        "education": [
+          "MIT",
+          "Carnegie Mellon",
+          "NUS"
+        ],
+        "pastCompanies": [
+          "Microsoft"
+        ],
+        "source": "https://www.ycombinator.com/companies/aktoria-robotics"
+      },
+      {
+        "id": "aktoria-robotics--shreenabh-agrawal",
+        "name": "Shreenabh Agrawal",
+        "title": "Founder",
+        "bio": "Robotics grad @ CMU. Physics & Quantum Technology @ IISc Bangalore.\nIndia's Prime Minister awardee, highest civilian honor for young achievers.",
+        "linkedin": "https://www.linkedin.com/in/shreenabh/",
+        "education": [
+          "IISc",
+          "Carnegie Mellon"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/aktoria-robotics"
+      }
+    ]
+  },
+  {
+    "id": "alaan",
+    "name": "Alaan",
+    "website": "https://www.alaan.com/",
+    "domain": "alaan.com",
+    "oneLiner": "AI-native finance platform for the Middle East",
+    "description": "Alaan is an AI-native finance platform for businesses in the Middle East. One platform for corporate cards, expense management, cross-border payments, accounting automation, treasury, business banking, and more, with AI doing the work finance teams used to do by hand: coding transactions, chasing approvals and receipts, flagging policy breaches, placing treasury deposits and closing the books.\r\n\r\nOur mission is to simplify finance for businesses so they can save time and money.\r\n\r\nOver 5,000 businesses use Alaan, from first-time founders to enterprises like Careem, G42, Tabby, Al Barari, and Rivoli. Since 2022, they have saved more than 2.2 million hours of manual finance work.\r\n\r\nAlaan raised one of the largest Series A rounds in Middle East history, backed by Peak XV (formerly Sequoia India), Y Combinator, 468 Capital, and 885 Capital, among others. Headquartered in Dubai, Alaan has more than 250 employees across its Dubai, Riyadh, and Bangalore offices, with a team that comes from Careem, McKinsey, BCG, Goldman Sachs, Amazon, Revolut, Rippling, and the world’s leading firms.\r\n\r\nAlaan has been named to the UAE Future 100 list, selected as an Endeavor company, and ranked the No. 1 spend management platform in EMEA by G2.",
+    "industry": "Fintech",
+    "tags": [
+      "Fintech",
+      "Payments",
+      "B2B",
+      "Enterprise Software"
+    ],
+    "city": "Dubai, Dubai, United Arab Emirates",
+    "batch": "Winter 2023",
+    "teamSize": 250,
+    "hiring": {
+      "role": "Senior Backend Engineer",
+      "location": "Bengaluru, KA, IN / Bengaluru, Karnataka, IN",
+      "experience": "3+ years",
+      "postingAge": "3 months",
+      "listedRoles": 2
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/alaan/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/alaan",
+    "founders": [
+      {
+        "id": "alaan--parthi-duraisamy",
+        "name": "Parthi Duraisamy",
+        "title": "Founder",
+        "bio": "I grew up in a lower-middle-class family in India. Neither of my parents had been to high school or college. The first life-changing event occurred in 2005 when I won a full scholarship to study engineering in Singapore. The drive to prove myself then sent me on a journey through prestigious institutions, including Barclays Investment Bank, McKinsey, and Dartmouth College. While I always felt like an outsider in these institutions, the journey eventually led me to build Alaan.",
+        "linkedin": "https://www.linkedin.com/in/parthiduraisamy",
+        "education": [],
+        "pastCompanies": [
+          "McKinsey"
+        ],
+        "source": "https://www.ycombinator.com/companies/alaan"
+      },
+      {
+        "id": "alaan--karun-kurien",
+        "name": "Karun Kurien",
+        "title": "Founder",
+        "bio": "Karun started his career as a software engineer and then spent a few years consulting with McKinsey Digital. Most recently, he has focussed on building products for startups. He now leads product and tech. at Alaan.",
+        "linkedin": "https://www.linkedin.com/in/karun-kurien-3020504b",
+        "education": [],
+        "pastCompanies": [
+          "McKinsey"
+        ],
+        "source": "https://www.ycombinator.com/companies/alaan"
+      }
+    ]
+  },
+  {
+    "id": "algotest",
+    "name": "AlgoTest",
+    "website": "https://algotest.in",
+    "domain": "algotest.in",
+    "oneLiner": "Ecosystem for options trading in India",
+    "description": "AlgoTest is an algorithmic options trading platform for Indian retail traders. For the first time ever, day traders will be able to trade using the same technology as the top hedge funds and high-frequency trading firms of the world.\r\n\r\nThe company is founded by Raghav Malik (Financial Engineering @ Columbia Univ), an HFT technologist and former options market-maker in the US.",
+    "industry": "Fintech",
+    "tags": [
+      "Fintech",
+      "No-code"
+    ],
+    "city": "Delhi, DL, India",
+    "batch": "Summer 2022",
+    "teamSize": 40,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/algotest/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/algotest",
+    "founders": [
+      {
+        "id": "algotest--raghav-malik",
+        "name": "Raghav Malik",
+        "title": "Founder",
+        "bio": "Raghav (CEO) started his career as an options market-maker in New York. He then made the shift from trading to technology, building low-latency trading software from the ground up for Indian HFT firms.\n\nHe holds a bachelor’s degree in Mathematics from University of Waterloo and a Masters degree in Financial Engineering from Columbia University.",
+        "linkedin": "https://www.linkedin.com/in/raghav-malik-96a8932/",
+        "education": [
+          "Columbia",
+          "University of Waterloo"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/algotest"
+      }
+    ]
+  },
+  {
+    "id": "apollo-3",
+    "name": "Apollo",
+    "website": "https://www.apollofirst.xyz/",
+    "domain": "apollofirst.xyz",
+    "oneLiner": " Payments & Loyalty Infrastructure ",
+    "description": null,
+    "industry": "Fintech",
+    "tags": [
+      "DeFi",
+      "Fintech",
+      "Crypto / Web3"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Winter 2022",
+    "teamSize": 11,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/apollo-3/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/apollo-3",
+    "founders": [
+      {
+        "id": "apollo-3--tanmaay-k",
+        "name": "Tanmaay K",
+        "title": "Founder",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/tanmaay-k-413400217/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/apollo-3"
+      },
+      {
+        "id": "apollo-3--s-g",
+        "name": "S G",
+        "title": "Founder",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/shival-gupta-1782b6217/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/apollo-3"
+      }
+    ]
+  },
+  {
+    "id": "aravolta",
+    "name": "Aravolta",
+    "website": "https://www.aravolta.com/",
+    "domain": "aravolta.com",
+    "oneLiner": "Software to monitor, control, and optimize data centers.",
+    "description": "Aravolta provides a single pane of glass software for data centers to increase uptime, reduce costs, and improve performance.\r\n\r\nA single utility node onboards every asset within an hour and detects hardware failures, hotspots, and other issues.\r\n\r\nIt also generates reports on important metrics like Power Usage Effectiveness (PUE), energy metering, resource utilization, and much more. ",
+    "industry": "B2B",
+    "tags": [
+      "Enterprise Software",
+      "Cloud Computing",
+      "Monitoring"
+    ],
+    "city": "Indianapolis, IN, USA",
+    "batch": "Spring 2025",
+    "teamSize": 4,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/aravolta/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/aravolta",
+    "founders": [
+      {
+        "id": "aravolta--margarita-groisman",
+        "name": "Margarita Groisman",
+        "title": "Founder/CEO",
+        "bio": "Worked on data center deployments at Microsoft, now my company Aravolta builds software for data centers.",
+        "linkedin": "https://www.linkedin.com/in/margarita-groisman/",
+        "education": [],
+        "pastCompanies": [
+          "Microsoft"
+        ],
+        "source": "https://www.ycombinator.com/companies/aravolta"
+      },
+      {
+        "id": "aravolta--jack-sutton",
+        "name": "Jack Sutton",
+        "title": "Founder/CTO",
+        "bio": "Lifelong software engineer",
+        "linkedin": "https://www.linkedin.com/in/sutton-jack",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/aravolta"
+      }
+    ]
+  },
+  {
+    "id": "atrisa",
+    "name": "Atrisa",
+    "website": "https://atrisa.ai",
+    "domain": "atrisa.ai",
+    "oneLiner": "AI Agents for Analog Circuit Design",
+    "description": "AI Agents to build, debug and automate analog circuit design",
+    "industry": "B2B",
+    "tags": [],
+    "city": "San Francisco, CA, USA",
+    "batch": "Spring 2026",
+    "teamSize": 3,
+    "hiring": {
+      "role": "Founding AI / ML Engineer",
+      "location": "Bengaluru, KA, IN",
+      "experience": "3+ years",
+      "postingAge": "24 days",
+      "listedRoles": 2
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/atrisa/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/atrisa",
+    "founders": [
+      {
+        "id": "atrisa--sayan-mitra",
+        "name": "Sayan Mitra",
+        "title": "Founder/CEO",
+        "bio": "CEO @ Atrisa | Ex Research Engineer @ KLA Semiconductors | Electrical Engineering @ IIT Madras",
+        "linkedin": "https://www.linkedin.com/in/sayanmitra9/",
+        "education": [
+          "IIT Madras"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/atrisa"
+      },
+      {
+        "id": "atrisa--rithik-jain",
+        "name": "Rithik Jain",
+        "title": "Founder",
+        "bio": "COO @ Atrisa | Ex-PhD @ UW-Madison",
+        "linkedin": "https://www.linkedin.com/in/rithik--jain/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/atrisa"
+      },
+      {
+        "id": "atrisa--atman-kar",
+        "name": "Atman Kar",
+        "title": "Founder/CTO",
+        "bio": "CTO @ Atrisa | Ex-Texas Instruments Engineer",
+        "linkedin": "https://www.linkedin.com/in/atman-kar/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/atrisa"
+      }
+    ]
+  },
+  {
+    "id": "bolna-ai",
+    "name": "Bolna AI",
+    "website": "https://bolna.ai",
+    "domain": "bolna.ai",
+    "oneLiner": "Voice AI to enable India's next billion",
+    "description": "Bolna handles the complexity of voice infra, so enterprises can automate calls faster, better, and cheaper, at scale\r\n\r\nBolna is a Voice AI Orchestration platform purpose-built for Indian enterprises.\r\nBusinesses in India run tens of thousands of calls every day - across sales, support, collections, recruitment, and more. Bolna gives them the power to build and deploy Voice AI Agents directly from their transcripts and FAQs, so they can start automating calls immediately.\r\n\r\nWith Bolna, enterprises get:\r\n\r\n1. Full control over agent intelligence, tone, and workflows\r\n2. Cost efficiency at scale with smart routing across providers and price points\r\n3. Enterprise-grade performance on latency, interruptions, multi-language, and multi-accent understanding\r\n\r\n",
+    "industry": "B2B",
+    "tags": [
+      "B2B",
+      "Infrastructure",
+      "AI",
+      "Conversational AI"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Fall 2025",
+    "teamSize": 21,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/bolna-ai/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/bolna-ai",
+    "founders": [
+      {
+        "id": "bolna-ai--maitreya-wagh",
+        "name": "Maitreya Wagh",
+        "title": "Founder/CEO",
+        "bio": "Engineer turned Consultant turned AI Founder. Building the Total Voice AI Ochestration for India. Love sports and travel",
+        "linkedin": "https://www.linkedin.com/in/maitreya-wagh/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/bolna-ai"
+      },
+      {
+        "id": "bolna-ai--prateek-sachan",
+        "name": "Prateek Sachan",
+        "title": "Founder/CTO",
+        "bio": "Building the Voice API infrastructure platform for India.\n\nPreviously built and scaled Zomato, Tata 1MG, BrowserStack & Atlassian.",
+        "linkedin": "https://linkedin.com/in/prateek-sachan",
+        "education": [],
+        "pastCompanies": [
+          "Zomato",
+          "Atlassian",
+          "BrowserStack",
+          "Tata"
+        ],
+        "source": "https://www.ycombinator.com/companies/bolna-ai"
+      }
+    ]
+  },
+  {
     "id": "cardboard",
     "name": "Cardboard",
     "website": "https://cardboard.ai",
@@ -18,6 +461,7 @@
       "postingAge": "2 months",
       "listedRoles": 5
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/cardboard/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/cardboard",
     "founders": [
@@ -70,6 +514,7 @@
       "postingAge": "about 2 years",
       "listedRoles": 2
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/clickpe/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/clickpe",
     "founders": [
@@ -124,6 +569,7 @@
       "postingAge": "4 days",
       "listedRoles": 26
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/clinikally/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/clinikally",
     "founders": [
@@ -167,6 +613,7 @@
       "postingAge": "11 months",
       "listedRoles": 8
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/coulomb-ai/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/coulomb-ai",
     "founders": [
@@ -195,6 +642,100 @@
     ]
   },
   {
+    "id": "emergent",
+    "name": "Emergent",
+    "website": "https://emergent.sh",
+    "domain": "emergent.sh",
+    "oneLiner": "AI app builder that turns your ideas into monetizable software.",
+    "description": "Emergent builds autonomous coding agents that replace traditional software development by generating, testing, and deploying production applications directly from plain-language intent. Our systems run in production at global scale and are used to build millions of real applications. \r\n\r\nSince our public launch, Emergent has reached $50M ARR in 7 months making us one of the fastest-growing startups in the world. 5M+ users across 190+ countries have built 6M+ applications on Emergent. We've raised $100M from Khosla Ventures, SoftBank, Google, Lightspeed India, Prosus Ventures, Together Fund, and Y Combinator. ",
+    "industry": "Consumer",
+    "tags": [
+      "Generative AI",
+      "Consumer",
+      "No-code",
+      "AI"
+    ],
+    "city": "San Francisco, CA, USA",
+    "batch": "Summer 2024",
+    "teamSize": null,
+    "hiring": {
+      "role": "Performance Marketing Lead",
+      "location": "Bangalore",
+      "experience": "5+ years",
+      "postingAge": "4 days",
+      "listedRoles": 52
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/emergent/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/emergent",
+    "founders": [
+      {
+        "id": "emergent--mukund-jha",
+        "name": "Mukund Jha",
+        "title": "Founder/CEO",
+        "bio": "Emergent (Autonomous Coding Agents) , Ex-Google, Ex-Dunzo, \nBangalore/SF",
+        "linkedin": "https://www.linkedin.com/in/mukund-jha-a1596413/",
+        "education": [],
+        "pastCompanies": [
+          "Google",
+          "Dunzo"
+        ],
+        "source": "https://www.ycombinator.com/companies/emergent"
+      },
+      {
+        "id": "emergent--madhav-jha",
+        "name": "Madhav Jha",
+        "title": "Founder/CTO",
+        "bio": "CTO & Co-Founder. Madhav got his PhD in Theoretical Computer Science from Penn State University and was a von Neumann postdoctoral fellow at Sandia National Labs. He was the founding member of the research team that built and shipped Amazon Sagemaker.",
+        "linkedin": "https://www.linkedin.com/in/madhavjha",
+        "education": [],
+        "pastCompanies": [
+          "Amazon"
+        ],
+        "source": "https://www.ycombinator.com/companies/emergent"
+      }
+    ]
+  },
+  {
+    "id": "enerjazz",
+    "name": "Enerjazz",
+    "website": "https://www.enerjazz.tech/",
+    "domain": "enerjazz.tech",
+    "oneLiner": "Making electric vehicle batteries affordable ",
+    "description": "Enerjazz is building a battery swapping network (like gasoline stations) for 2M+ commercial electric vehicles in India. We make batteries affordable for EV owners and enable them to earn 80% more. ",
+    "industry": "Industrials",
+    "tags": [
+      "Climate"
+    ],
+    "city": "San Francisco, CA, USA",
+    "batch": "Summer 2021",
+    "teamSize": 9,
+    "hiring": {
+      "role": "MIS, Process Excellence & Automation Associate",
+      "location": "DL, IN / Delhi, IN / Noida, UP, IN / Noida, Uttar Pradesh, IN",
+      "experience": "1+ years",
+      "postingAge": "8 months",
+      "listedRoles": 31
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/enerjazz/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/enerjazz",
+    "founders": [
+      {
+        "id": "enerjazz--ravi-bharihoke",
+        "name": "Ravi Bharihoke",
+        "title": "Founder",
+        "bio": "While working as an analyst covering renewable energy developments at Shell, Ravi came to the conclusion that anything that makes energy storage more affordable will have the most impact in the next couple of decades. That simple thought is how the idea of Enerjazz was born. \n\nRavi is a graduate of IIT Kharagpur and worked with Shell in strategy, operations and analytics for 8.5 years before starting Enerjazz.",
+        "linkedin": "https://www.linkedin.com/in/ravi-bharihoke-9a92a412/",
+        "education": [
+          "IIT Kharagpur"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/enerjazz"
+      }
+    ]
+  },
+  {
     "id": "gosats",
     "name": "GoSats",
     "website": "https://gosats.io",
@@ -218,6 +759,7 @@
       "postingAge": "3 months",
       "listedRoles": 9
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/gosats/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/gosats",
     "founders": [
@@ -244,6 +786,88 @@
     ]
   },
   {
+    "id": "hemut",
+    "name": "Hemut",
+    "website": "https://www.hemut.com/",
+    "domain": "hemut.com",
+    "oneLiner": "AI-powered operating system for trucking companies.",
+    "description": "Next-generation truck management software to automate back-office operations for trucking companies. Features include AI agents to automate inbound/outbound calls, AI document upload to reduce manual data entry, load sourcing tools, automated accounting, and more.",
+    "industry": "B2B",
+    "tags": [
+      "SaaS",
+      "Logistics",
+      "AI"
+    ],
+    "city": "Fresno, CA, USA",
+    "batch": "Spring 2025",
+    "teamSize": 3,
+    "hiring": {
+      "role": "Software Engineer",
+      "location": "Pune, MH, IN / Pune, Maharashtra, IN",
+      "experience": "1+ years",
+      "postingAge": "12 months",
+      "listedRoles": 1
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/hemut/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/hemut",
+    "founders": [
+      {
+        "id": "hemut--loki-cheema",
+        "name": "Loki Cheema",
+        "title": "Founder/CEO",
+        "bio": "Start as a homeless teen at 16. Worked in a motel for 100 hour weeks where I met a driver and helped him with his paperwork. Realizing this, I helped his friends and then created a dispatching company. Understood shipping, created a grocery store and restaurant thereafter to connect and meet new people! Now focused on trucking software to alleviate inefficiencies I've personally experienced over the last 6 years in the industry.",
+        "linkedin": "https://www.linkedin.com/in/loki-cheema/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/hemut"
+      }
+    ]
+  },
+  {
+    "id": "imt-care",
+    "name": "IMT Care",
+    "website": "https://www.imt.care",
+    "domain": "imt.care",
+    "oneLiner": "Disrupting Indian Insurance space by empowering distrubutors",
+    "description": "India’s insurance market is filled with bygone products, which do not cater to 95% of the market's demand for specific products such as illness-specific insurance, primary care with insurance, and surgical insurance to name a few. \r\n\r\nWe, at IMT, aim to target this white space by creating innovative products that fulfill this new demand by empowering the agents. Agents are the largest insurance distribution channel in India and cover 85% of the premium collection. \r\n\r\nAgents collect 20B premium every year. With a 5% take rate, it’s a 1B dollar market opportunity growing at 22% CAGR.\r\n\r\nKunal has 15+ years of experience working with insurance companies and building agent networks, while he scaled his brokerage business to 3M dollars in revenue. Rachit has 12+ years of experience in building tech products, he was a founding engineer at Payu (stripe of India).\r\n",
+    "industry": "Healthcare",
+    "tags": [
+      "Healthcare",
+      "Insurance",
+      "India"
+    ],
+    "city": "MH, India",
+    "batch": "Winter 2022",
+    "teamSize": 23,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/imt-care/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/imt-care",
+    "founders": [
+      {
+        "id": "imt-care--rachit-puri",
+        "name": "Rachit Puri",
+        "title": "Founder",
+        "bio": "Entrepreneur || Engineer || Product Manager. 11+ years of experience in building health tech and fintech products worked as an engineer, team leader, product management, people, and stakeholder management.",
+        "linkedin": "https://www.linkedin.com/in/rachit-puri/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/imt-care"
+      },
+      {
+        "id": "imt-care--kunal-popat",
+        "name": "Kunal Popat",
+        "title": "Founder",
+        "bio": "I have worked as CEO of a successful insurance broking company for more than 5 years in my previous assignment . I loved the role but was excited about innovating through technology and spread health care and insurance deeply within the country . This motivated us to start www.insuremyteam.com along with my cofounder ,Rachit Puri. We are on an fun filled journey to make healthcare accessible and affordable to millions of employees and thier families . Thanks.",
+        "linkedin": "https://www.linkedin.com/in/kunal-popat-93884114/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/imt-care"
+      }
+    ]
+  },
+  {
     "id": "infer",
     "name": "Infer",
     "website": "https://www.infer.so/",
@@ -262,6 +886,7 @@
       "postingAge": "6 months",
       "listedRoles": 4
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/infer/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/infer",
     "founders": [
@@ -302,6 +927,69 @@
     ]
   },
   {
+    "id": "inferedge",
+    "name": "InferEdge",
+    "website": "https://www.inferedge.com",
+    "domain": "inferedge.com",
+    "oneLiner": "AI solutions for investment firms under a forward deployed model",
+    "description": "InferEdge provides agentic AI solutions to buy-side firms under an outcome-based, forward-deployed model. We build systems that fit customer workflows for research, portfolio analysis, risk and client servicing. Everything can be hosted inside a private cloud, and the system comes with citations, traceability and guardrails.\r\n\r\nOur team has deep quantitative finance and technology experience, enabling us to deliver outcomes effectively.",
+    "industry": "Fintech",
+    "tags": [
+      "Fintech",
+      "Finance",
+      "B2B",
+      "Enterprise Software",
+      "AI"
+    ],
+    "city": "MH, India",
+    "batch": "Winter 2022",
+    "teamSize": 20,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/inferedge/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/inferedge",
+    "founders": [
+      {
+        "id": "inferedge--aditya-mehta",
+        "name": "Aditya Mehta",
+        "title": "Founder/CEO",
+        "bio": "I have been working at the intersection of financial services and technology for more than 8 years, first as a quant at Goldman Sachs and then in the core team at a lending startup Paysense (acquired for $185 Mn by Payu). I love finding problems in financial systems and figuring out solutions to improve them. I am a silver medalist from IIT Bombay.",
+        "linkedin": "https://www.linkedin.com/in/adityamehta1990/",
+        "education": [
+          "IIT Bombay"
+        ],
+        "pastCompanies": [
+          "Goldman Sachs"
+        ],
+        "source": "https://www.ycombinator.com/companies/inferedge"
+      },
+      {
+        "id": "inferedge--amal-dani",
+        "name": "Amal Dani",
+        "title": "Founder",
+        "bio": "I enjoy solving problems from a data and technology perspective. Before Harmoney, I built portfolio management solutions using tech at Goldman Sachs and data-driven trading strategies at a $2 Bn hedge fund. I am a computer science grad from IIT Bombay.",
+        "linkedin": "https://www.linkedin.com/in/amal-dani-cfa-845555107/",
+        "education": [
+          "IIT Bombay"
+        ],
+        "pastCompanies": [
+          "Goldman Sachs"
+        ],
+        "source": "https://www.ycombinator.com/companies/inferedge"
+      },
+      {
+        "id": "inferedge--omkar-ghaisas",
+        "name": "Omkar Ghaisas",
+        "title": "Founder",
+        "bio": "After graduation, I have spent the last eight years of my career in Corporate Finance and Wealth Management. I enjoy learning about and solving financial problems. I predominantly look after business development at Harmoney.",
+        "linkedin": "https://www.linkedin.com/in/omkar-ghaisas/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/inferedge"
+      }
+    ]
+  },
+  {
     "id": "infinity",
     "name": "Infinity",
     "website": "https://www.infinityapp.in/",
@@ -326,6 +1014,7 @@
       "postingAge": "over 1 year",
       "listedRoles": 1
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/infinity/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/infinity",
     "founders": [
@@ -361,6 +1050,92 @@
     ]
   },
   {
+    "id": "instawork",
+    "name": "Instawork",
+    "website": "http://instawork.com",
+    "domain": "instawork.com",
+    "oneLiner": "A flexible work app that connects businesses with hourly workers.",
+    "description": "Instawork is the on-demand staffing app for hourly workers and hospitality businesses. Our vision is to create economic opportunity for local businesses and professionals, globally. Workers need a better way to find great local jobs and businesses need a better way to find quality workers fast.",
+    "industry": "B2B",
+    "tags": [
+      "Marketplace"
+    ],
+    "city": "San Francisco, CA, USA",
+    "batch": "Summer 2015",
+    "teamSize": 500,
+    "hiring": {
+      "role": "Platform Engineer - E3",
+      "location": "Bengaluru, KA, IN / Bengaluru, Karnataka, IN",
+      "experience": "3+ years",
+      "postingAge": "about 1 month",
+      "listedRoles": 25
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/instawork/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/instawork",
+    "founders": [
+      {
+        "id": "instawork--sumir-meghani",
+        "name": "Sumir Meghani",
+        "title": "Founder/CEO",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/sumirmeghani",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/instawork"
+      }
+    ]
+  },
+  {
+    "id": "intelligence-factory",
+    "name": "Intelligence Factory",
+    "website": "https://intelligence-factory.com",
+    "domain": "intelligence-factory.com",
+    "oneLiner": "Human Intelligence for Robots",
+    "description": "Robotics is the new paradigm. With hardware converging, Intelligence is the biggest bottleneck. Our world was built for humans and we're giving robots the ability to reason and act like us. \r\n\r\nThe way we learn any task - by seeing, doing, and feeling - is how we train robots. We're building general intelligence that works on any robot and fits seamlessly within our world.",
+    "industry": "Industrials",
+    "tags": [],
+    "city": "New York City, NY, USA",
+    "batch": "Spring 2026",
+    "teamSize": 10,
+    "hiring": {
+      "role": "Hardware Engineer (India)",
+      "location": "Pune, Maharashtra, IN",
+      "experience": "Any (new grads ok)",
+      "postingAge": "4 months",
+      "listedRoles": 2
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/intelligence-factory/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/intelligence-factory",
+    "founders": [
+      {
+        "id": "intelligence-factory--yash-sinha",
+        "name": "Yash Sinha",
+        "title": "Founder/CEO",
+        "bio": "Co-founder and CEO - Intelligence Factory. Robotics ETH Zurich. Ex-Founder/CTO Kaio Labs. F1 Simulation Engineer. On a mission to unlock generalized robotics.",
+        "linkedin": "https://www.linkedin.com/in/yash-sinha-556b411b3/",
+        "education": [
+          "ETH Zurich"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/intelligence-factory"
+      },
+      {
+        "id": "intelligence-factory--jalaj-shukla",
+        "name": "Jalaj Shukla",
+        "title": "Founder/CTO",
+        "bio": "Co-founder and CTO of Intelligence Factory - Unlocking Robotics\nPreviously: MTS (Manipulation, VLA, Controls) at Dimensional, Sr. Robotics Engineer (Manipulation) at Blue Sky Robotics, CV Engineer at Applied Materials, R&D SWE at Ansys. MS in Robotics & Mechatronics from UPenn, GRASP Lab RA on multimodal manipulation policies. Earlier, worked as Research Fellow at DRDO, Ministry of Defence.\nLove cooking and exploring new places, active meditator and poet.",
+        "linkedin": "https://www.linkedin.com/in/jalaj-shukla-635005167/",
+        "education": [
+          "Wharton"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/intelligence-factory"
+      }
+    ]
+  },
+  {
     "id": "kalam-labs",
     "name": "Kalam Labs",
     "website": "http://www.kalamlabs.in",
@@ -385,6 +1160,7 @@
       "postingAge": "over 1 year",
       "listedRoles": 2
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/kalam-labs/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/kalam-labs",
     "founders": [
@@ -421,6 +1197,53 @@
     ]
   },
   {
+    "id": "kalpa-labs",
+    "name": "Kalpa Labs",
+    "website": "https://kalpalabs.ai/",
+    "domain": "kalpalabs.ai",
+    "oneLiner": "Scaling Generalist Speech models",
+    "description": "We are an audio research lab building steerable voice models. Our conversational models are among the most human-like voice models, ranking ahead of ElevenLabs and Cartesia on Design Arena's AudioRealismBench, and have access to the whole conversation history to deliver the most natural experience over long conversations.",
+    "industry": "B2B",
+    "tags": [],
+    "city": "San Francisco, CA, USA",
+    "batch": "Fall 2025",
+    "teamSize": 3,
+    "hiring": {
+      "role": "Founding ML Infrastructure Engineer",
+      "location": "Bengaluru, KA, IN",
+      "experience": "3+ years",
+      "postingAge": "3 days",
+      "listedRoles": 2
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/kalpa-labs/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/kalpa-labs",
+    "founders": [
+      {
+        "id": "kalpa-labs--prashant-shishodia",
+        "name": "Prashant Shishodia",
+        "title": "Founder/CEO",
+        "bio": "Pushing frontier of speech models @ KalpaLabs. Previously led full stack ML @ Google scaling to billions of queries / month.",
+        "linkedin": "https://linkedin.com/in/pshishodia",
+        "education": [],
+        "pastCompanies": [
+          "Google"
+        ],
+        "source": "https://www.ycombinator.com/companies/kalpa-labs"
+      },
+      {
+        "id": "kalpa-labs--gautam-jha",
+        "name": "Gautam Jha",
+        "title": "Founder/CTO",
+        "bio": "Pushing frontier of speech models @ KalpaLabs. Previously built nanoseconds latency software at HFTs.",
+        "linkedin": "https://www.linkedin.com/in/gautam-jha37/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/kalpa-labs"
+      }
+    ]
+  },
+  {
     "id": "lab0",
     "name": "Lab0",
     "website": "https://lab0.ai",
@@ -444,6 +1267,7 @@
       "postingAge": "25 days",
       "listedRoles": 4
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/lab0/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/lab0",
     "founders": [
@@ -510,6 +1334,7 @@
       "postingAge": "12 days",
       "listedRoles": 25
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/landeed/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/landeed",
     "founders": [
@@ -536,6 +1361,118 @@
     ]
   },
   {
+    "id": "material-depot",
+    "name": "Material Depot",
+    "website": "https://materialdepot.com",
+    "domain": "materialdepot.com",
+    "oneLiner": "India's Fastest Growing Home Decor destination for Floor & Wall Decor",
+    "description": "Material Depot is reimagining home interiors for the next generation of Indian homeowners. We bring design-forward materials: tiles, laminates, wall panels & more - straight from manufacturers to customers, cutting out the old, broken supply chain. Our online engagement fuels real-time trend insights, enabling us to launch new designs faster, in smaller batches, and at unbeatable prices. The result: beautiful homes built smarter, quicker, and more affordably. With over 10,000 homes served and a rapidly growing digital-first ecosystem, Material Depot isn’t just selling materials-we’re building the future of how India designs and lives.",
+    "industry": "Real Estate and Construction",
+    "tags": [
+      "Marketplace",
+      "Construction",
+      "Proptech"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Winter 2022",
+    "teamSize": 50,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/material-depot/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/material-depot",
+    "founders": [
+      {
+        "id": "material-depot--manish-reddy",
+        "name": "Manish Reddy",
+        "title": "Founder",
+        "bio": "Manish earlier worked in Boston Consulting Group (BCG) in India and USA for 3.5 years. He mainly worked with Infrastructure and Technology clients.\n\nPreviously, he was closely involved with his family's 30-year old electrical contracting family business.",
+        "linkedin": "https://in.linkedin.com/in/manishguduru",
+        "education": [],
+        "pastCompanies": [
+          "BCG"
+        ],
+        "source": "https://www.ycombinator.com/companies/material-depot"
+      },
+      {
+        "id": "material-depot--sarthak-agrawal",
+        "name": "Sarthak Agrawal",
+        "title": "Founder",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/sarthak-a/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/material-depot"
+      }
+    ]
+  },
+  {
+    "id": "merlin-ai",
+    "name": "Merlin AI",
+    "website": "https://www.merlinai.co",
+    "domain": "merlinai.co",
+    "oneLiner": "AI powered ERP for Construction",
+    "description": "Merlin is an AI-powered ERP for construction companies. \r\n\r\nWe provide construction companies with a single, AI-powered platform to manage their entire business operations. Our platform unifies project management, materials management, finance, estimating, and CRM-traditionally scattered across multiple systems-into one cohesive solution. For the first time, construction firms can automate and oversee every aspect of their projects in a single, intuitive system. Today, construction companies pay for 8-17 different tools - that we eliminate the need for. \r\n\r\nWe reduce \r\n\r\n- Manual work by 60%\r\n- Cut software costs by $10,000 monthly\r\n- Complete projects 3x faster. \r\n\r\nWhy Now?\r\nWe're witnessing a perfect storm of factors: decades of stagnation in traditional ERP systems, a multi-billion-dollar industry built on misaligned incentives, and the transformative potential of AI. This confluence creates a rare cyclical opportunity for market upheaval. The last major shift in this space occurred in the 1990s with the advent of digital systems, and now, 30 years later, we're on the cusp of another seismic change. Customers are crying out for innovation and as AI reshapes the landscape, early customer signals indicate an eagerness for smarter, more efficient systems. It's a unique window of opportunity that opens perhaps once in a multi-decade chance to redefine an entire industry's operational backbone.\r\n\r\nTeam:\r\nKS, a BITS Pilani grad and successful startup co-founder, and Ayantika, an IIT alumni and tech expert, bring extensive coding and product development expertise together bringing about over a decade of technical expertise. Sneha ( that’s me), with over a decade of experience in supply chain management and lean manufacturing within the construction industry, has lived the pain of using ERPs in this industry.",
+    "industry": "B2B",
+    "tags": [
+      "SaaS",
+      "Construction",
+      "B2B",
+      "Enterprise Software",
+      "AI"
+    ],
+    "city": "Los Angeles, CA, USA",
+    "batch": "Summer 2024",
+    "teamSize": 19,
+    "hiring": {
+      "role": "Product Engineer (Customer-Facing)",
+      "location": "Bengaluru, KA, IN / Bengaluru, Karnataka, IN",
+      "experience": "3+ years",
+      "postingAge": "over 1 year",
+      "listedRoles": 1
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/merlin-ai/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/merlin-ai",
+    "founders": [
+      {
+        "id": "merlin-ai--sneha-kumari",
+        "name": "Sneha Kumari",
+        "title": "Founder",
+        "bio": "Construction and supply chain expert with 12+ years in prefab, modular, and manufacturing. Implemented multi-million dollar ERP systems and industry best practices across multiple firms and found myself incredibly frustrated and tired from the experience. Founded Merlin to create the ERP solution I always wished for - one that works for construction and manufacturing. Passionate about all things construction and circular economy.",
+        "linkedin": "https://linkedin.com/in/snehakumari",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/merlin-ai"
+      },
+      {
+        "id": "merlin-ai--ayantika-dey",
+        "name": "Ayantika Dey",
+        "title": "Founder/CTO",
+        "bio": "IIT Computer Science grad. Early engineer at Rippling. Now tackling construction industry pain points head-on with Merlin.",
+        "linkedin": "https://www.linkedin.com/in/ayantika-dey-b8155b76/",
+        "education": [],
+        "pastCompanies": [
+          "Rippling"
+        ],
+        "source": "https://www.ycombinator.com/companies/merlin-ai"
+      },
+      {
+        "id": "merlin-ai--kumar-siddhartha",
+        "name": "Kumar Siddhartha",
+        "title": "Founder",
+        "bio": "CS grad from BITS Pilani. Spent the last 12 years writing code and building product at startups. 2nd engineer at Swiggy. Co-founded Index (https://getindex.co, acquired 2021). Tackling the ERP mess in US construction with Merlin.",
+        "linkedin": "https://linkedin.com/in/kumar-siddhartha-44847516",
+        "education": [
+          "BITS Pilani"
+        ],
+        "pastCompanies": [
+          "Swiggy"
+        ],
+        "source": "https://www.ycombinator.com/companies/merlin-ai"
+      }
+    ]
+  },
+  {
     "id": "optifye-ai",
     "name": "Optifye.ai",
     "website": "https://www.optifye.ai",
@@ -558,6 +1495,7 @@
       "postingAge": "over 1 year",
       "listedRoles": 2
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/optifye-ai/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/optifye-ai",
     "founders": [
@@ -588,6 +1526,56 @@
     ]
   },
   {
+    "id": "orangewood-labs",
+    "name": "Orangewood Labs",
+    "website": "http://www.orangewood.co",
+    "domain": "orangewood.co",
+    "oneLiner": "Orangewood builds amazing robots that people want. ",
+    "description": "Orangewood Labs makes physical ai and robotics with real world robot deployments performing millions of tasks \r\n\r\n",
+    "industry": "Industrials",
+    "tags": [
+      "Generative AI",
+      "Hardware",
+      "Robotics",
+      "AI"
+    ],
+    "city": "San Francisco, CA, USA",
+    "batch": "Winter 2018",
+    "teamSize": 8,
+    "hiring": {
+      "role": "Sales Engineer – Robotics & Automation",
+      "location": "Noida, UP, IN / Noida, Uttar Pradesh, IN",
+      "experience": "1+ years",
+      "postingAge": "4 months",
+      "listedRoles": 3
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/orangewood-labs/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/orangewood-labs",
+    "founders": [
+      {
+        "id": "orangewood-labs--akash-bansal",
+        "name": "Akash Bansal",
+        "title": "Founder",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/mrakashbansal",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/orangewood-labs"
+      },
+      {
+        "id": "orangewood-labs--aditya-bhatia",
+        "name": "Aditya Bhatia",
+        "title": "Founder",
+        "bio": null,
+        "linkedin": "https://www.linkedin.com/in/aditya-bhatia-0904b086/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/orangewood-labs"
+      }
+    ]
+  },
+  {
     "id": "primevault",
     "name": "PrimeVault",
     "website": "https://www.primevault.com",
@@ -612,6 +1600,7 @@
       "postingAge": "about 1 year",
       "listedRoles": 2
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/primevault/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/primevault",
     "founders": [
@@ -642,6 +1631,112 @@
     ]
   },
   {
+    "id": "ramain",
+    "name": "RamAIn",
+    "website": "https://ramain.ai",
+    "domain": "ramain.ai",
+    "oneLiner": "RamAIn - AI Employees with a computer to perform business tasks just…",
+    "description": "RamAIn Employees join your team just like a human. Teach them to work across systems just like a new hire and watch them work autonomously to do the work 24/7. ",
+    "industry": "B2B",
+    "tags": [
+      "Robotic Process Automation",
+      "Automation",
+      "AI"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Winter 2026",
+    "teamSize": 7,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/ramain/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/ramain",
+    "founders": [
+      {
+        "id": "ramain--shourya-vir-jain",
+        "name": "Shourya Vir Jain",
+        "title": "Founder/CEO",
+        "bio": "Building the world's fastest computer-use agents for enterprise work 🍜\n- EE @ IIT Delhi\n- FIDE Chess Rating 2118, top 20 in the world under 14\n- ex-McKinsey & Company",
+        "linkedin": "https://www.linkedin.com/in/shouryavirjain/",
+        "education": [
+          "IIT Delhi"
+        ],
+        "pastCompanies": [
+          "McKinsey"
+        ],
+        "source": "https://www.ycombinator.com/companies/ramain"
+      },
+      {
+        "id": "ramain--vansh-ramani",
+        "name": "Vansh Ramani",
+        "title": "Founder/CTO",
+        "bio": "Building the world's fastest computer-use agents for enterprise work 🍜\n- CS @ IIT Delhi\n- AI researcher at CMU working on scalable ML and representation learning\n- Published research papers at ICLR, ICML and ACS including 'Panaroma' - world's fastest vector search algorithm - later merged into Meta FAISS",
+        "linkedin": "https://www.linkedin.com/in/ramanivansh/",
+        "education": [
+          "IIT Delhi",
+          "Carnegie Mellon"
+        ],
+        "pastCompanies": [
+          "Meta"
+        ],
+        "source": "https://www.ycombinator.com/companies/ramain"
+      }
+    ]
+  },
+  {
+    "id": "shortloop",
+    "name": "ShortLoop",
+    "website": "https://shortloop.dev/",
+    "domain": "shortloop.dev",
+    "oneLiner": "Phone AI that Captures Every Dealership Revenue Opportunity",
+    "description": "Dealerships leave significant revenue every year because they are unable to effectively answer calls or run campaigns due to staffing issues. \r\n\r\nShortLoop fixes this with human-like AI phone agents that answer calls instantly, book appointments and test drives, and also help run outbound campaigns. It ensures that our customers never miss a revenue opportunity, inbound or outbound. \r\n\r\nOur AI is integrated with CDK, Reynolds, Tekion, Xtime, Auto/Mate, DealerFX, VinSolutions, myKaarma and other popular dealership tools. It handles thousands of calls each week for U.S. dealerships across service, sales, and outbound campaigns.\r\n\r\nOur mission is to help dealerships transition their phone operations to the AI world and capture the revenue they leave on the table today.",
+    "industry": "B2B",
+    "tags": [
+      "Generative AI",
+      "B2B",
+      "AI",
+      "Automotive"
+    ],
+    "city": "Bengaluru, KA, India",
+    "batch": "Winter 2023",
+    "teamSize": 8,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/shortloop/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/shortloop",
+    "founders": [
+      {
+        "id": "shortloop--vishnu-vinjam",
+        "name": "Vishnu Vinjam",
+        "title": "Founder",
+        "bio": "CEO at ShortLoop. AI for Dealerships and Automotive",
+        "linkedin": "https://www.linkedin.com/in/vishnuvinjam/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/shortloop"
+      },
+      {
+        "id": "shortloop--sumit-mulchandani",
+        "name": "Sumit Mulchandani",
+        "title": "Founder",
+        "bio": "Co-founder/CTO at ShortLoop - Automating calls for Auto Dealerships.\n(Previously built out tech for multiple startups - including a health tech unicorn.)",
+        "linkedin": "https://www.linkedin.com/in/sumit-mulchandani/",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/shortloop"
+      },
+      {
+        "id": "shortloop--deepak-thakur",
+        "name": "Deepak Thakur",
+        "title": "Founder",
+        "bio": "Co-founder, ShortLoop. AI for Dealerships and Automotive",
+        "linkedin": "https://www.linkedin.com/in/thakur-deepak",
+        "education": [],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/shortloop"
+      }
+    ]
+  },
+  {
     "id": "superkalam",
     "name": "SuperKalam",
     "website": "https://superkalam.com",
@@ -665,6 +1760,7 @@
       "postingAge": "7 months",
       "listedRoles": 10
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/superkalam/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/superkalam",
     "founders": [
@@ -695,6 +1791,115 @@
     ]
   },
   {
+    "id": "surebright",
+    "name": "SureBright",
+    "website": "https://surebright.com/",
+    "domain": "surebright.com",
+    "oneLiner": "Apple Care-like warranty program for every retailer ",
+    "description": "SureBright lets e-commerce merchants embed \"Apple Care” like product warranties into their checkout flows in less than 10 minutes. Our AI-powered warranty platform generates incremental revenue and boosts customer loyalty at zero cost to the merchant.\r\n\r\nSanket led engineering at PolicyBazar, an insurance tech company that IPOed and is valued at over $8B. Manish worked at Amazon and has built $100M ARR products, handling over 180B requests per day.\r\n\r\nUntil now, finding the right policy for any product and pricing it at the right price wasn’t possible at scale. We automated this process using LLM and have unlocked a $50B+ opportunity. Each month, over 5 million consumers view SureBright warranty offers.",
+    "industry": "B2B",
+    "tags": [
+      "E-commerce",
+      "Insurance",
+      "Retail",
+      "AI"
+    ],
+    "city": "New Delhi, DL, India",
+    "batch": "Summer 2024",
+    "teamSize": 35,
+    "hiring": null,
+    "selection": "yc-india-hiring",
+    "jobsUrl": "https://www.ycombinator.com/companies/surebright/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/surebright",
+    "founders": [
+      {
+        "id": "surebright--manish-chauhan",
+        "name": "Manish Chauhan",
+        "title": "Founder/CEO",
+        "bio": "Manish is the CEO and co-founder of SureBright. He holds an MBA from INSEAD (France) and an MMath (CS) from the University of Waterloo, where he researched and published on low-latency real-time systems.\n\nHe has previously worked at Amazon and startups like Applyboard, where he built products handling over 180 billion requests per day, contributing to $100M+ in ARR.",
+        "linkedin": "https://www.linkedin.com/in/manishchauhan01/",
+        "education": [
+          "INSEAD",
+          "University of Waterloo"
+        ],
+        "pastCompanies": [
+          "Amazon"
+        ],
+        "source": "https://www.ycombinator.com/companies/surebright"
+      },
+      {
+        "id": "surebright--sanket-munjal",
+        "name": "Sanket Munjal",
+        "title": "Founder",
+        "bio": "CTO & Co-Founder @ SureBright. Led Engineering at an InsurTech, PolicyBazaar.com that went public (8Bn USD). 2x Founder. Ex-Philips, Ex-Samsung",
+        "linkedin": "https://www.linkedin.com/in/sanketmunjal/",
+        "education": [],
+        "pastCompanies": [
+          "Samsung",
+          "PolicyBazaar"
+        ],
+        "source": "https://www.ycombinator.com/companies/surebright"
+      }
+    ]
+  },
+  {
+    "id": "tsenta",
+    "name": "Tsenta",
+    "website": "https://tsenta.com",
+    "domain": "tsenta.com",
+    "oneLiner": "AI career agent that finds matching jobs & applies on your behalf",
+    "description": "Tsenta is an AI career agent that matches you with jobs, applies automatically, and gets you the best offers on the market.\r\n\r\nWe grew to ~$3M Annualized in three months. \r\n\r\nWe built it after manually applying to over 3,000 jobs ourselves, so that candidates would always have someone on their side.\r\n\r\nToday, more than 90,000+ job seekers trust Tsenta to automate their job search.",
+    "industry": "Consumer",
+    "tags": [
+      "Marketplace",
+      "Consumer",
+      "Recruiting",
+      "HR Tech",
+      "AI"
+    ],
+    "city": "San Francisco, CA, USA",
+    "batch": "Summer 2026",
+    "teamSize": 2,
+    "hiring": {
+      "role": "Founding Engineer",
+      "location": "Bengaluru, KA, IN / Bengaluru, Karnataka, IN",
+      "experience": "3+ years",
+      "postingAge": "about 2 months",
+      "listedRoles": 1
+    },
+    "selection": "hiring-list",
+    "jobsUrl": "https://www.ycombinator.com/companies/tsenta/jobs",
+    "ycUrl": "https://www.ycombinator.com/companies/tsenta",
+    "founders": [
+      {
+        "id": "tsenta--agnay-srivastava",
+        "name": "Agnay Srivastava",
+        "title": "Founder/CEO",
+        "bio": "Building the job automation platform I wish I had at 19. Founder @ Tsenta\nCS + AI @ Rose-Hulman | ex-Systems @ VIAVI, MLOps @ GrapheneAI, SWE @ Paytm",
+        "linkedin": "https://www.linkedin.com/in/agnaysrivastava?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+        "education": [
+          "Rose-Hulman"
+        ],
+        "pastCompanies": [
+          "Paytm"
+        ],
+        "source": "https://www.ycombinator.com/companies/tsenta"
+      },
+      {
+        "id": "tsenta--pulkit-gupta",
+        "name": "Pulkit Gupta",
+        "title": "Founder/CTO",
+        "bio": "Building the job platform I was too busy applying to jobs to make. Founder @ Tsenta.\nCS @ Rose-Hulman | ex-Full Stack @ RelateXR, Dexter Capital, Multibhashi (1M+ downloads)",
+        "linkedin": "https://www.linkedin.com/in/pulkitgupta712/",
+        "education": [
+          "Rose-Hulman"
+        ],
+        "pastCompanies": [],
+        "source": "https://www.ycombinator.com/companies/tsenta"
+      }
+    ]
+  },
+  {
     "id": "xpay",
     "name": "xPay",
     "website": "https://www.xpaycheckout.com/",
@@ -713,6 +1918,7 @@
       "postingAge": "6 months",
       "listedRoles": 1
     },
+    "selection": "hiring-list",
     "jobsUrl": "https://www.ycombinator.com/companies/xpay/jobs",
     "ycUrl": "https://www.ycombinator.com/companies/xpay",
     "founders": [
