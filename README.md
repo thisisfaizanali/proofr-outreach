@@ -55,13 +55,54 @@ py -3.12 scripts/find_emails.py
 
 Details are in [data/README.md](data/README.md). Raw inputs and caches live in `data/private/` and are gitignored.
 
+## Backend
+
+A small Hono API saves your profile and outreach to a cloud workspace, so you can open them on another device. The app still works without it: everything is kept in the browser first, and the header shows "Saved in this browser" when the API is not reachable.
+
+On Vercel, `api/index.ts` is one function that serves every `/api/*` route (`vercel.json` rewrites them to it). It uses Postgres when `DATABASE_URL` is set, which the Vercel Neon integration provides, and an in-memory store otherwise.
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/health` | Status, store kind and dataset counts |
+| `POST /api/workspaces` | Creates a workspace and returns its token once (201) |
+| `GET /api/workspace` | Profile, records and the profile's save time |
+| `PUT /api/workspace/profile` | Saves the profile (204) |
+| `PUT /api/workspace/records/:founderId` | Saves one founder's outreach record (204) |
+| `DELETE /api/workspace/records/:founderId` | Deletes one record (204) |
+| `GET /api/founders/:founderId/email` | Email guess plus a live MX check through DNS over HTTPS |
+
+Every `/api/workspace` route needs `Authorization: Bearer <token>`. Bodies are checked with zod (unknown keys dropped, lengths capped) and limited to 100 KB.
+
+Store: two tables. `workspaces` holds the sha256 of the token and the profile as jsonb. `records` holds one jsonb row per founder, keyed by workspace and founder, and is deleted with its workspace. Queries are parameterized. The tables are created on the first request after a cold start.
+
+Sync: changes are pushed 800 ms after you stop typing. On load the app merges the cloud copy with this browser's copy, keeping the newer profile and the newer record per founder. Failed pushes retry three times with backoff, then the app falls back to local saving.
+
+Local dev, two terminals:
+
+```
+npm run dev:api
+npm run dev
+```
+
+The API listens on port 8787 with the in-memory store, and Vite proxies `/api` to it.
+
+Share link: "Open on another device" gives a link with the token in it. Anyone with the link can open the workspace, so keep it private. Opening a link in a browser that already has data asks before replacing it.
+
+Known gaps:
+
+- No rate limiting.
+- The token is the only credential, and it cannot be rotated yet.
+- Deletes are not tracked, so a record deleted on one device can come back from another device that still has it.
+
 ## Project structure
 
 ```
 src/
   components/   Background, People, Outreach steps, composer, profile drawer
-  lib/          extraction, matching, drafting, AI guard, tracker, storage (with tests)
+  lib/          extraction, matching, drafting, AI guard, tracker, storage, cloud sync (with tests)
   data/         startups.json, emails.json, lexicon.json, sample CV
+server/         Hono API, memory and Postgres stores (with tests)
+api/            Vercel function entry
 scripts/        Python data pipeline and its tests
 data/           data readme and aggregate email-validation results
 docs/           methodology
@@ -73,7 +114,7 @@ Needs WebGPU (recent desktop Chrome or Edge). The first use downloads about 1 GB
 
 ## Stack
 
-React 19, TypeScript, Vite, Tailwind CSS v4, Vitest, oxlint, WebLLM and pdf.js in the browser, Python 3.12 standard library for the data scripts. No API keys anywhere.
+React 19, TypeScript, Vite, Tailwind CSS v4, Vitest, oxlint, WebLLM and pdf.js in the browser. Hono, zod and Neon Postgres on a Vercel function for the API. Python 3.12 standard library for the data scripts. No API keys anywhere.
 
 ## Limitations
 
