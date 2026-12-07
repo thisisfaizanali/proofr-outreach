@@ -1,44 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f4f6f3;
-  --color-sheet: #ffffff;
-  --color-ink: #16233f;
-  --color-graphite: #5a6273;
-  --color-rule: #dadee3;
-  --color-post: #c62a2a;
-  --color-post-dark: #a32020;
-  --color-post-tint: #fbecec;
-  --color-stamp: #2f6b4f;
-  --color-airmail: #2d58a8;
-  --color-airmail-tint: #eaf0fa;
-  --color-amber: #9a5f0f;
+  --color-ground: #0f1729;
+  --color-raised: #151f37;
+  --color-raised-2: #1b2744;
+  --color-line: rgb(205 220 238 / 0.11);
+  --color-line-strong: rgb(205 220 238 / 0.2);
+  --color-fg: #e8edf4;
+  --color-muted: #93a1b8;
+  --color-aero: #e3ebf2;
+  --color-aero-shade: #ccd9e6;
+  --color-stamp-face: #fbfdff;
+  --color-sheet-ink: #19233d;
+  --color-sheet-muted: #515d75;
+  --color-sheet-green: #256b4a;
+  --color-sheet-amber: #8a5a12;
+  --color-post: #e2493d;
+  --color-post-fill: #d03f34;
+  --color-post-deep: #b8372d;
+  --color-post-soft: #f07a70;
+  --color-air: #86abe8;
+  --color-airmail-ink: #2e549c;
+  --color-airmail-stripe: #3b66b8;
+  --color-gold: #e7b95e;
+  --color-green: #74c79f;
+  --color-amber: #e7a25e;
 
-  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
 
-  --radius-chip: 4px;
+  --radius-chip: 6px;
   --radius-panel: 10px;
+  --radius-sheet: 5px;
 
-  --shadow-float: 0 18px 40px -16px rgb(22 35 63 / 0.28), 0 2px 6px rgb(22 35 63 / 0.06);
+  --shadow-sheet: 0 40px 80px -30px rgb(0 0 0 / 0.7), inset 0 2px 0 rgb(255 255 255 / 0.4);
+  --shadow-envelope: 0 30px 60px -30px rgb(0 0 0 / 0.65);
 }
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background: var(--color-ground);
+    color-scheme: dark;
   }
   body {
+    min-height: 100vh;
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     line-height: 1.55;
-    color: var(--color-ink);
-    background: var(--color-paper);
+    color: var(--color-fg);
+    background:
+      radial-gradient(1200px 600px at 78% -10%, rgb(134 171 232 / 0.1), transparent 60%),
+      var(--color-ground);
     -webkit-font-smoothing: antialiased;
+  }
+  /* Fine paper grain over everything. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
   h1,
   h2,
   h3 {
-    letter-spacing: -0.02em;
     line-height: 1.15;
   }
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -50,38 +77,153 @@
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--color-post-tint);
+    background: rgb(226 73 61 / 0.35);
   }
-  progress {
-    accent-color: var(--color-post);
+  option {
+    background: var(--color-raised);
+    color: var(--color-fg);
   }
 }
 
-@keyframes drawer-in {
+@layer components {
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 72;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-chip);
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .btn-post {
+    background: var(--color-post-fill);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 24px -8px rgb(226 73 61 / 0.55);
+  }
+  .btn-post:not(:disabled):hover {
+    background: var(--color-post-deep);
+  }
+  .btn-outline {
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-fg);
+  }
+  .btn-outline:not(:disabled):hover {
+    border-color: var(--color-muted);
+    background: var(--color-raised-2);
+  }
+  .btn-sheet {
+    border: 1px solid rgb(25 35 61 / 0.3);
+    color: var(--color-sheet-ink);
+  }
+  .btn-sheet:not(:disabled):hover {
+    border-color: var(--color-sheet-ink);
+  }
+  .link {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-color: var(--color-line-strong);
+    border-radius: 2px;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  .field {
+    width: 100%;
+    border-radius: var(--radius-chip);
+    border: 1px solid var(--color-line-strong);
+    background: rgb(10 16 31 / 0.55);
+    padding: 0.5625rem 0.75rem;
+    color: var(--color-fg);
+  }
+  .field::placeholder {
+    color: var(--color-muted);
+  }
+  .field:hover {
+    border-color: rgb(147 161 184 / 0.6);
+  }
+  .panel {
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--color-line);
+    background: var(--color-raised);
+  }
+  /* Aerogramme paper: only for things that are letters or envelopes. */
+  .sheet {
+    border-radius: var(--radius-sheet);
+    background: var(--color-aero);
+    color: var(--color-sheet-ink);
+    box-shadow: var(--shadow-sheet);
+  }
+  .airmail-edge {
+    height: 8px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-post-deep) 0 12px,
+      var(--color-aero) 12px 18px,
+      var(--color-airmail-stripe) 18px 30px,
+      var(--color-aero) 30px 36px
+    );
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    border: 1px solid var(--color-line-strong);
+    padding: 3px 10px;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--color-muted);
+  }
+}
+
+@layer components {
+  /* Press feedback on every button-like control. */
+  :where(button, .btn):not(:disabled, [data-nopress]) {
+    transition: transform 80ms ease-out;
+  }
+  :where(button, .btn):not(:disabled, [data-nopress]):active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes fade-in {
   from {
-    transform: translateX(24px);
     opacity: 0;
   }
-  to {
-    transform: none;
-    opacity: 1;
-  }
 }
-
 @keyframes thread-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
 
-.drawer-in {
-  animation: drawer-in 220ms ease-out;
+@media (prefers-reduced-motion: no-preference) {
+  .step-in {
+    animation: fade-in 180ms ease-out;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drawer-in {
-    animation: none;
-  }
   *,
   *::before,
   *::after {

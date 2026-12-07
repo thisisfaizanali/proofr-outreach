@@ -29,9 +29,10 @@ const STEPS: { id: Step; label: string }[] = [
 
 function Mark() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5 shrink-0">
-      <circle cx="10" cy="10" r="8.6" fill="none" stroke="var(--color-post)" strokeWidth="1.6" />
-      <text x="10" y="14.2" textAnchor="middle" fontFamily="Schibsted Grotesk, sans-serif" fontSize="11.5" fontWeight="800" fill="var(--color-post)">
+    <svg aria-hidden="true" viewBox="0 0 26 26" className="size-[26px] shrink-0">
+      <circle cx="13" cy="13" r="11.5" fill="none" stroke="var(--color-post)" strokeWidth="1.6" />
+      <circle cx="13" cy="13" r="7.5" fill="none" stroke="var(--color-post)" strokeWidth="1" />
+      <text x="13" y="16.6" textAnchor="middle" fontFamily="Newsreader, serif" fontSize="11" fill="var(--color-fg)">
         P
       </text>
     </svg>
@@ -67,22 +68,22 @@ function App() {
   const stepIndex = STEPS.findIndex((s) => s.id === step)
 
   return (
-    <div className="min-h-screen bg-paper font-sans text-ink">
-      <header className="sticky top-0 z-30 border-b border-rule bg-paper">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
-          <p className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+    <div className="min-h-screen font-sans text-fg">
+      <header className="sticky top-0 z-30 border-b border-line bg-ground/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 sm:h-[72px] sm:px-7 sm:py-0">
+          <p className="flex items-center gap-2.5 text-[1.0625rem] font-bold tracking-[-0.01em]">
             <Mark />
             Proofr Outreach
           </p>
 
-          <nav aria-label="Steps" className="flex w-full items-center sm:w-auto">
+          <nav aria-label="Steps" className="-mx-1 flex w-full items-center sm:mx-0 sm:w-auto">
             {STEPS.map((s, i) => {
               const disabled = s.id !== 'background' && !ready
               const current = step === s.id
               const done = i < stepIndex
               return (
                 <Fragment key={s.id}>
-                  {i > 0 && <span aria-hidden="true" className="mx-2 h-px min-w-3 flex-1 bg-rule sm:mx-3 sm:w-8 sm:flex-none" />}
+                  {i > 0 && <span aria-hidden="true" className="mx-2 h-px min-w-3 flex-1 bg-line-strong sm:mx-1 sm:w-3 sm:flex-none" />}
                   <button
                     type="button"
                     disabled={disabled}
@@ -97,17 +98,17 @@ function App() {
                         return
                       setStep(s.id)
                     }}
-                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-chip border-b-2 px-1 py-1.5 text-[0.8125rem] sm:text-[0.9375rem] ${
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] border-b-2 px-1 py-1.5 text-[0.8125rem] sm:px-2.5 sm:text-[0.875rem] ${
                       current
-                        ? 'border-post font-bold text-ink'
+                        ? 'border-post font-semibold text-fg'
                         : done
-                          ? 'border-transparent font-medium text-ink hover:border-rule'
-                          : 'border-transparent font-medium text-graphite hover:text-ink'
-                    } disabled:cursor-not-allowed disabled:text-graphite/50 disabled:hover:text-graphite/50`}
+                          ? 'border-transparent text-fg hover:border-line-strong'
+                          : 'border-transparent text-muted hover:text-fg'
+                    } disabled:cursor-not-allowed disabled:text-muted/45 disabled:hover:text-muted/45`}
                   >
                     {s.label}
                     {done && (
-                      <svg aria-hidden="true" viewBox="0 0 20 20" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <svg aria-hidden="true" viewBox="0 0 20 20" className="size-3.5 text-green" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                         <path d="m4 10 4 4 8-8" />
                       </svg>
                     )}
@@ -119,7 +120,8 @@ function App() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
+      <div className="mx-auto max-w-[1180px] px-4 pb-10 pt-8 sm:px-7 sm:pt-12">
+        <main key={step} className="step-in">
         {step === 'background' && (
           <BackgroundStep
             saved={profile}
@@ -149,8 +151,9 @@ function App() {
             onGoPeople={() => setStep('people')}
           />
         )}
+        </main>
 
-        <footer className="mt-16 border-t border-rule pt-4 text-[0.8125rem] text-graphite">
+        <footer className="mt-20 border-t border-line pt-5 text-[0.8125rem] text-muted">
           <p>
             Data: {startupCount} India-based YC startups and {founderCount} founders from public YC pages. Test mode:
             every email is addressed to you. Your profile and drafts stay in this browser.
@@ -160,11 +163,11 @@ function App() {
               href={`${REPO}/blob/main/docs/methodology.md`}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-ink"
+              className="link hover:text-fg"
             >
               Methodology
             </a>
-            <a href={REPO} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
+            <a href={REPO} target="_blank" rel="noopener noreferrer" className="link hover:text-fg">
               Source
             </a>
           </p>
