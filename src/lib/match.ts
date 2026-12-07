@@ -145,3 +145,17 @@ export function rankAll(p: UserProfile, startups: Startup[], lexicon: Lexicon): 
 export function matchLevel(score: number): 'Strong' | 'Good' | 'Some' | 'Low' {
   return score >= 40 ? 'Strong' : score >= 20 ? 'Good' : score >= 8 ? 'Some' : 'Low'
 }
+
+const THREAD_KINDS: ReasonKind[] = ['school', 'company', 'city', 'interest']
+
+// How many founders each of your schools, companies, cities and interests reaches, busiest first.
+export function threadCounts(matches: Match[], max = 8): { label: string; count: number }[] {
+  const count = new Map<string, number>()
+  for (const m of matches)
+    for (const label of new Set(m.reasons.filter((r) => THREAD_KINDS.includes(r.kind)).map((r) => r.label)))
+      count.set(label, (count.get(label) ?? 0) + 1)
+  return [...count]
+    .map(([label, n]) => ({ label, count: n }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, max)
+}

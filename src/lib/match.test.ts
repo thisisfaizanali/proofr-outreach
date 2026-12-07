@@ -5,7 +5,8 @@ import startups from '../data/startups.json'
 import type { Founder, Lexicon, Startup, UserProfile } from '../types'
 import { extractProfile } from './extract'
 import { emptyProfile } from './store'
-import { cleanRole, matchFounder, matchLevel, possessive, rankAll, startupCities, withArticle } from './match'
+import { cleanRole, matchFounder, matchLevel, possessive, rankAll, startupCities, threadCounts, withArticle } from './match'
+import type { Match, Reason } from './match'
 
 const lexicon = lexiconJson as Lexicon
 
@@ -189,5 +190,27 @@ describe('real data smoke test', () => {
     const r = rankAll({ ...emptyProfile, ...extractProfile(text, lexicon) }, startups as Startup[], lexicon)
     expect(r).toHaveLength(78)
     expect(r[0].score).toBeGreaterThan(0)
+  })
+})
+
+describe('threadCounts', () => {
+  const r = (kind: Reason['kind'], label: string): Reason => ({ kind, label, fact: '', weight: 1 })
+  const m = (...reasons: Reason[]) => ({ reasons }) as Match
+  it('counts founders per shared school, company, city and interest, busiest first', () => {
+    const matches = [
+      m(r('company', 'Swiggy'), r('city', 'Bengaluru'), r('skill', 'Python')),
+      m(r('school', 'IIT Delhi'), r('city', 'Bengaluru')),
+      m(r('city', 'Bengaluru'), r('role', 'Engineer')),
+      m(),
+    ]
+    expect(threadCounts(matches)).toEqual([
+      { label: 'Bengaluru', count: 3 },
+      { label: 'Swiggy', count: 1 },
+      { label: 'IIT Delhi', count: 1 },
+    ])
+  })
+  it('caps the list', () => {
+    const matches = ['A', 'B', 'C'].map((x) => m(r('interest', x)))
+    expect(threadCounts(matches, 2)).toHaveLength(2)
   })
 })
