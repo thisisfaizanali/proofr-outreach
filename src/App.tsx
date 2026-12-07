@@ -185,6 +185,7 @@ function App() {
           match={open}
           email={emails.find((e) => e.founderId === open.founder.id)}
           hasDraft={Boolean(records[open.founder.id])}
+          canRecheck={sync.status !== 'local'}
           onDraft={() => onDraft(open.founder.id)}
           onClose={() => setOpenId(null)}
         />

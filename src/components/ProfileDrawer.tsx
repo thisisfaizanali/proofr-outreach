@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import domainsJson from '../data/domains.json'
 import { matchLevel, startupCities } from '../lib/match'
 import type { Match } from '../lib/match'
+import { recheckEmail } from '../lib/sync'
+import type { LiveEmail } from '../lib/sync'
 import type { DomainInfo, EmailGuess, EmailStatus } from '../types'
 import PostmarkRing from './PostmarkRing'
 import Stamp from './Stamp'
@@ -13,6 +15,7 @@ interface Props {
   match: Match
   email: EmailGuess | undefined
   hasDraft: boolean
+  canRecheck: boolean
   onDraft: () => void
   onClose: () => void
 }
@@ -54,13 +57,29 @@ function Chips({ items, empty }: { items: string[]; empty: string }) {
   )
 }
 
-export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose }: Props) {
+const PROVIDER = { google: 'Google', microsoft: 'Microsoft', zoho: 'Zoho', other: 'another provider' }
+
+function checkText(live: LiveEmail['live']) {
+  if (!live) return 'Could not reach the checker'
+  if (!live.mx) return 'Checked just now: the domain has no mail server'
+  return `Checked just now: domain accepts mail (${PROVIDER[live.provider ?? 'other']})`
+}
+
+export default function ProfileDrawer({ match, email, hasDraft, canRecheck, onDraft, onClose }: Props) {
   const { startup: s, founder: f } = match
   const panel = useRef<HTMLDivElement>(null)
   const overlay = useRef<HTMLDivElement>(null)
   const ring = useRef<SVGSVGElement>(null)
   const [more, setMore] = useState(false)
   const [today] = useState(() => new Date())
+  const [check, setCheck] = useState<'busy' | string | null>(null)
+  const recheck = () => {
+    setCheck('busy')
+    recheckEmail(f.id).then(
+      (r) => setCheck(checkText(r.live)),
+      () => setCheck(checkText(null)),
+    )
+  }
   const close = useRef(onClose)
   useEffect(() => {
     close.current = onClose
@@ -221,6 +240,18 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
                     ))}
                   </ul>
                 </div>
+              )}
+              {canRecheck && (
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <button type="button" onClick={recheck} disabled={check === 'busy'} className={`${link} text-fg disabled:opacity-60`}>
+                    Recheck domain
+                  </button>
+                  {check && (
+                    <span role="status" className="text-[0.875rem] text-muted">
+                      {check === 'busy' ? 'Checking...' : check}
+                    </span>
+                  )}
+                </p>
               )}
               <p className="text-[0.8125rem] text-muted">Never sent to real founders in this demo.</p>
             </>
