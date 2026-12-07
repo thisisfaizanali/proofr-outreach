@@ -19,23 +19,25 @@ export default function ChipInput({ label, values, onChange, suggestions }: Prop
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium text-slate-700">
+      <label htmlFor={id} className="mb-1.5 block text-[0.875rem] font-semibold">
         {label}
       </label>
       <div className="mb-2 flex flex-wrap gap-2">
         {values.map((v) => (
           <span
             key={v}
-            className="inline-flex items-center gap-1 rounded-full bg-indigo-50 py-1 pl-3 pr-1 text-sm text-indigo-700"
+            className="inline-flex items-center gap-1 rounded-chip bg-ink py-1 pl-3 pr-1 text-[0.875rem] font-medium text-sheet"
           >
             {v}
             <button
               type="button"
               aria-label={`Remove ${v}`}
               onClick={() => onChange(values.filter((x) => x !== v))}
-              className="flex h-5 w-5 items-center justify-center rounded-full hover:bg-indigo-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+              className="flex size-5 items-center justify-center rounded-chip hover:bg-sheet/20"
             >
-              &times;
+              <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                <path d="m2.5 2.5 7 7m0-7-7 7" />
+              </svg>
             </button>
           </span>
         ))}
@@ -56,7 +58,7 @@ export default function ChipInput({ label, values, onChange, suggestions }: Prop
             add(draft)
           }
         }}
-        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"
+        className="w-full rounded-chip border border-rule bg-sheet px-3 py-2 text-[0.9375rem] hover:border-graphite/60"
       />
       <datalist id={`${id}-list`}>
         {suggestions.map((s) => (
