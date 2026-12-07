@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import lexiconJson from '../data/lexicon.json'
 import startupsJson from '../data/startups.json'
-import { rankAll, startupCities } from '../lib/match'
+import { rankAll, startupCities, threadCounts } from '../lib/match'
 import type { Match } from '../lib/match'
 import type { OutreachRecord } from '../lib/outreach'
 import type { Lexicon, Startup, UserProfile } from '../types'
@@ -22,21 +22,26 @@ interface Props {
   onOpen: (founderId: string) => void
 }
 
-const fieldCls = 'field w-auto bg-raised py-2.5'
+const fieldCls = 'field w-auto bg-transparent py-2 text-[0.875rem]'
 
 export default function PeopleStep({ profile, records, onOpen }: Props) {
   const [query, setQuery] = useState('')
   const [industry, setIndustry] = useState('')
   const [openOnly, setOpenOnly] = useState(false)
   const [sort, setSort] = useState<'match' | 'company'>('match')
+  const [thread, setThread] = useState<string | null>(null)
 
   const all = useMemo(() => rankAll(profile, startups, lexicon), [profile])
+  const threads = useMemo(() => threadCounts(all), [all])
+  const sharing = all.filter((m) => m.score > 0).length
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase()
-    const rows = all.filter(({ startup: s, founder: f }) => {
+    const rows = all.filter((m) => {
+      const { startup: s, founder: f } = m
       if (industry && s.industry !== industry) return false
       if (openOnly && !s.hiring) return false
+      if (thread && !m.reasons.some((r) => r.label === thread)) return false
       if (!q) return true
       return [f.name, s.name, f.title, s.oneLiner].some((t) => t?.toLowerCase().includes(q))
     })
@@ -46,7 +51,15 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
             a.startup.name.localeCompare(b.startup.name) || a.founder.name.localeCompare(b.founder.name),
         )
       : rows
-  }, [all, query, industry, openOnly, sort])
+  }, [all, query, industry, openOnly, sort, thread])
+
+  const filtered = Boolean(thread || query.trim() || industry || openOnly)
+  const clear = () => {
+    setThread(null)
+    setQuery('')
+    setIndustry('')
+    setOpenOnly(false)
+  }
 
   const [enter] = useState(() => !entered)
   useEffect(() => {
@@ -55,12 +68,37 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
 
   return (
     <div>
-      <h1 className="display text-[30px] leading-[1.08] sm:text-[40px]">Founders you share something with</h1>
+      <h1 className="display text-[30px] leading-[1.08] sm:text-[40px]">
+        You share something with {sharing} {sharing === 1 ? 'founder' : 'founders'}.
+      </h1>
       <p className="mt-2 text-muted">
-        {all.length} founders at {startups.length} startups, ranked by what you have in common.
+        Out of {all.length} founders at {startups.length} startups. Pull a thread to see who shares it.
       </p>
 
-      <div className="mb-5 mt-7 flex flex-wrap items-center gap-x-3 gap-y-2.5">
+      {threads.length > 0 && (
+        <div role="group" aria-label="Filter by what you share" className="mt-7 flex flex-wrap gap-2">
+          {threads.map((t) => {
+            const on = thread === t.label
+            return (
+              <button
+                key={t.label}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setThread(on ? null : t.label)}
+                className={`inline-flex items-center gap-2 rounded-chip border px-3 py-1.5 text-[0.9375rem] ${
+                  on ? 'border-post bg-post font-semibold text-ground' : 'border-line-strong text-fg hover:border-muted'
+                }`}
+              >
+                <span aria-hidden="true" className={`h-[2px] w-3 ${on ? 'bg-ground' : 'bg-post'}`} />
+                {t.label}
+                <span className={`tabular-nums ${on ? 'text-ground/75' : 'text-muted'}`}>{t.count}</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      <div className="mb-5 mt-5 flex flex-wrap items-center gap-x-3 gap-y-2.5 border-t border-line pt-5">
         <label className="relative min-w-56 flex-1 sm:max-w-sm">
           <span className="sr-only">Search founders and startups</span>
           <svg
@@ -98,7 +136,7 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
           <option value="match">Best match</option>
           <option value="company">Company A to Z</option>
         </select>
-        <label className="flex items-center gap-2 px-1 py-2 text-muted hover:text-fg">
+        <label className="flex items-center gap-2 px-1 py-2 text-[0.875rem] text-muted hover:text-fg">
           <input
             type="checkbox"
             checked={openOnly}
@@ -107,6 +145,16 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
           />
           Has an open role
         </label>
+        {filtered && (
+          <p role="status" className="ml-auto flex items-center gap-3 text-[0.875rem] text-muted">
+            <span className="tabular-nums">
+              Showing {shown.length} of {all.length}
+            </span>
+            <button type="button" onClick={clear} className="link text-fg">
+              Clear
+            </button>
+          </p>
+        )}
       </div>
 
       {shown.length === 0 ? (
