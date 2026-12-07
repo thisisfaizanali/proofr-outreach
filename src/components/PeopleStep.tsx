@@ -1,28 +1,27 @@
 import { useMemo, useState } from 'react'
 import lexiconJson from '../data/lexicon.json'
 import startupsJson from '../data/startups.json'
-import { matchLevel, rankAll, startupCities } from '../lib/match'
+import { rankAll, startupCities } from '../lib/match'
 import type { Match, ReasonKind } from '../lib/match'
 import type { OutreachRecord } from '../lib/outreach'
 import type { Lexicon, Startup, UserProfile } from '../types'
-import Logo from './Logo'
 import Postmark from './Postmark'
+import ScoreRing from './ScoreRing'
+import Stamp from './Stamp'
 
 const startups = startupsJson as Startup[]
 const lexicon = lexiconJson as Lexicon
 const industries = [...new Set(startups.flatMap((s) => (s.industry ? [s.industry] : [])))].sort()
 
-const LEVEL_BARS = { Strong: 4, Good: 3, Some: 2, Low: 1 }
-
-const NEUTRAL = 'border border-rule bg-paper text-graphite'
-const KIND_CLS: Record<ReasonKind, string> = {
-  school: 'bg-post-tint text-post',
-  company: 'bg-post-tint text-post',
-  skill: 'bg-airmail-tint text-airmail',
-  role: 'bg-airmail-tint text-airmail',
-  interest: NEUTRAL,
-  city: NEUTRAL,
-  hiring: NEUTRAL,
+// Red for shared schools and companies, air blue for role and skill fit, muted for the rest.
+const DOT: Record<ReasonKind, string> = {
+  school: 'bg-post',
+  company: 'bg-post',
+  skill: 'bg-air',
+  role: 'bg-air',
+  interest: '',
+  city: '',
+  hiring: '',
 }
 
 interface Props {
@@ -31,8 +30,7 @@ interface Props {
   onOpen: (founderId: string) => void
 }
 
-const fieldCls =
-  'rounded-chip border border-rule bg-sheet px-3 py-2 text-[0.9375rem] hover:border-graphite/60'
+const fieldCls = 'field w-auto bg-raised py-2.5'
 
 export default function PeopleStep({ profile, records, onOpen }: Props) {
   const [query, setQuery] = useState('')
@@ -59,21 +57,19 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
   }, [all, query, industry, openOnly, sort])
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-[2rem] font-extrabold leading-[1.1]">Founders you share something with</h1>
-        <p className="mt-2 text-graphite">
-          {all.length} founders at {startups.length} startups, ranked by what you have in common.
-        </p>
-      </div>
+    <div>
+      <h1 className="display text-[30px] leading-[1.08] sm:text-[40px]">Founders you share something with</h1>
+      <p className="mt-2 text-muted">
+        {all.length} founders at {startups.length} startups, ranked by what you have in common.
+      </p>
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-panel border border-rule bg-sheet p-3 sm:p-4">
-        <label className="relative min-w-48 flex-1">
+      <div className="mb-5 mt-7 flex flex-wrap items-center gap-x-3 gap-y-2.5">
+        <label className="relative min-w-56 flex-1 sm:max-w-sm">
           <span className="sr-only">Search founders and startups</span>
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-graphite"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.8"
@@ -85,32 +81,27 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
           <input
             type="search"
             value={query}
-            placeholder="Search founder, startup, title"
+            placeholder="Search founders or startups"
             onChange={(e) => setQuery(e.target.value)}
             className={`${fieldCls} w-full pl-9`}
           />
         </label>
-        <label className="flex min-w-36 flex-1 flex-col gap-1 text-graphite sm:flex-none sm:flex-row sm:items-center sm:gap-2">
-          Industry
-          <select value={industry} onChange={(e) => setIndustry(e.target.value)} className={`${fieldCls} w-full text-ink sm:w-auto`}>
-            <option value="">All</option>
-            {industries.map((i) => (
-              <option key={i}>{i}</option>
-            ))}
-          </select>
-        </label>
-        <label className="flex min-w-36 flex-1 flex-col gap-1 text-graphite sm:flex-none sm:flex-row sm:items-center sm:gap-2">
-          Sort
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value as 'match' | 'company')}
-            className={`${fieldCls} w-full text-ink sm:w-auto`}
-          >
-            <option value="match">Best match</option>
-            <option value="company">Company A to Z</option>
-          </select>
-        </label>
-        <label className="flex items-center gap-2">
+        <select aria-label="Industry" value={industry} onChange={(e) => setIndustry(e.target.value)} className={`${fieldCls} max-sm:flex-1`}>
+          <option value="">All industries</option>
+          {industries.map((i) => (
+            <option key={i}>{i}</option>
+          ))}
+        </select>
+        <select
+          aria-label="Sort by"
+          value={sort}
+          onChange={(e) => setSort(e.target.value as 'match' | 'company')}
+          className={`${fieldCls} max-sm:flex-1`}
+        >
+          <option value="match">Best match</option>
+          <option value="company">Company A to Z</option>
+        </select>
+        <label className="flex items-center gap-2 px-1 py-2 text-muted hover:text-fg">
           <input
             type="checkbox"
             checked={openOnly}
@@ -122,11 +113,11 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
       </div>
 
       {shown.length === 0 ? (
-        <p role="status" className="rounded-panel border border-rule bg-sheet p-10 text-center text-graphite">
+        <p role="status" className="panel p-10 text-center text-muted">
           No founders match these filters. Clear the search or filters to see everyone.
         </p>
       ) : (
-        <ul className="divide-y divide-rule overflow-hidden rounded-panel border border-rule bg-sheet">
+        <ul className="panel overflow-hidden">
           {shown.map((m) => (
             <Row key={m.founder.id} m={m} record={records[m.founder.id]} onOpen={onOpen} />
           ))}
@@ -136,54 +127,41 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
   )
 }
 
-function Meter({ level }: { level: keyof typeof LEVEL_BARS }) {
-  const on = LEVEL_BARS[level]
-  const fill = level === 'Strong' || level === 'Good' ? 'bg-post' : 'bg-ink'
-  return (
-    <span aria-hidden="true" className="flex h-4 items-end gap-0.5">
-      {[6, 9, 12, 16].map((h, i) => (
-        <span key={h} style={{ height: h }} className={`w-1 rounded-[1px] ${i < on ? fill : 'bg-rule'}`} />
-      ))}
-    </span>
-  )
-}
-
 function Row({ m, record, onOpen }: { m: Match; record: OutreachRecord | undefined; onOpen: (id: string) => void }) {
   const { startup: s, founder: f } = m
-  const level = matchLevel(m.score)
   const where = startupCities(s).join(', ') || s.city || ''
+  const meta = [[f.title, s.name].filter(Boolean).join(', '), s.oneLiner?.replace(/\.\s*$/, ''), where]
+    .filter(Boolean)
+    .join('. ')
+  const status = record && <Postmark status={record.status} sentAt={record.sentAt} />
   return (
-    <li className="relative flex gap-3 p-4 hover:bg-paper sm:gap-4 sm:p-5">
-      <Logo src={s.logo} name={s.name} />
-      <div className="min-w-0 flex-1">
-        <h2 className="font-semibold leading-snug">
-          {f.name}
-          {f.title && <span className="font-normal text-graphite">, {f.title}</span>}
-        </h2>
-        <p className="text-graphite">{[s.name, where].filter(Boolean).join(', ')}</p>
+    <li className="relative grid grid-cols-[56px_1fr] gap-x-4 border-t border-line px-4 py-[18px] [--hole:var(--color-raised)] first:border-t-0 hover:bg-raised-2 hover:[--hole:var(--color-raised-2)] has-[:focus-visible]:bg-raised-2 has-[:focus-visible]:[--hole:var(--color-raised-2)] sm:grid-cols-[56px_1fr_auto] sm:items-center sm:gap-x-5 sm:px-[22px]">
+      <Stamp src={s.logo} name={s.name} size="sm" />
+      <div className="min-w-0">
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="font-serif text-[1.3125rem] leading-[1.2] tracking-[-0.01em]">{f.name}</h2>
+          <ScoreRing score={m.score} className="-mr-1 -mt-1 size-14 sm:hidden" />
+        </div>
+        <p className="mt-0.5 text-[0.875rem] text-muted">{meta}</p>
         {m.reasons.length > 0 && (
           <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Why you match">
             {m.reasons.slice(0, 4).map((r) => (
-              <li key={r.kind + r.label} className={`rounded-chip px-2 py-0.5 text-[0.8125rem] font-medium ${KIND_CLS[r.kind]}`}>
+              <li key={r.kind + r.label} className="chip">
+                <span aria-hidden="true" className={`dot ${DOT[r.kind]}`} />
                 {r.label}
               </li>
             ))}
           </ul>
         )}
+        {status && <p className="mt-3 sm:hidden">{status}</p>}
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-1 text-right">
-        <Meter level={level} />
-        <span className="text-[0.8125rem] text-graphite">
-          {level} <span className="tabular-nums">{m.score}</span>
-        </span>
-        {record && (
-          <span className="mt-1.5 pr-1">
-            <Postmark status={record.status} sentAt={record.sentAt} />
-          </span>
-        )}
+      <div className="hidden items-center gap-5 sm:flex">
+        {status}
+        <ScoreRing score={m.score} className="-mr-1.5 size-[74px]" />
       </div>
       <button
         type="button"
+        data-nopress
         onClick={() => onOpen(f.id)}
         aria-label={`View profile of ${f.name}`}
         className="absolute inset-0 focus-visible:outline-offset-[-2px]"

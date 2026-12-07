@@ -5,7 +5,7 @@ import type { OutreachRecord, OutreachStatus } from '../lib/outreach'
 import type { Match } from '../lib/match'
 import type { EmailGuess, UserProfile } from '../types'
 import Composer from './Composer'
-import Logo from './Logo'
+import Stamp from './Stamp'
 import Postmark from './Postmark'
 
 const emails = emailsJson as EmailGuess[]
@@ -48,20 +48,16 @@ export default function OutreachStep({
   const [now] = useState(() => new Date())
 
   const all = Object.values(records).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-  const title = <h1 className="text-[2rem] font-extrabold leading-[1.1]">Your outreach</h1>
+  const title = <h1 className="display text-[30px] leading-[1.08] sm:text-[40px]">Your outreach</h1>
   if (all.length === 0)
     return (
       <div className="space-y-6">
         {title}
-        <section className="rounded-panel border border-rule bg-sheet p-10 text-center">
-          <p className="mx-auto max-w-[44ch] text-graphite">
+        <section className="panel p-10 text-center">
+          <p className="mx-auto max-w-[44ch] text-muted">
             No drafts yet. Open a founder in People and click Draft email.
           </p>
-          <button
-            type="button"
-            onClick={onGoPeople}
-            className="mt-5 rounded-chip bg-post px-5 py-2.5 font-semibold text-white hover:bg-post-dark"
-          >
+          <button type="button" onClick={onGoPeople} className="btn btn-post mt-6">
             Go to People
           </button>
         </section>
@@ -88,7 +84,7 @@ export default function OutreachStep({
       <div
         role="group"
         aria-label="Filter by status"
-        className="flex gap-1 overflow-x-auto rounded-panel border border-rule bg-sheet p-1 md:flex-wrap"
+        className="panel flex gap-1 overflow-x-auto p-1 md:w-fit md:flex-wrap"
       >
         {pills.map((p) => (
           <button
@@ -96,22 +92,19 @@ export default function OutreachStep({
             type="button"
             aria-pressed={filter === p.id}
             onClick={() => setFilter(p.id)}
-            className={`shrink-0 whitespace-nowrap rounded-chip px-3 py-1.5 font-medium ${
-              filter === p.id ? 'bg-ink text-sheet' : 'hover:bg-paper'
+            className={`shrink-0 whitespace-nowrap rounded-[7px] px-3 py-1.5 font-medium ${
+              filter === p.id ? 'bg-raised-2 text-fg shadow-[inset_0_0_0_1px_var(--color-line-strong)]' : 'text-muted hover:text-fg'
             }`}
           >
             {p.label}{' '}
-            <span className={`tabular-nums ${filter === p.id ? 'text-sheet/75' : 'text-graphite'}`}>{p.n}</span>
+            <span className={`tabular-nums ${filter === p.id ? 'text-post-soft' : 'text-muted'}`}>{p.n}</span>
           </button>
         ))}
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-3 xl:grid-cols-[19rem_1fr]">
-        <ul
-          className="divide-y divide-rule overflow-hidden rounded-panel border border-rule bg-sheet lg:col-span-1 xl:col-span-1"
-          aria-label="Drafts"
-        >
-          {shown.length === 0 && <li className="p-4 text-graphite">Nothing with this status.</li>}
+      <div className="grid items-start gap-6 lg:grid-cols-3 xl:grid-cols-[17rem_1fr]">
+        <ul className="panel divide-y divide-line overflow-hidden lg:col-span-1 xl:col-span-1" aria-label="Drafts">
+          {shown.length === 0 && <li className="p-4 text-muted">Nothing with this status.</li>}
           {shown.map((r) => {
             const m = matches.find((x) => x.founder.id === r.founderId)
             const active = r.founderId === current.founderId
@@ -121,23 +114,26 @@ export default function OutreachStep({
                   type="button"
                   aria-current={active ? 'true' : undefined}
                   onClick={() => onSelect(r.founderId)}
-                  className={`flex w-full gap-3 p-3 text-left hover:bg-paper focus-visible:outline-offset-[-2px] ${
-                    active ? 'bg-paper shadow-[inset_3px_0_0_var(--color-post)]' : ''
+                  data-nopress
+                  className={`flex w-full gap-3.5 p-3.5 text-left focus-visible:outline-offset-[-2px] ${
+                    active
+                      ? 'bg-raised-2 shadow-[inset_3px_0_0_var(--color-post)] [--hole:var(--color-raised-2)]'
+                      : '[--hole:var(--color-raised)] hover:bg-raised-2 hover:[--hole:var(--color-raised-2)]'
                   }`}
                 >
-                  <Logo src={m?.startup.logo ?? null} name={m?.startup.name ?? r.startupId} className="size-8" />
+                  <Stamp src={m?.startup.logo ?? null} name={m?.startup.name ?? r.startupId} size="sm" />
                   <span className="min-w-0 flex-1">
-                    <span className="block font-semibold leading-snug">{m?.founder.name ?? r.founderId}</span>
-                    <span className="block text-graphite">{m?.startup.name ?? r.startupId}</span>
-                    <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                    <span className="block font-serif text-[1.125rem] leading-snug">{m?.founder.name ?? r.founderId}</span>
+                    <span className="block text-[0.875rem] text-muted">{m?.startup.name ?? r.startupId}</span>
+                    <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5">
                       <Postmark status={r.status} sentAt={r.sentAt} />
                       {isFollowUpDue(r, now) && (
-                        <span className="rounded-chip bg-amber/10 px-2 py-0.5 text-[0.8125rem] font-medium text-amber">
+                        <span className="rounded-full bg-gold/12 px-2.5 py-0.5 text-[0.8125rem] font-medium text-gold">
                           Follow-up due
                         </span>
                       )}
                     </span>
-                    <span className="mt-1 block text-[0.8125rem] text-graphite">Updated {ago(r.updatedAt, now)}</span>
+                    <span className="mt-1.5 block text-[0.8125rem] text-muted">Updated {ago(r.updatedAt, now)}</span>
                   </span>
                 </button>
               </li>

@@ -44,12 +44,11 @@ interface Props {
   onDirtyChange: (dirty: boolean) => void
 }
 
-const inputCls =
-  'w-full rounded-chip border border-rule bg-sheet px-3 py-2 text-[0.9375rem] hover:border-graphite/60'
-const labelCls = 'mb-1.5 block text-[0.875rem] font-semibold'
-const groupCls = 'border-t border-rule pt-5 text-[1.0625rem] font-semibold'
-const sheetCls = 'rounded-panel border border-rule bg-sheet p-5 sm:p-7'
-const secondaryBtn = 'rounded-chip border border-ink px-4 py-2 font-semibold text-ink hover:bg-paper'
+const inputCls = 'field'
+const labelCls = 'mb-1.5 block text-[0.875rem] font-medium'
+const groupCls = 'border-t border-line pt-5 text-[1.0625rem] font-semibold'
+const panelCls = 'panel p-5 sm:p-7'
+const secondaryBtn = 'btn btn-outline px-4 py-2.5'
 
 export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }: Props) {
   const [form, setForm] = useState<UserProfile>(saved)
@@ -144,19 +143,19 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
         />
       ) : (
         <div>
-          <h1 className="text-[2rem] font-extrabold leading-[1.1]">Your background</h1>
-          <p className="mt-2 max-w-[60ch] text-graphite">
+          <h1 className="display text-[30px] leading-[1.08] sm:text-[40px]">Your background</h1>
+          <p className="mt-2 max-w-[60ch] text-muted">
             Your CV and preferences decide who you match. Everything stays in this browser.
           </p>
         </div>
       )}
 
       <div className="grid items-start gap-6 lg:grid-cols-12">
-        <section className={`${sheetCls} lg:sticky lg:top-24 lg:col-span-5`} aria-labelledby="src-h">
-          <h2 id="src-h" className="text-[1.25rem] font-bold">
+        <section className={`${panelCls} lg:sticky lg:top-24 lg:col-span-5`} aria-labelledby="src-h">
+          <h2 id="src-h" className="display text-[1.625rem]">
             Start from your CV
           </h2>
-          <p className="mt-1 text-graphite">
+          <p className="mt-1.5 text-muted">
             Upload a PDF or text file, paste the text, or try a sample. Everything stays in your browser.
           </p>
 
@@ -173,16 +172,18 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
               const f = e.dataTransfer.files[0]
               if (f) void readFile(f)
             }}
-            className={`mt-5 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-panel border border-dashed px-4 py-8 text-center focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-post ${
-              dragging ? 'border-post bg-post-tint' : 'border-graphite/50 bg-sheet hover:border-ink'
+            className={`relative mt-6 flex cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-lg border border-dashed px-4 pb-8 pt-10 text-center focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-post ${
+              dragging ? 'border-post bg-post/10' : 'border-line-strong bg-ground/50 hover:border-muted'
             }`}
           >
-            <svg aria-hidden="true" viewBox="0 0 32 32" className="mb-1 size-8 text-graphite" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
-              <rect x="3.5" y="7.5" width="25" height="17" rx="2" />
-              <path d="m4.5 9 11.5 8.5L27.5 9" />
+            <span aria-hidden="true" className="airmail-edge absolute inset-x-0 top-0 h-1.5 opacity-80" />
+            <svg aria-hidden="true" viewBox="0 0 56 40" className="mb-2 h-10 w-14 text-muted" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
+              <rect x="1.5" y="1.5" width="53" height="37" rx="2.5" />
+              <path d="m2.5 3 25.5 19L53.5 3M2.5 37.5l19-15M53.5 37.5l-19-15" />
+              <rect x="42" y="6" width="8" height="9.5" className="text-post" stroke="currentColor" strokeDasharray="1.5 1.2" />
             </svg>
             <span className="font-semibold">{busy ? 'Reading file...' : 'Drop your CV here or choose a file'}</span>
-            <span className="text-[0.8125rem] text-graphite">PDF or text</span>
+            <span className="text-[0.8125rem] text-muted">PDF or text</span>
             <input
               ref={fileRef}
               type="file"
@@ -218,14 +219,14 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
           </div>
 
           {feedback && (
-            <p role="status" className={`mt-4 font-medium ${feedback.ok ? 'text-stamp' : 'text-post-dark'}`}>
+            <p role="status" className={`mt-4 font-medium ${feedback.ok ? 'text-green' : 'text-post-soft'}`}>
               {feedback.msg}
             </p>
           )}
         </section>
 
-        <section ref={profileRef} className={`${sheetCls} space-y-8 lg:col-span-7`} aria-labelledby="prof-h">
-          <h2 id="prof-h" className="text-[1.25rem] font-bold">
+        <section ref={profileRef} className={`${panelCls} space-y-8 lg:col-span-7`} aria-labelledby="prof-h">
+          <h2 id="prof-h" className="display text-[1.625rem]">
             Your profile
           </h2>
 
@@ -316,18 +317,14 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
                 onChange={(e) => set('pitch', e.target.value)}
                 className={inputCls}
               />
-              <p className="mt-1 text-right text-[0.8125rem] text-graphite">
+              <p className="mt-1 text-right text-[0.8125rem] tabular-nums text-muted">
                 {form.pitch.length}/{PITCH_MAX}
               </p>
             </div>
           </div>
 
-          <div className="sticky bottom-0 z-10 -mx-5 -mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule bg-sheet px-5 py-3 sm:-mx-7 sm:-mb-7 sm:px-7 md:static md:mx-0 md:mb-0 md:bg-transparent md:p-0 md:pt-6">
-            <button
-              type="button"
-              onClick={() => onSave(form)}
-              className="rounded-chip bg-post px-5 py-2.5 font-semibold text-white hover:bg-post-dark"
-            >
+          <div className="sticky bottom-0 z-10 -mx-5 -mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-b-panel border-t border-line bg-raised/95 px-5 py-3 backdrop-blur-md sm:-mx-7 sm:-mb-7 sm:px-7 md:static md:mx-0 md:mb-0 md:bg-transparent md:p-0 md:pt-6 md:backdrop-blur-none">
+            <button type="button" onClick={() => onSave(form)} className="btn btn-post">
               Save and find people
             </button>
             {!isSaved && (
@@ -336,7 +333,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
               </span>
             )}
             {isSaved && JSON.stringify(saved) !== JSON.stringify(emptyProfile) && (
-              <span role="status" className="font-medium text-stamp">
+              <span role="status" className="font-medium text-green">
                 Saved
               </span>
             )}
@@ -349,7 +346,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
                   setFeedback(null)
                 }
               }}
-              className="ml-auto rounded-chip text-graphite underline hover:text-ink"
+              className="link ml-auto text-muted hover:text-fg"
             >
               Clear profile
             </button>
