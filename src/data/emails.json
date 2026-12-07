@@ -7,35 +7,44 @@
     "candidates": [
       {
         "email": "utkarsh@adalat.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "utkarsh.saxena@adalat.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "utkarshsaxena@adalat.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "usaxena@adalat.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "u.saxena@adalat.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "utkarsh_saxena@adalat.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "saxena@adalat.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "utkarsh@adalat.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "adalat-ai--arghya-bhattacharya",
@@ -45,35 +54,44 @@
     "candidates": [
       {
         "email": "arghya@adalat.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "arghya.bhattacharya@adalat.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "arghyabhattacharya@adalat.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "abhattacharya@adalat.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.bhattacharya@adalat.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "arghya_bhattacharya@adalat.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "bhattacharya@adalat.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "arghya@adalat.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "aiprise--chaitanya-sarda",
@@ -83,35 +101,44 @@
     "candidates": [
       {
         "email": "chaitanya@aiprise.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "chaitanya.sarda@aiprise.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "chaitanyasarda@aiprise.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "csarda@aiprise.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "c.sarda@aiprise.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "chaitanya_sarda@aiprise.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "sarda@aiprise.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "chaitanya@aiprise.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "aiprise--rushabh-shah",
@@ -121,35 +148,44 @@
     "candidates": [
       {
         "email": "rushabh@aiprise.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "rushabh.shah@aiprise.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "rushabhshah@aiprise.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "rshah@aiprise.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "r.shah@aiprise.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "rushabh_shah@aiprise.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "shah@aiprise.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "rushabh@aiprise.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "aktoria-robotics--jaskaran-singh-walia",
@@ -159,35 +195,44 @@
     "candidates": [
       {
         "email": "jaskaran@aktoria.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "jaskaran.walia@aktoria.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "jaskaranwalia@aktoria.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "jwalia@aktoria.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "j.walia@aktoria.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "jaskaran_walia@aktoria.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "walia@aktoria.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "jaskaran@aktoria.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "aktoria-robotics--shreenabh-agrawal",
@@ -197,35 +242,44 @@
     "candidates": [
       {
         "email": "shreenabh@aktoria.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "shreenabh.agrawal@aktoria.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "shreenabhagrawal@aktoria.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "sagrawal@aktoria.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.agrawal@aktoria.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "shreenabh_agrawal@aktoria.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "agrawal@aktoria.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "shreenabh@aktoria.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "alaan--parthi-duraisamy",
@@ -235,35 +289,44 @@
     "candidates": [
       {
         "email": "parthi@alaan.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "parthi.duraisamy@alaan.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "parthiduraisamy@alaan.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "pduraisamy@alaan.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "p.duraisamy@alaan.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "parthi_duraisamy@alaan.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "duraisamy@alaan.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "parthi@alaan.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "alaan--karun-kurien",
@@ -273,35 +336,44 @@
     "candidates": [
       {
         "email": "karun@alaan.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "karun.kurien@alaan.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "karunkurien@alaan.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "kkurien@alaan.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "k.kurien@alaan.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "karun_kurien@alaan.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "kurien@alaan.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "karun@alaan.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "algotest--raghav-malik",
@@ -311,35 +383,44 @@
     "candidates": [
       {
         "email": "raghav@algotest.in",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "raghav.malik@algotest.in",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "raghavmalik@algotest.in",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "rmalik@algotest.in",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "r.malik@algotest.in",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "raghav_malik@algotest.in",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "malik@algotest.in",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "raghav@algotest.in",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "apollo-3--tanmaay-k",
@@ -349,35 +430,44 @@
     "candidates": [
       {
         "email": "tanmaay@apollofirst.xyz",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "tanmaay.k@apollofirst.xyz",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "tanmaayk@apollofirst.xyz",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "tk@apollofirst.xyz",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "t.k@apollofirst.xyz",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "tanmaay_k@apollofirst.xyz",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "k@apollofirst.xyz",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "tanmaay@apollofirst.xyz",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "apollo-3--s-g",
@@ -387,35 +477,44 @@
     "candidates": [
       {
         "email": "s@apollofirst.xyz",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "s.g@apollofirst.xyz",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sg@apollofirst.xyz",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "sg@apollofirst.xyz",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.g@apollofirst.xyz",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "s_g@apollofirst.xyz",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "g@apollofirst.xyz",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "s@apollofirst.xyz",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "aravolta--margarita-groisman",
@@ -425,35 +524,46 @@
     "candidates": [
       {
         "email": "margarita@aravolta.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "margarita.groisman@aravolta.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "margaritagroisman@aravolta.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "mgroisman@aravolta.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "m.groisman@aravolta.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "margarita_groisman@aravolta.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "groisman@aravolta.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "margarita@aravolta.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "published",
+    "evidence": "Published on https://www.aravolta.com/contact.",
+    "sources": [
+      "https://www.aravolta.com/contact"
+    ]
   },
   {
     "founderId": "aravolta--jack-sutton",
@@ -463,35 +573,46 @@
     "candidates": [
       {
         "email": "jack@aravolta.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "jack.sutton@aravolta.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "jacksutton@aravolta.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "jsutton@aravolta.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "j.sutton@aravolta.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "jack_sutton@aravolta.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "sutton@aravolta.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "jack@aravolta.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "published",
+    "evidence": "Published on https://www.aravolta.com/contact.",
+    "sources": [
+      "https://www.aravolta.com/contact"
+    ]
   },
   {
     "founderId": "atrisa--sayan-mitra",
@@ -501,35 +622,44 @@
     "candidates": [
       {
         "email": "sayan@atrisa.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sayan.mitra@atrisa.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sayanmitra@atrisa.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "smitra@atrisa.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.mitra@atrisa.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sayan_mitra@atrisa.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "mitra@atrisa.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sayan@atrisa.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "atrisa--rithik-jain",
@@ -539,35 +669,44 @@
     "candidates": [
       {
         "email": "rithik@atrisa.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "rithik.jain@atrisa.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "rithikjain@atrisa.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "rjain@atrisa.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "r.jain@atrisa.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "rithik_jain@atrisa.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "jain@atrisa.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "rithik@atrisa.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "atrisa--atman-kar",
@@ -577,35 +716,44 @@
     "candidates": [
       {
         "email": "atman@atrisa.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "atman.kar@atrisa.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "atmankar@atrisa.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "akar@atrisa.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.kar@atrisa.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "atman_kar@atrisa.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "kar@atrisa.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "atman@atrisa.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "bolna-ai--maitreya-wagh",
@@ -615,35 +763,44 @@
     "candidates": [
       {
         "email": "maitreya@bolna.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "maitreya.wagh@bolna.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "maitreyawagh@bolna.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "mwagh@bolna.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "m.wagh@bolna.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "maitreya_wagh@bolna.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "wagh@bolna.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "maitreya@bolna.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "bolna-ai--prateek-sachan",
@@ -653,35 +810,44 @@
     "candidates": [
       {
         "email": "prateek@bolna.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "prateek.sachan@bolna.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "prateeksachan@bolna.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "psachan@bolna.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "p.sachan@bolna.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "prateek_sachan@bolna.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "sachan@bolna.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "prateek@bolna.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "cardboard--saksham-aggarwal",
@@ -691,35 +857,44 @@
     "candidates": [
       {
         "email": "saksham@cardboard.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "saksham.aggarwal@cardboard.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sakshamaggarwal@cardboard.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "saggarwal@cardboard.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.aggarwal@cardboard.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "saksham_aggarwal@cardboard.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "aggarwal@cardboard.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "saksham@cardboard.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "cardboard--ishan-sharma",
@@ -729,35 +904,44 @@
     "candidates": [
       {
         "email": "ishan@cardboard.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "ishan.sharma@cardboard.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "ishansharma@cardboard.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "isharma@cardboard.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "i.sharma@cardboard.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "ishan_sharma@cardboard.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "sharma@cardboard.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "ishan@cardboard.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "clickpe--shashwat-shrikhande",
@@ -767,35 +951,44 @@
     "candidates": [
       {
         "email": "shashwat@clickpe.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "shashwat.shrikhande@clickpe.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "shashwatshrikhande@clickpe.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "sshrikhande@clickpe.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.shrikhande@clickpe.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "shashwat_shrikhande@clickpe.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "shrikhande@clickpe.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "shashwat@clickpe.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "clickpe--saurabh-gupta",
@@ -805,35 +998,44 @@
     "candidates": [
       {
         "email": "saurabh@clickpe.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "saurabh.gupta@clickpe.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "saurabhgupta@clickpe.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "sgupta@clickpe.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.gupta@clickpe.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "saurabh_gupta@clickpe.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "gupta@clickpe.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "saurabh@clickpe.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "clinikally--arjun-soin",
@@ -843,35 +1045,44 @@
     "candidates": [
       {
         "email": "arjun@clinikally.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "arjun.soin@clinikally.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "arjunsoin@clinikally.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "asoin@clinikally.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.soin@clinikally.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "arjun_soin@clinikally.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "soin@clinikally.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "arjun@clinikally.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "coulomb-ai--khushboo-shrivastava",
@@ -881,35 +1092,44 @@
     "candidates": [
       {
         "email": "khushboo@coulomb.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "khushboo.shrivastava@coulomb.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "khushbooshrivastava@coulomb.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "kshrivastava@coulomb.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "k.shrivastava@coulomb.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "khushboo_shrivastava@coulomb.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "shrivastava@coulomb.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "khushboo@coulomb.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "coulomb-ai--santanu-mondal",
@@ -919,35 +1139,44 @@
     "candidates": [
       {
         "email": "santanu@coulomb.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "santanu.mondal@coulomb.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "santanumondal@coulomb.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "smondal@coulomb.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.mondal@coulomb.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "santanu_mondal@coulomb.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "mondal@coulomb.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "santanu@coulomb.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "emergent--mukund-jha",
@@ -957,35 +1186,44 @@
     "candidates": [
       {
         "email": "mukund@emergent.sh",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "mukund.jha@emergent.sh",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "mukundjha@emergent.sh",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "mjha@emergent.sh",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "m.jha@emergent.sh",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "mukund_jha@emergent.sh",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "jha@emergent.sh",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "mukund@emergent.sh",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "emergent--madhav-jha",
@@ -995,35 +1233,44 @@
     "candidates": [
       {
         "email": "madhav@emergent.sh",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "madhav.jha@emergent.sh",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "madhavjha@emergent.sh",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "mjha@emergent.sh",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "m.jha@emergent.sh",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "madhav_jha@emergent.sh",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "jha@emergent.sh",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "madhav@emergent.sh",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "enerjazz--ravi-bharihoke",
@@ -1033,35 +1280,44 @@
     "candidates": [
       {
         "email": "ravi@enerjazz.tech",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "ravi.bharihoke@enerjazz.tech",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "ravibharihoke@enerjazz.tech",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "rbharihoke@enerjazz.tech",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "r.bharihoke@enerjazz.tech",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "ravi_bharihoke@enerjazz.tech",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "bharihoke@enerjazz.tech",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "ravi@enerjazz.tech",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "gosats--mohammed-roshan",
@@ -1071,35 +1327,44 @@
     "candidates": [
       {
         "email": "mohammed@gosats.io",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "mohammed.roshan@gosats.io",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "mohammedroshan@gosats.io",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "mroshan@gosats.io",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "m.roshan@gosats.io",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "mohammed_roshan@gosats.io",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "roshan@gosats.io",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "mohammed@gosats.io",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "gosats--roshni-aslam",
@@ -1109,35 +1374,44 @@
     "candidates": [
       {
         "email": "roshni@gosats.io",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "roshni.aslam@gosats.io",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "roshniaslam@gosats.io",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "raslam@gosats.io",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "r.aslam@gosats.io",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "roshni_aslam@gosats.io",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "aslam@gosats.io",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "roshni@gosats.io",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "hemut--loki-cheema",
@@ -1147,35 +1421,44 @@
     "candidates": [
       {
         "email": "loki@hemut.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "loki.cheema@hemut.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "lokicheema@hemut.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "lcheema@hemut.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "l.cheema@hemut.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "loki_cheema@hemut.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "cheema@hemut.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "loki@hemut.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "imt-care--rachit-puri",
@@ -1185,35 +1468,44 @@
     "candidates": [
       {
         "email": "rachit@imt.care",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "rachit.puri@imt.care",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "rachitpuri@imt.care",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "rpuri@imt.care",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "r.puri@imt.care",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "rachit_puri@imt.care",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "puri@imt.care",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "rachit@imt.care",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "imt-care--kunal-popat",
@@ -1223,35 +1515,44 @@
     "candidates": [
       {
         "email": "kunal@imt.care",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "kunal.popat@imt.care",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "kunalpopat@imt.care",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "kpopat@imt.care",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "k.popat@imt.care",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "kunal_popat@imt.care",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "popat@imt.care",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "kunal@imt.care",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "infer--urvin-soneta",
@@ -1261,35 +1562,46 @@
     "candidates": [
       {
         "email": "urvin@infer.so",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "urvin.soneta@infer.so",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "urvinsoneta@infer.so",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "usoneta@infer.so",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "u.soneta@infer.so",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "urvin_soneta@infer.so",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "soneta@infer.so",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "urvin@infer.so",
-    "status": "pattern-guess-mx-ok"
+    "status": "pattern-learned",
+    "evidence": "Learned the first pattern from an address published on https://www.infer.so/.",
+    "sources": [
+      "https://www.infer.so/"
+    ]
   },
   {
     "founderId": "infer--suneel-matham",
@@ -1299,35 +1611,46 @@
     "candidates": [
       {
         "email": "suneel@infer.so",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "suneel.matham@infer.so",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "suneelmatham@infer.so",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "smatham@infer.so",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.matham@infer.so",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "suneel_matham@infer.so",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "matham@infer.so",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "suneel@infer.so",
-    "status": "pattern-guess-mx-ok"
+    "status": "published",
+    "evidence": "Published on https://www.infer.so/privacy-policy.",
+    "sources": [
+      "https://www.infer.so/privacy-policy"
+    ]
   },
   {
     "founderId": "infer--vaibhav-saxena",
@@ -1337,35 +1660,46 @@
     "candidates": [
       {
         "email": "vaibhav@infer.so",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "vaibhav.saxena@infer.so",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "vaibhavsaxena@infer.so",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "vsaxena@infer.so",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "v.saxena@infer.so",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "vaibhav_saxena@infer.so",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "saxena@infer.so",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "vaibhav@infer.so",
-    "status": "pattern-guess-mx-ok"
+    "status": "published",
+    "evidence": "Published on https://www.infer.so/.",
+    "sources": [
+      "https://www.infer.so/"
+    ]
   },
   {
     "founderId": "inferedge--aditya-mehta",
@@ -1375,35 +1709,44 @@
     "candidates": [
       {
         "email": "aditya@inferedge.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "aditya.mehta@inferedge.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "adityamehta@inferedge.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "amehta@inferedge.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.mehta@inferedge.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "aditya_mehta@inferedge.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "mehta@inferedge.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "aditya@inferedge.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "inferedge--amal-dani",
@@ -1413,35 +1756,44 @@
     "candidates": [
       {
         "email": "amal@inferedge.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "amal.dani@inferedge.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "amaldani@inferedge.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "adani@inferedge.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.dani@inferedge.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "amal_dani@inferedge.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "dani@inferedge.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "amal@inferedge.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "inferedge--omkar-ghaisas",
@@ -1451,35 +1803,44 @@
     "candidates": [
       {
         "email": "omkar@inferedge.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "omkar.ghaisas@inferedge.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "omkarghaisas@inferedge.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "oghaisas@inferedge.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "o.ghaisas@inferedge.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "omkar_ghaisas@inferedge.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "ghaisas@inferedge.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "omkar@inferedge.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "infinity--sourav-choraria",
@@ -1489,35 +1850,44 @@
     "candidates": [
       {
         "email": "sourav@infinityapp.in",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sourav.choraria@infinityapp.in",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "souravchoraria@infinityapp.in",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "schoraria@infinityapp.in",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.choraria@infinityapp.in",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sourav_choraria@infinityapp.in",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "choraria@infinityapp.in",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sourav@infinityapp.in",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "infinity--sidharth-choraria",
@@ -1527,35 +1897,44 @@
     "candidates": [
       {
         "email": "sidharth@infinityapp.in",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sidharth.choraria@infinityapp.in",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sidharthchoraria@infinityapp.in",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "schoraria@infinityapp.in",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.choraria@infinityapp.in",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sidharth_choraria@infinityapp.in",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "choraria@infinityapp.in",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sidharth@infinityapp.in",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "instawork--sumir-meghani",
@@ -1565,35 +1944,44 @@
     "candidates": [
       {
         "email": "sumir@instawork.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sumir.meghani@instawork.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sumirmeghani@instawork.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "smeghani@instawork.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.meghani@instawork.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sumir_meghani@instawork.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "meghani@instawork.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sumir@instawork.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "intelligence-factory--yash-sinha",
@@ -1603,35 +1991,44 @@
     "candidates": [
       {
         "email": "yash@intelligence-factory.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "yash.sinha@intelligence-factory.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "yashsinha@intelligence-factory.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "ysinha@intelligence-factory.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "y.sinha@intelligence-factory.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "yash_sinha@intelligence-factory.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "sinha@intelligence-factory.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "yash@intelligence-factory.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "intelligence-factory--jalaj-shukla",
@@ -1641,35 +2038,44 @@
     "candidates": [
       {
         "email": "jalaj@intelligence-factory.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "jalaj.shukla@intelligence-factory.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "jalajshukla@intelligence-factory.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "jshukla@intelligence-factory.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "j.shukla@intelligence-factory.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "jalaj_shukla@intelligence-factory.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "shukla@intelligence-factory.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "jalaj@intelligence-factory.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "kalam-labs--ahmad-faraaz",
@@ -1679,35 +2085,44 @@
     "candidates": [
       {
         "email": "ahmad@kalamlabs.in",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "ahmad.faraaz@kalamlabs.in",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "ahmadfaraaz@kalamlabs.in",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "afaraaz@kalamlabs.in",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.faraaz@kalamlabs.in",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "ahmad_faraaz@kalamlabs.in",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "faraaz@kalamlabs.in",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "ahmad@kalamlabs.in",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "kalam-labs--sashakt-tripathi",
@@ -1717,35 +2132,44 @@
     "candidates": [
       {
         "email": "sashakt@kalamlabs.in",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sashakt.tripathi@kalamlabs.in",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sashakttripathi@kalamlabs.in",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "stripathi@kalamlabs.in",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.tripathi@kalamlabs.in",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sashakt_tripathi@kalamlabs.in",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "tripathi@kalamlabs.in",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sashakt@kalamlabs.in",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "kalam-labs--harshit-awasthi",
@@ -1755,35 +2179,44 @@
     "candidates": [
       {
         "email": "harshit@kalamlabs.in",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "harshit.awasthi@kalamlabs.in",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "harshitawasthi@kalamlabs.in",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "hawasthi@kalamlabs.in",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "h.awasthi@kalamlabs.in",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "harshit_awasthi@kalamlabs.in",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "awasthi@kalamlabs.in",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "harshit@kalamlabs.in",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "kalpa-labs--prashant-shishodia",
@@ -1793,35 +2226,44 @@
     "candidates": [
       {
         "email": "prashant@kalpalabs.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "prashant.shishodia@kalpalabs.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "prashantshishodia@kalpalabs.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "pshishodia@kalpalabs.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "p.shishodia@kalpalabs.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "prashant_shishodia@kalpalabs.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "shishodia@kalpalabs.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "prashant@kalpalabs.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "kalpa-labs--gautam-jha",
@@ -1831,35 +2273,44 @@
     "candidates": [
       {
         "email": "gautam@kalpalabs.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "gautam.jha@kalpalabs.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "gautamjha@kalpalabs.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "gjha@kalpalabs.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "g.jha@kalpalabs.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "gautam_jha@kalpalabs.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "jha@kalpalabs.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "gautam@kalpalabs.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "lab0--onkar-borade",
@@ -1869,35 +2320,44 @@
     "candidates": [
       {
         "email": "onkar@lab0.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "onkar.borade@lab0.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "onkarborade@lab0.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "oborade@lab0.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "o.borade@lab0.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "onkar_borade@lab0.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "borade@lab0.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "onkar@lab0.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "lab0--lakshya-gupta",
@@ -1907,35 +2367,44 @@
     "candidates": [
       {
         "email": "lakshya@lab0.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "lakshya.gupta@lab0.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "lakshyagupta@lab0.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "lgupta@lab0.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "l.gupta@lab0.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "lakshya_gupta@lab0.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "gupta@lab0.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "lakshya@lab0.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "lab0--sujay-srivastava",
@@ -1945,35 +2414,44 @@
     "candidates": [
       {
         "email": "sujay@lab0.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sujay.srivastava@lab0.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sujaysrivastava@lab0.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "ssrivastava@lab0.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.srivastava@lab0.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sujay_srivastava@lab0.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "srivastava@lab0.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sujay@lab0.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "landeed--sanjay-mandava",
@@ -1983,35 +2461,44 @@
     "candidates": [
       {
         "email": "sanjay@landeed.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sanjay.mandava@landeed.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sanjaymandava@landeed.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "smandava@landeed.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.mandava@landeed.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sanjay_mandava@landeed.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "mandava@landeed.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sanjay@landeed.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "landeed--j-richards",
@@ -2021,35 +2508,44 @@
     "candidates": [
       {
         "email": "j@landeed.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "j.richards@landeed.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "jrichards@landeed.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "jrichards@landeed.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "j.richards@landeed.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "j_richards@landeed.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "richards@landeed.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "j@landeed.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "material-depot--manish-reddy",
@@ -2059,35 +2555,44 @@
     "candidates": [
       {
         "email": "manish@materialdepot.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "manish.reddy@materialdepot.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "manishreddy@materialdepot.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "mreddy@materialdepot.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "m.reddy@materialdepot.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "manish_reddy@materialdepot.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "reddy@materialdepot.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "manish@materialdepot.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "material-depot--sarthak-agrawal",
@@ -2097,35 +2602,44 @@
     "candidates": [
       {
         "email": "sarthak@materialdepot.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sarthak.agrawal@materialdepot.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sarthakagrawal@materialdepot.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "sagrawal@materialdepot.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.agrawal@materialdepot.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sarthak_agrawal@materialdepot.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "agrawal@materialdepot.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sarthak@materialdepot.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "merlin-ai--sneha-kumari",
@@ -2135,35 +2649,44 @@
     "candidates": [
       {
         "email": "sneha@merlinai.co",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sneha.kumari@merlinai.co",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "snehakumari@merlinai.co",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "skumari@merlinai.co",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.kumari@merlinai.co",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sneha_kumari@merlinai.co",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "kumari@merlinai.co",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sneha@merlinai.co",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "merlin-ai--ayantika-dey",
@@ -2173,35 +2696,44 @@
     "candidates": [
       {
         "email": "ayantika@merlinai.co",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "ayantika.dey@merlinai.co",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "ayantikadey@merlinai.co",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "adey@merlinai.co",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.dey@merlinai.co",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "ayantika_dey@merlinai.co",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "dey@merlinai.co",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "ayantika@merlinai.co",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "merlin-ai--kumar-siddhartha",
@@ -2211,35 +2743,44 @@
     "candidates": [
       {
         "email": "kumar@merlinai.co",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "kumar.siddhartha@merlinai.co",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "kumarsiddhartha@merlinai.co",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "ksiddhartha@merlinai.co",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "k.siddhartha@merlinai.co",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "kumar_siddhartha@merlinai.co",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "siddhartha@merlinai.co",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "kumar@merlinai.co",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "optifye-ai--vivaan-baid",
@@ -2249,35 +2790,44 @@
     "candidates": [
       {
         "email": "vivaan@optifye.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "vivaan.baid@optifye.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "vivaanbaid@optifye.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "vbaid@optifye.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "v.baid@optifye.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "vivaan_baid@optifye.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "baid@optifye.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "vivaan@optifye.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "optifye-ai--kushal-mohta",
@@ -2287,35 +2837,44 @@
     "candidates": [
       {
         "email": "kushal@optifye.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "kushal.mohta@optifye.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "kushalmohta@optifye.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "kmohta@optifye.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "k.mohta@optifye.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "kushal_mohta@optifye.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "mohta@optifye.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "kushal@optifye.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "orangewood-labs--akash-bansal",
@@ -2325,35 +2884,44 @@
     "candidates": [
       {
         "email": "akash@orangewood.co",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "akash.bansal@orangewood.co",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "akashbansal@orangewood.co",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "abansal@orangewood.co",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.bansal@orangewood.co",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "akash_bansal@orangewood.co",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "bansal@orangewood.co",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "akash@orangewood.co",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "orangewood-labs--aditya-bhatia",
@@ -2363,35 +2931,44 @@
     "candidates": [
       {
         "email": "aditya@orangewood.co",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "aditya.bhatia@orangewood.co",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "adityabhatia@orangewood.co",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "abhatia@orangewood.co",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.bhatia@orangewood.co",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "aditya_bhatia@orangewood.co",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "bhatia@orangewood.co",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "aditya@orangewood.co",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "primevault--prashant-upadhyay",
@@ -2401,35 +2978,44 @@
     "candidates": [
       {
         "email": "prashant@primevault.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "prashant.upadhyay@primevault.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "prashantupadhyay@primevault.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "pupadhyay@primevault.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "p.upadhyay@primevault.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "prashant_upadhyay@primevault.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "upadhyay@primevault.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "prashant@primevault.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "primevault--vivek-kumar",
@@ -2439,35 +3025,44 @@
     "candidates": [
       {
         "email": "vivek@primevault.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "vivek.kumar@primevault.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "vivekkumar@primevault.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "vkumar@primevault.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "v.kumar@primevault.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "vivek_kumar@primevault.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "kumar@primevault.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "vivek@primevault.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "ramain--shourya-vir-jain",
@@ -2477,35 +3072,44 @@
     "candidates": [
       {
         "email": "shourya@ramain.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "shourya.jain@ramain.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "shouryajain@ramain.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "sjain@ramain.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.jain@ramain.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "shourya_jain@ramain.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "jain@ramain.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "shourya@ramain.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "ramain--vansh-ramani",
@@ -2515,35 +3119,44 @@
     "candidates": [
       {
         "email": "vansh@ramain.ai",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "vansh.ramani@ramain.ai",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "vanshramani@ramain.ai",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "vramani@ramain.ai",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "v.ramani@ramain.ai",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "vansh_ramani@ramain.ai",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "ramani@ramain.ai",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "vansh@ramain.ai",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "shortloop--vishnu-vinjam",
@@ -2553,35 +3166,44 @@
     "candidates": [
       {
         "email": "vishnu@shortloop.dev",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "vishnu.vinjam@shortloop.dev",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "vishnuvinjam@shortloop.dev",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "vvinjam@shortloop.dev",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "v.vinjam@shortloop.dev",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "vishnu_vinjam@shortloop.dev",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "vinjam@shortloop.dev",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "vishnu@shortloop.dev",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "shortloop--sumit-mulchandani",
@@ -2591,35 +3213,44 @@
     "candidates": [
       {
         "email": "sumit@shortloop.dev",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sumit.mulchandani@shortloop.dev",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sumitmulchandani@shortloop.dev",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "smulchandani@shortloop.dev",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.mulchandani@shortloop.dev",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sumit_mulchandani@shortloop.dev",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "mulchandani@shortloop.dev",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sumit@shortloop.dev",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "shortloop--deepak-thakur",
@@ -2629,35 +3260,44 @@
     "candidates": [
       {
         "email": "deepak@shortloop.dev",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "deepak.thakur@shortloop.dev",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "deepakthakur@shortloop.dev",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "dthakur@shortloop.dev",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "d.thakur@shortloop.dev",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "deepak_thakur@shortloop.dev",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "thakur@shortloop.dev",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "deepak@shortloop.dev",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "superkalam--vimal-singh-rathore",
@@ -2667,35 +3307,44 @@
     "candidates": [
       {
         "email": "vimal@superkalam.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "vimal.rathore@superkalam.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "vimalrathore@superkalam.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "vrathore@superkalam.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "v.rathore@superkalam.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "vimal_rathore@superkalam.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "rathore@superkalam.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "vimal@superkalam.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "superkalam--aseem-gupta",
@@ -2705,35 +3354,44 @@
     "candidates": [
       {
         "email": "aseem@superkalam.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "aseem.gupta@superkalam.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "aseemgupta@superkalam.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "agupta@superkalam.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.gupta@superkalam.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "aseem_gupta@superkalam.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "gupta@superkalam.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "aseem@superkalam.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "surebright--manish-chauhan",
@@ -2743,35 +3401,44 @@
     "candidates": [
       {
         "email": "manish@surebright.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "manish.chauhan@surebright.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "manishchauhan@surebright.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "mchauhan@surebright.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "m.chauhan@surebright.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "manish_chauhan@surebright.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "chauhan@surebright.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "manish@surebright.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Microsoft 365).",
+    "sources": []
   },
   {
     "founderId": "surebright--sanket-munjal",
@@ -2781,35 +3448,44 @@
     "candidates": [
       {
         "email": "sanket@surebright.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "sanket.munjal@surebright.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "sanketmunjal@surebright.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "smunjal@surebright.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "s.munjal@surebright.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "sanket_munjal@surebright.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "munjal@surebright.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "sanket@surebright.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Microsoft 365).",
+    "sources": []
   },
   {
     "founderId": "tsenta--agnay-srivastava",
@@ -2819,35 +3495,46 @@
     "candidates": [
       {
         "email": "agnay@tsenta.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "agnay.srivastava@tsenta.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "agnaysrivastava@tsenta.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "asrivastava@tsenta.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.srivastava@tsenta.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "agnay_srivastava@tsenta.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "srivastava@tsenta.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "agnay@tsenta.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "published",
+    "evidence": "Published on https://tsenta.com/privacy.",
+    "sources": [
+      "https://tsenta.com/privacy"
+    ]
   },
   {
     "founderId": "tsenta--pulkit-gupta",
@@ -2857,35 +3544,46 @@
     "candidates": [
       {
         "email": "pulkit@tsenta.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "pulkit.gupta@tsenta.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "pulkitgupta@tsenta.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "pgupta@tsenta.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "p.gupta@tsenta.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "pulkit_gupta@tsenta.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "gupta@tsenta.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "pulkit@tsenta.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "pattern-learned",
+    "evidence": "Learned the first pattern from an address published on https://tsenta.com/privacy.",
+    "sources": [
+      "https://tsenta.com/privacy"
+    ]
   },
   {
     "founderId": "xpay--aniket-gupta",
@@ -2895,35 +3593,44 @@
     "candidates": [
       {
         "email": "aniket@xpaycheckout.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "aniket.gupta@xpaycheckout.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "aniketgupta@xpaycheckout.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "agupta@xpaycheckout.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "a.gupta@xpaycheckout.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "aniket_gupta@xpaycheckout.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "gupta@xpaycheckout.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "aniket@xpaycheckout.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   },
   {
     "founderId": "xpay--rakshit-bansal",
@@ -2933,34 +3640,43 @@
     "candidates": [
       {
         "email": "rakshit@xpaycheckout.com",
-        "pattern": "first"
+        "pattern": "first",
+        "smtp": null
       },
       {
         "email": "rakshit.bansal@xpaycheckout.com",
-        "pattern": "first.last"
+        "pattern": "first.last",
+        "smtp": null
       },
       {
         "email": "rakshitbansal@xpaycheckout.com",
-        "pattern": "firstlast"
+        "pattern": "firstlast",
+        "smtp": null
       },
       {
         "email": "rbansal@xpaycheckout.com",
-        "pattern": "flast"
+        "pattern": "flast",
+        "smtp": null
       },
       {
         "email": "r.bansal@xpaycheckout.com",
-        "pattern": "f.last"
+        "pattern": "f.last",
+        "smtp": null
       },
       {
         "email": "rakshit_bansal@xpaycheckout.com",
-        "pattern": "first_last"
+        "pattern": "first_last",
+        "smtp": null
       },
       {
         "email": "bansal@xpaycheckout.com",
-        "pattern": "last"
+        "pattern": "last",
+        "smtp": null
       }
     ],
     "best": "rakshit@xpaycheckout.com",
-    "status": "pattern-guess-mx-ok"
+    "status": "guess",
+    "evidence": "Pattern guess. The domain accepts mail (Google Workspace).",
+    "sources": []
   }
 ]

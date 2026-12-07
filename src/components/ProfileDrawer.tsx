@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import domainsJson from '../data/domains.json'
 import { matchLevel, startupCities } from '../lib/match'
 import type { Match } from '../lib/match'
-import type { EmailGuess } from '../types'
+import type { DomainInfo, EmailGuess, EmailStatus } from '../types'
+
+const domains = domainsJson as DomainInfo[]
 
 interface Props {
   match: Match
@@ -16,6 +19,21 @@ const chip = 'rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-700'
 const link = 'text-indigo-700 underline hover:text-indigo-900'
 const draftBtn =
   'rounded-lg border border-indigo-600 bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2'
+
+const BADGE: Record<EmailStatus, { label: string; cls: string }> = {
+  verified: { label: 'Verified', cls: 'bg-emerald-100 text-emerald-800' },
+  published: { label: 'Published', cls: 'bg-emerald-100 text-emerald-800' },
+  'pattern-learned': { label: 'Pattern learned', cls: 'bg-indigo-100 text-indigo-800' },
+  'catch-all': { label: 'Catch-all', cls: 'bg-amber-100 text-amber-800' },
+  guess: { label: 'Guess', cls: 'bg-slate-100 text-slate-700' },
+  'no-mx': { label: 'No mail server', cls: 'bg-slate-100 text-slate-700' },
+  'no-domain': { label: 'No domain', cls: 'bg-slate-100 text-slate-700' },
+}
+
+export function EmailBadge({ status }: { status: EmailStatus }) {
+  const b = BADGE[status]
+  return <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${b.cls}`}>{b.label}</span>
+}
 
 function Chips({ items, empty }: { items: string[]; empty: string }) {
   return items.length ? (
@@ -56,8 +74,12 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
 
   const level = matchLevel(match.score)
   const cities = startupCities(s).join(', ') || s.city
-  const provider = email?.mxProvider
-  const top = email?.candidates.slice(0, 3) ?? []
+  const top = email?.best
+    ? [...email.candidates].sort((a, b) => Number(b.email === email.best) - Number(a.email === email.best)).slice(0, 3)
+    : []
+  const company = (domains.find((d) => d.startupId === s.id)?.emails ?? [])
+    .filter((e) => e.kind === 'role' && !/^no-?reply@/.test(e.email))
+    .slice(0, 4)
   const draftLabel = hasDraft ? 'Open draft' : 'Draft email'
 
   return (
@@ -173,20 +195,39 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
 
         <section aria-label="Email" className="space-y-2">
           <h3 className={h}>Email</h3>
-          {top.length ? (
+          {email ? (
             <>
-              <ul className="space-y-1 text-sm">
-                {top.map((c) => (
-                  <li key={c.email}>
-                    <span className="font-mono text-slate-900">{c.email}</span>{' '}
-                    <span className="text-slate-500">({c.pattern})</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-xs text-slate-500">
-                Pattern guesses, not verified. The domain accepts mail
-                {provider ? ` (${provider})` : ''}. Never sent to real founders in this demo.
+              <p className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
+                <EmailBadge status={email.status} />
+                {email.evidence}
               </p>
+              {top.length > 0 && (
+                <ul className="space-y-1 text-sm">
+                  {top.map((c) => (
+                    <li key={c.email}>
+                      <span className="font-mono text-slate-900">{c.email}</span>{' '}
+                      <span className="text-slate-500">({c.pattern})</span>
+                      {c.smtp && <span className="text-slate-500">, {c.smtp} by the mail server</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {company.length > 0 && (
+                <div className="space-y-1">
+                  <h4 className="text-xs font-medium text-slate-500">Company addresses</h4>
+                  <ul className="space-y-1 text-sm">
+                    {company.map((c) => (
+                      <li key={c.email}>
+                        <span className="font-mono text-slate-900">{c.email}</span>{' '}
+                        <a href={c.source} target="_blank" rel="noopener noreferrer" className={link}>
+                          source
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <p className="text-xs text-slate-500">Never sent to real founders in this demo.</p>
             </>
           ) : (
             <p className="text-sm text-slate-500">No email guess for this founder.</p>

@@ -10,6 +10,7 @@ import type { Match } from '../lib/match'
 import { gmailUrl, mailtoUrl, STATUS_LABELS, withStatus } from '../lib/outreach'
 import type { OutreachRecord, OutreachStatus } from '../lib/outreach'
 import type { EmailGuess, Lexicon, Startup, UserProfile } from '../types'
+import { EmailBadge } from './ProfileDrawer'
 
 const lexicon = lexiconJson as Lexicon
 const startupNames = (startupsJson as Startup[]).map((s) => s.name)
@@ -133,8 +134,9 @@ export default function Composer({ record, match, profile, guess, onChange, onDe
             Test mode: sends to you
           </span>
         </div>
-        <p className="text-xs text-slate-500">
-          Founder&apos;s address (guessed, not used in test mode): {guess?.best ?? 'none'}
+        <p className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+          Founder&apos;s address (not used in test mode): <span className="break-all">{guess?.best ?? 'none'}</span>
+          {guess?.best && <EmailBadge status={guess.status} />}
         </p>
         {!to && (
           <p className="text-xs text-amber-800">Add your email in Background to send a test to yourself.</p>

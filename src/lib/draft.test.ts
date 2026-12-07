@@ -27,6 +27,7 @@ const startup: Startup = {
   name: 'Acme',
   website: null,
   domain: null,
+  logo: null,
   oneLiner: 'Payments in Python',
   description: null,
   industry: 'Fintech',

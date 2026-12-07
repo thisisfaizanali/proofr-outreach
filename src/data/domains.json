@@ -1,0 +1,594 @@
+[
+  {
+    "startupId": "adalat-ai",
+    "domain": "adalat.ai",
+    "emails": [
+      {
+        "email": "support@adalat.ai",
+        "kind": "role",
+        "source": "https://www.adalat.ai/"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "aiprise",
+    "domain": "aiprise.com",
+    "emails": [],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "aktoria-robotics",
+    "domain": "aktoria.com",
+    "emails": [],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "alaan",
+    "domain": "alaan.com",
+    "emails": [
+      {
+        "email": "careers@alaan.com",
+        "kind": "role",
+        "source": "https://www.alaan.com/careers"
+      },
+      {
+        "email": "support@alaan.com",
+        "kind": "role",
+        "source": "https://www.alaan.com/"
+      }
+    ],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "algotest",
+    "domain": "algotest.in",
+    "emails": [
+      {
+        "email": "support@algotest.in",
+        "kind": "role",
+        "source": "https://algotest.in/"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "apollo-3",
+    "domain": "apollofirst.xyz",
+    "emails": [],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "aravolta",
+    "domain": "aravolta.com",
+    "emails": [
+      {
+        "email": "hello@aravolta.com",
+        "kind": "role",
+        "source": "https://www.aravolta.com/contact"
+      },
+      {
+        "email": "jack@aravolta.com",
+        "kind": "personal",
+        "source": "https://www.aravolta.com/contact"
+      },
+      {
+        "email": "margarita@aravolta.com",
+        "kind": "personal",
+        "source": "https://www.aravolta.com/contact"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": "first",
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "atrisa",
+    "domain": "atrisa.ai",
+    "emails": [
+      {
+        "email": "careers@atrisa.ai",
+        "kind": "role",
+        "source": "https://atrisa.ai/careers"
+      },
+      {
+        "email": "contact@atrisa.ai",
+        "kind": "role",
+        "source": "https://atrisa.ai/"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "bolna-ai",
+    "domain": "bolna.ai",
+    "emails": [
+      {
+        "email": "hello@bolna.ai",
+        "kind": "role",
+        "source": "https://www.bolna.ai/contact-us"
+      }
+    ],
+    "otherPersonalCount": 2,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "cardboard",
+    "domain": "cardboard.ai",
+    "emails": [],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "clickpe",
+    "domain": "clickpe.ai",
+    "emails": [
+      {
+        "email": "grievance@clickpe.ai",
+        "kind": "role",
+        "source": "https://clickpe.ai/"
+      },
+      {
+        "email": "help@clickpe.ai",
+        "kind": "role",
+        "source": "https://clickpe.ai/contact"
+      },
+      {
+        "email": "support@clickpe.ai",
+        "kind": "role",
+        "source": "https://clickpe.ai/privacy"
+      }
+    ],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "clinikally",
+    "domain": "clinikally.com",
+    "emails": [
+      {
+        "email": "support@clinikally.com",
+        "kind": "role",
+        "source": "https://www.clinikally.com:443/"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "coulomb-ai",
+    "domain": "coulomb.ai",
+    "emails": [
+      {
+        "email": "info@coulomb.ai",
+        "kind": "role",
+        "source": "https://coulomb.ai/"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "emergent",
+    "domain": "emergent.sh",
+    "emails": [],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "enerjazz",
+    "domain": "enerjazz.tech",
+    "emails": [
+      {
+        "email": "founders@enerjazz.tech",
+        "kind": "role",
+        "source": "https://www.enerjazz.tech/"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "gosats",
+    "domain": "gosats.io",
+    "emails": [],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "hemut",
+    "domain": "hemut.com",
+    "emails": [
+      {
+        "email": "info@hemut.com",
+        "kind": "role",
+        "source": "https://hemut.com/privacy-policy"
+      },
+      {
+        "email": "privacy@hemut.com",
+        "kind": "role",
+        "source": "https://hemut.com/privacy-policy"
+      },
+      {
+        "email": "support@hemut.com",
+        "kind": "role",
+        "source": "https://hemut.com/careers"
+      }
+    ],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "imt-care",
+    "domain": "imt.care",
+    "emails": [
+      {
+        "email": "hr@imt.care",
+        "kind": "role",
+        "source": "https://www.imt.care/about"
+      }
+    ],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "infer",
+    "domain": "infer.so",
+    "emails": [
+      {
+        "email": "privacy@infer.so",
+        "kind": "role",
+        "source": "https://www.infer.so/privacy-policy"
+      },
+      {
+        "email": "suneel@infer.so",
+        "kind": "personal",
+        "source": "https://www.infer.so/privacy-policy"
+      },
+      {
+        "email": "vaibhav@infer.so",
+        "kind": "personal",
+        "source": "https://www.infer.so/"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": "first",
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "inferedge",
+    "domain": "inferedge.com",
+    "emails": [
+      {
+        "email": "legal@inferedge.com",
+        "kind": "role",
+        "source": "https://www.inferedge.com:443/contact"
+      },
+      {
+        "email": "sales@inferedge.com",
+        "kind": "role",
+        "source": "https://www.inferedge.com:443/"
+      },
+      {
+        "email": "support@inferedge.com",
+        "kind": "role",
+        "source": "https://www.inferedge.com:443/"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "infinity",
+    "domain": "infinityapp.in",
+    "emails": [
+      {
+        "email": "support@infinityapp.in",
+        "kind": "role",
+        "source": "https://www.infinityapp.in/"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "instawork",
+    "domain": "instawork.com",
+    "emails": [
+      {
+        "email": "privacy@instawork.com",
+        "kind": "role",
+        "source": "https://www.instawork.com/worker"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "intelligence-factory",
+    "domain": "intelligence-factory.com",
+    "emails": [],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "kalam-labs",
+    "domain": "kalamlabs.in",
+    "emails": [
+      {
+        "email": "support@kalamlabs.in",
+        "kind": "role",
+        "source": "https://kalamlabs.in/privacy"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "kalpa-labs",
+    "domain": "kalpalabs.ai",
+    "emails": [
+      {
+        "email": "hello@kalpalabs.ai",
+        "kind": "role",
+        "source": "https://kalpalabs.ai/"
+      },
+      {
+        "email": "security@kalpalabs.ai",
+        "kind": "role",
+        "source": "https://kalpalabs.ai/privacy"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "lab0",
+    "domain": "lab0.ai",
+    "emails": [
+      {
+        "email": "founders@lab0.ai",
+        "kind": "role",
+        "source": "https://lab0.ai/"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "landeed",
+    "domain": "landeed.com",
+    "emails": [],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "material-depot",
+    "domain": "materialdepot.com",
+    "emails": [
+      {
+        "email": "contact@materialdepot.com",
+        "kind": "role",
+        "source": "https://materialdepot.com/"
+      }
+    ],
+    "otherPersonalCount": 2,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "merlin-ai",
+    "domain": "merlinai.co",
+    "emails": [],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "optifye-ai",
+    "domain": "optifye.ai",
+    "emails": [],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "orangewood-labs",
+    "domain": "orangewood.co",
+    "emails": [],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "primevault",
+    "domain": "primevault.com",
+    "emails": [],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "ramain",
+    "domain": "ramain.ai",
+    "emails": [
+      {
+        "email": "founders@ramain.ai",
+        "kind": "role",
+        "source": "https://ramain.ai/contact"
+      },
+      {
+        "email": "legal@ramain.ai",
+        "kind": "role",
+        "source": "https://ramain.ai/contact"
+      },
+      {
+        "email": "privacy@ramain.ai",
+        "kind": "role",
+        "source": "https://ramain.ai/contact"
+      },
+      {
+        "email": "security@ramain.ai",
+        "kind": "role",
+        "source": "https://ramain.ai/contact"
+      }
+    ],
+    "otherPersonalCount": 2,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "shortloop",
+    "domain": "shortloop.dev",
+    "emails": [],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "superkalam",
+    "domain": "superkalam.com",
+    "emails": [
+      {
+        "email": "hello@superkalam.com",
+        "kind": "role",
+        "source": "https://superkalam.com/"
+      }
+    ],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "surebright",
+    "domain": "surebright.com",
+    "emails": [
+      {
+        "email": "hello@surebright.com",
+        "kind": "role",
+        "source": "https://www.surebright.com/contactus"
+      },
+      {
+        "email": "support@surebright.com",
+        "kind": "role",
+        "source": "https://www.surebright.com/contactus"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "tsenta",
+    "domain": "tsenta.com",
+    "emails": [
+      {
+        "email": "founders@tsenta.com",
+        "kind": "role",
+        "source": "https://tsenta.com/"
+      },
+      {
+        "email": "agnay@tsenta.com",
+        "kind": "personal",
+        "source": "https://tsenta.com/privacy"
+      }
+    ],
+    "otherPersonalCount": 0,
+    "learnedPattern": "first",
+    "catchAll": null,
+    "smtp": "not-run"
+  },
+  {
+    "startupId": "xpay",
+    "domain": "xpaycheckout.com",
+    "emails": [
+      {
+        "email": "hello@xpaycheckout.com",
+        "kind": "role",
+        "source": "https://www.xpaycheckout.com/"
+      },
+      {
+        "email": "sales@xpaycheckout.com",
+        "kind": "role",
+        "source": "https://www.xpaycheckout.com/Contact-Us"
+      },
+      {
+        "email": "support@xpaycheckout.com",
+        "kind": "role",
+        "source": "https://www.xpaycheckout.com/Contact-Us"
+      }
+    ],
+    "otherPersonalCount": 1,
+    "learnedPattern": null,
+    "catchAll": null,
+    "smtp": "not-run"
+  }
+]
