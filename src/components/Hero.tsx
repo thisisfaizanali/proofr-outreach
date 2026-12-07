@@ -31,7 +31,7 @@ const specimen = (() => {
     .map((r) => r.label)
   const paragraphs = draftEmail(profile, match).body.split(/\n\s*\n/).slice(0, 3)
   const first = match.founder.name.trim().split(/\s+/)[0]
-  return { facts, paragraphs, label: `${first} at ${match.startup.name}`, logo: match.startup.logo }
+  return { facts, paragraphs, label: `${first} at ${match.startup.name}`, logo: match.startup.logo, founder: match.founder.name }
 })()
 
 interface Props {
@@ -72,7 +72,7 @@ export default function Hero({ onSample, onUpload }: Props) {
       <div className="relative lg:col-span-6 lg:pr-3 lg:pb-3">
         <div aria-hidden="true" className="absolute inset-0 hidden translate-x-[10px] translate-y-[10px] rounded-panel border border-rule bg-sheet lg:block lg:-rotate-[1.5deg]" />
         <figure aria-label="A real match from the sample profile" className="relative m-0 rounded-panel border border-rule bg-sheet p-5 shadow-float sm:p-7 lg:-rotate-[1.5deg]">
-          <Threads left="You" rightLabel={specimen.label} rightLogo={specimen.logo} facts={specimen.facts} animate />
+          <Threads left="You" rightLabel={specimen.label} founder={specimen.founder} facts={specimen.facts} animate />
           <div className="relative mt-5 max-h-[8.5rem] overflow-hidden font-serif text-[1.0625rem] leading-[1.65]">
             {specimen.paragraphs.map((p) => (
               <p key={p} className="mb-3">

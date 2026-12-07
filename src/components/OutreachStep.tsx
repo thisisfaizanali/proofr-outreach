@@ -5,7 +5,7 @@ import type { OutreachRecord, OutreachStatus } from '../lib/outreach'
 import type { Match } from '../lib/match'
 import type { EmailGuess, UserProfile } from '../types'
 import Composer from './Composer'
-import Logo from './Logo'
+import Stamp from './Stamp'
 import Postmark from './Postmark'
 
 const emails = emailsJson as EmailGuess[]
@@ -125,7 +125,7 @@ export default function OutreachStep({
                     active ? 'bg-paper shadow-[inset_3px_0_0_var(--color-post)]' : ''
                   }`}
                 >
-                  <Logo src={m?.startup.logo ?? null} name={m?.startup.name ?? r.startupId} className="size-8" />
+                  <Stamp src={m?.startup.logo ?? null} name={m?.startup.name ?? r.startupId} size="sm" />
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold leading-snug">{m?.founder.name ?? r.founderId}</span>
                     <span className="block text-graphite">{m?.startup.name ?? r.startupId}</span>

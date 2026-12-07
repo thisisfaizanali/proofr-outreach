@@ -3,7 +3,7 @@ import domainsJson from '../data/domains.json'
 import { matchLevel, startupCities } from '../lib/match'
 import type { Match } from '../lib/match'
 import type { DomainInfo, EmailGuess, EmailStatus } from '../types'
-import Logo from './Logo'
+import Stamp from './Stamp'
 import Threads from './Threads'
 
 const domains = domainsJson as DomainInfo[]
@@ -96,7 +96,7 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
         className="drawer-in relative h-full w-full max-w-xl space-y-6 overflow-y-auto border-l border-rule bg-sheet p-5 shadow-float focus:outline-none sm:p-8"
       >
         <div className="flex items-start gap-4">
-          <Logo src={s.logo} name={s.name} className="size-12" />
+          <Stamp src={s.logo} name={s.name} size="md" />
           <div className="min-w-0 flex-1">
             <h2 id="drawer-title" className="text-[1.5rem] font-extrabold leading-tight">
               {f.name}
@@ -139,7 +139,7 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
             <Threads
               left="You"
               rightLabel={`${f.name.trim().split(/\s+/)[0]} at ${s.name}`}
-              rightLogo={s.logo}
+              founder={f.name}
               facts={match.reasons.slice(0, 4).map((r) => r.label)}
               animate
             />

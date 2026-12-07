@@ -5,7 +5,7 @@ import { matchLevel, rankAll, startupCities } from '../lib/match'
 import type { Match, ReasonKind } from '../lib/match'
 import type { OutreachRecord } from '../lib/outreach'
 import type { Lexicon, Startup, UserProfile } from '../types'
-import Logo from './Logo'
+import Stamp from './Stamp'
 import Postmark from './Postmark'
 
 const startups = startupsJson as Startup[]
@@ -154,7 +154,7 @@ function Row({ m, record, onOpen }: { m: Match; record: OutreachRecord | undefin
   const where = startupCities(s).join(', ') || s.city || ''
   return (
     <li className="relative flex gap-3 p-4 hover:bg-paper sm:gap-4 sm:p-5">
-      <Logo src={s.logo} name={s.name} />
+      <Stamp src={s.logo} name={s.name} size="sm" />
       <div className="min-w-0 flex-1">
         <h2 className="font-semibold leading-snug">
           {f.name}
