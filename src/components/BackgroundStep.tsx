@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import lexiconJson from '../data/lexicon.json'
 import sampleCv from '../data/sample-cv.txt?raw'
+import { SAMPLE_EXTRAS } from '../data/sample-profile'
 import startups from '../data/startups.json'
 import { extractProfile } from '../lib/extract'
 import { CITIES } from '../lib/match'
@@ -65,7 +66,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
   const flip = (k: 'interests' | 'roles' | 'cities', v: string) =>
     setForm((f) => ({ ...f, [k]: toggle(f[k], v) }))
 
-  const ingest = (text: string) => {
+  const ingest = (text: string, extras?: typeof SAMPLE_EXTRAS) => {
     const x = extractProfile(text, lexicon)
     const facts =
       Number(!!x.name) + Number(!!x.email) + x.education.length + x.companies.length + x.skills.length
@@ -77,6 +78,13 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
       education: union(f.education, x.education),
       companies: union(f.companies, x.companies),
       skills: union(f.skills, x.skills),
+      ...(extras && {
+        headline: f.headline || extras.headline,
+        pitch: f.pitch || extras.pitch,
+        interests: union(f.interests, extras.interests),
+        roles: union(f.roles, extras.roles),
+        cities: union(f.cities, extras.cities),
+      }),
     }))
     setFeedback(
       facts > 0
@@ -126,7 +134,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
       {showHero ? (
         <Hero
           onSample={() => {
-            ingest(sampleCv)
+            ingest(sampleCv, SAMPLE_EXTRAS)
             scrollTo(profileRef.current)
           }}
           onUpload={() => {
@@ -203,7 +211,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
               <button type="button" disabled={!form.cvText.trim()} onClick={() => ingest(form.cvText)} className={`${secondaryBtn} disabled:opacity-40`}>
                 Extract from text
               </button>
-              <button type="button" onClick={() => ingest(sampleCv)} className={secondaryBtn}>
+              <button type="button" onClick={() => ingest(sampleCv, SAMPLE_EXTRAS)} className={secondaryBtn}>
                 Use sample profile
               </button>
             </div>

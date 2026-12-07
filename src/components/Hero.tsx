@@ -1,5 +1,6 @@
 import lexiconJson from '../data/lexicon.json'
 import sampleCv from '../data/sample-cv.txt?raw'
+import { SAMPLE_EXTRAS } from '../data/sample-profile'
 import startupsJson from '../data/startups.json'
 import { draftEmail } from '../lib/draft'
 import { extractProfile } from '../lib/extract'
@@ -20,9 +21,7 @@ const specimen = (() => {
   const profile = {
     ...emptyProfile,
     ...extractProfile(sampleCv, lexicon),
-    interests: ['AI', 'Fintech'],
-    roles: ['Engineering'],
-    cities: ['Bengaluru'],
+    ...SAMPLE_EXTRAS,
   }
   const match = rankAll(profile, startups, lexicon)[0]
   const facts = [...match.reasons]
