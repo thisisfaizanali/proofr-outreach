@@ -3,6 +3,7 @@ import BackgroundStep from './components/BackgroundStep'
 import OutreachStep from './components/OutreachStep'
 import PeopleStep from './components/PeopleStep'
 import ProfileDrawer from './components/ProfileDrawer'
+import SyncStatus from './components/SyncStatus'
 import emailsJson from './data/emails.json'
 import lexiconJson from './data/lexicon.json'
 import startupsJson from './data/startups.json'
@@ -11,6 +12,7 @@ import { rankAll } from './lib/match'
 import { newRecord, OUTREACH_KEY } from './lib/outreach'
 import type { OutreachRecord } from './lib/outreach'
 import { emptyProfile, usePersistentState } from './lib/store'
+import { useCloudSync } from './lib/sync'
 import type { EmailGuess, Lexicon, Startup, UserProfile } from './types'
 
 const emails = emailsJson as EmailGuess[]
@@ -46,6 +48,7 @@ function App() {
   const [openId, setOpenId] = useState<string | null>(null)
   const [records, setRecords] = usePersistentState<Record<string, OutreachRecord>>(OUTREACH_KEY, {})
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const sync = useCloudSync(profile, setProfile, records, setRecords)
   const matches = useMemo(
     () => rankAll(profile, startupsJson as Startup[], lexiconJson as Lexicon),
     [profile],
@@ -71,10 +74,13 @@ function App() {
     <div className="min-h-screen font-sans text-fg">
       <header className="sticky top-0 z-30 border-b border-line bg-ground/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 sm:h-[72px] sm:px-7 sm:py-0">
-          <p className="flex items-center gap-2.5 text-[1.0625rem] font-bold tracking-[-0.01em]">
-            <Mark />
-            Proofr Outreach
-          </p>
+          <div className="flex items-center justify-between gap-x-8 gap-y-1 max-sm:w-full">
+            <p className="flex items-center gap-2.5 text-[1.0625rem] font-bold tracking-[-0.01em]">
+              <Mark />
+              Proofr Outreach
+            </p>
+            <SyncStatus status={sync.status} token={sync.token} />
+          </div>
 
           <nav aria-label="Steps" className="-mx-1 flex w-full items-center sm:mx-0 sm:w-auto">
             {STEPS.map((s, i) => {
@@ -124,6 +130,7 @@ function App() {
         <main key={step} className="step-in">
         {step === 'background' && (
           <BackgroundStep
+            key={sync.version}
             saved={profile}
             onSave={(p) => {
               setProfile(p)
