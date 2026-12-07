@@ -38,3 +38,21 @@ describe('extractProfile on the sample CV', () => {
     expect(p.skills).toEqual(expect.arrayContaining(['Python', 'React']))
   })
 })
+
+describe('companies come only from the Experience section', () => {
+  const companies = (text: string) => extractProfile(text, lexicon as Lexicon).companies
+  it('gives a fresher with no Experience section no employer', () => {
+    const cv = 'Faizan Ali\n\nAchievements:\nGoogle Summer of Code contributor\n\nSkills\nGoogle Cloud, Python'
+    expect(companies(cv)).toEqual([])
+  })
+  it('ignores companies mentioned outside Experience', () => {
+    const cv = 'Experience\nIntern, Swiggy\n\nProjects\nA search clone of Google'
+    expect(companies(cv)).toEqual(['Swiggy'])
+  })
+  it('does not read a product name as the employer', () => {
+    expect(companies('Work Experience\nBuilt on Google Cloud for a client')).toEqual([])
+  })
+  it('keeps a real employer inside Experience', () => {
+    expect(companies('EXPERIENCE\nSoftware Engineer Intern, Google')).toEqual(['Google'])
+  })
+})

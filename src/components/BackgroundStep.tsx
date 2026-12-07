@@ -269,7 +269,12 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
           <div className="space-y-4">
             <h3 className={groupCls}>What you bring</h3>
             <ChipInput label="Education" values={form.education} onChange={(v) => set('education', v)} suggestions={names('institutions')} />
-            <ChipInput label="Companies" values={form.companies} onChange={(v) => set('companies', v)} suggestions={names('companies')} />
+            <div>
+              <ChipInput label="Companies" values={form.companies} onChange={(v) => set('companies', v)} suggestions={names('companies')} />
+              <p className="mt-1.5 text-[0.8125rem] text-muted">
+                Only companies under your Experience heading. Remove any that are wrong.
+              </p>
+            </div>
             <ChipInput label="Skills" values={form.skills} onChange={(v) => set('skills', v)} suggestions={names('skills')} />
           </div>
 
