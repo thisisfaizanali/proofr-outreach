@@ -2,7 +2,7 @@
 
 Find Indian startup founders who share your background and send them a short, true cold email.
 
-Live: LIVE_URL
+Live: https://proofr-outreach-gold.vercel.app
 
 - Methodology: [docs/methodology.md](docs/methodology.md)
 - Data pipeline: [data/README.md](data/README.md)
@@ -11,7 +11,9 @@ Live: LIVE_URL
 
 - **Background.** Upload or paste your CV, or use the sample profile. Education, companies and skills are extracted, and you edit them and add interests, roles and cities.
 - **People.** 78 founders at 38 India-based YC startups, ranked by what you share. Each match lists its reasons, and a profile drawer shows the founder, the company and the open role.
+- **Email discovery.** Each founder's address comes with a confidence level and one sentence of evidence. The pipeline crawls each startup's own site for published addresses, learns the company's pattern from them, and checks the domain's MX record. An SMTP verifier is built and tested but was not run in this demo.
 - **Outreach.** One click drafts a short email from the match reasons. Edit it, send it to yourself in test mode, and track each one with a status, notes and a follow-up flag.
+- **Cloud workspace.** Your profile and outreach sync to a workspace through a Hono API on Vercel Functions backed by Neon Postgres, so you can open them on another device. Without the API it keeps working in the browser.
 - **Optional on-device AI polish.** Rewrites the draft with a small model running in your browser. Nothing leaves your device.
 
 ## How it keeps emails true
@@ -22,7 +24,7 @@ Live: LIVE_URL
 
 ## Test mode
 
-Every email is addressed to your own email. Founder addresses are unverified pattern guesses, shown for reference only, and no email is sent to anyone else.
+Every email is addressed to your own email. Founder addresses are shown for reference only, with their confidence level, and no email is sent to anyone else.
 
 ## Quick start
 
@@ -114,12 +116,12 @@ Needs WebGPU (recent desktop Chrome or Edge). The first use downloads about 1 GB
 
 ## Stack
 
-React 19, TypeScript, Vite, Tailwind CSS v4, Vitest, oxlint, WebLLM and pdf.js in the browser. Hono, zod and Neon Postgres on a Vercel function for the API. Python 3.12 standard library for the data scripts. No API keys anywhere.
+React 19, TypeScript, Vite, Tailwind CSS v4, WebLLM and pdf.js in the browser. A Hono API with zod on Vercel Functions, backed by Neon Postgres. Python 3.12 standard library for the data scripts (crawl, pattern learning, MX check, SMTP verifier). Vitest (67 tests) and oxlint, with Python tests for the pipeline. No API keys anywhere.
 
 ## Limitations
 
 - 38 startups, a sourced sample rather than a padded list.
-- Emails are unverified guesses: only the domain's MX record is checked.
+- Most emails are still guesses: 7 of 78 have real evidence (5 published, 2 pattern learned), and the SMTP verifier was not run.
 - Extraction is lexicon-based, so it only finds schools, companies and skills in the lexicon.
 - The AI guard checks named entities and numbers, not every claim, which is why the template is the default.
 
