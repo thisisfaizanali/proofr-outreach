@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import lexiconJson from '../data/lexicon.json'
 import sampleCv from '../data/sample-cv.txt?raw'
 import startups from '../data/startups.json'
@@ -8,6 +8,7 @@ import { emptyProfile } from '../lib/store'
 import type { Lexicon, Startup, UserProfile } from '../types'
 import Chip from './Chip'
 import ChipInput from './ChipInput'
+import Hero from './Hero'
 
 const lexicon = lexiconJson as Lexicon
 const names = (k: keyof Lexicon) => lexicon[k].map((e) => e.name)
@@ -51,6 +52,9 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null)
   const [busy, setBusy] = useState(false)
   const [dragging, setDragging] = useState(false)
+  const dropRef = useRef<HTMLLabelElement>(null)
+  const fileRef = useRef<HTMLInputElement>(null)
+  const profileRef = useRef<HTMLElement>(null)
 
   const set = <K extends keyof UserProfile>(k: K, v: UserProfile[K]) =>
     setForm((f) => ({ ...f, [k]: v }))
@@ -101,6 +105,13 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
   }
 
   const isSaved = JSON.stringify(form) === JSON.stringify(saved)
+  const showHero = JSON.stringify(saved) === JSON.stringify(emptyProfile)
+
+  const scrollTo = (el: HTMLElement | null) =>
+    el?.scrollIntoView({
+      block: 'center',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
 
   useEffect(() => {
     onDirtyChange(!isSaved)
@@ -109,6 +120,18 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
 
   return (
     <div className="space-y-6">
+      {showHero && (
+        <Hero
+          onSample={() => {
+            ingest(sampleCv)
+            scrollTo(profileRef.current)
+          }}
+          onUpload={() => {
+            scrollTo(dropRef.current)
+            fileRef.current?.focus({ preventScroll: true })
+          }}
+        />
+      )}
       <section className={cardCls} aria-labelledby="src-h">
         <h2 id="src-h" className="text-lg font-semibold text-slate-900">
           Start from your CV
@@ -118,6 +141,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
         </p>
 
         <label
+          ref={dropRef}
           onDragOver={(e) => {
             e.preventDefault()
             setDragging(true)
@@ -138,6 +162,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
           </span>
           <span className="text-slate-500">.pdf or .txt</span>
           <input
+            ref={fileRef}
             type="file"
             accept=".pdf,.txt"
             className="sr-only"
@@ -189,7 +214,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
         )}
       </section>
 
-      <section className={`${cardCls} space-y-5`} aria-labelledby="prof-h">
+      <section ref={profileRef} className={`${cardCls} space-y-5`} aria-labelledby="prof-h">
         <h2 id="prof-h" className="text-lg font-semibold text-slate-900">
           Your profile
         </h2>
