@@ -11,9 +11,9 @@ A cold-emailing tool for reaching founders of Indian startups, built from the Pr
 
 **What I built.** A full-stack web app (React front end, a small API with Postgres behind it) with three steps:
 
-1. **Background.** Upload a CV (PDF or text) or paste it. The app extracts education, companies and skills with a shared lexicon, then you edit the result and add interests, the roles you want, cities and one line about yourself.
-2. **People.** 78 founders at 38 India-based YC startups, ranked by overlap with you. Every match shows its reasons as chips ("IIT Delhi", "Ex-Razorpay", "Fintech", "Bengaluru", "Hiring"). A profile panel shows the founder's background, the company, the open role and the guessed email.
-3. **Outreach.** One click drafts a short email built only from the match reasons and your own profile. You edit it, then send it through Gmail or your mail app. In this demo the To address is always your own email. A tracker keeps every record with a status (Draft, Sent, Replied, Follow-up, Closed), notes, history and a "follow-up due" flag 5 days after sending.
+1. **Your profile.** Upload a CV (PDF or text) or paste it. The app extracts education, companies and skills with a shared lexicon, then you edit the result and add interests, the roles you want, cities and one line about yourself. Companies are read only from lines under an Experience or Internships heading, and never from product names such as "Google Cloud" or "Google Summer of Code". A fresher with no Experience section gets no employer at all, because a false "you both worked at Google" is the worst thing this tool could send.
+2. **Matches.** 78 founders at 38 India-based YC startups, ranked by overlap with you. The page opens with what you share: one toggle per fact of yours that reaches founders ("Bengaluru 52", "IIT Delhi 2", "Razorpay 1"). Pulling a thread filters the list to the founders who share it. Every match shows its reasons as a sentence and chips, and a profile panel shows the founder's background, the company, the open role and the guessed email.
+3. **Outreach.** One click drafts a short email built only from the match reasons and your own profile. You edit it, then send it through Gmail or your mail app. In this demo the To address is always your own email. The tracker is a mail rack: a summary line ("3 letters out, 1 reply, 1 follow-up due", plus the reply rate), then letters grouped by stage with follow-ups due first. Each record keeps a status (Draft, Sent, Replied, Follow-up, Closed), notes, history and a follow-up flag 5 days after sending.
 
 Optional: "Polish with on-device AI" rewrites the draft with an open-source model running in your browser, and a guard rejects the rewrite if it adds any claim that was not already true.
 
@@ -27,7 +27,7 @@ The design treats every email as what it is, a letter. Founders' logos are posta
 - The email may only use those sentences. That single rule is what keeps the emails personal and honest.
 - The whole thing has to run for free. The dataset ships as JSON with the site, the AI runs on the user's own device, and the backend uses free tiers (Vercel Functions and Neon Postgres).
 
-I built it in ten small milestones: data, background, matching, email and tracker, AI polish, docs and CI, email discovery, two design passes, and the backend. Each one was a reviewed pull request with tests and CI.
+I built it in thirteen small milestones: data, background, matching, email and tracker, AI polish, docs and CI, email discovery, two design passes, the backend, a fix for false employers read from CVs, and two rounds of product and UI polish (thread filters, the mail rack). Each one was a reviewed pull request with tests and CI.
 
 ## Data sourcing
 
@@ -140,7 +140,7 @@ Personal overlaps (school, employer) weigh most because they are what makes a st
 - **Sync:** offline-first. The browser saves locally first, then syncs to the workspace in the background (debounced, with retries), and merges by last update per record. A private link opens the workspace on another device, with a confirmation before a link replaces local data.
 - **Data pipeline:** Python 3.12, standard library only, run offline: dataset build, site crawl, pattern learning and the SMTP verifier. Output is committed JSON (`startups.json`, `emails.json`, `domains.json`, `lexicon.json`).
 - **AI:** WebLLM in a Web Worker, loaded only when the user clicks "Polish". It downloads about 1 GB once, then the browser caches it. pdf.js is also lazy-loaded, so the first page load is light.
-- **Quality:** 67 automated tests (extraction, matching, drafting guard, AI guard, tracker, sync merge, every API route including auth, validation and limits) plus Python tests for the pipeline. CI runs all of them on every pull request.
+- **Quality:** 73 automated tests (extraction, matching, drafting guard, AI guard, tracker, sync merge, every API route including auth, validation and limits) plus Python tests for the pipeline. CI runs all of them on every pull request.
 
 ```
 Offline (Python)                         Browser (React)                                    Server (Vercel + Neon)
@@ -180,6 +180,7 @@ Cloudflare DNS ──┘ (crawl, learn, MX,    send link (to the user's own emai
 - **Most founder emails are still guesses.** 7 of 78 have real evidence (5 published, 2 pattern learned). The SMTP verifier is built and tested, but I did not run it against founders' mail servers during the assignment.
 - **Pattern order is an assumption for startups.** My test set is large companies (10% at guess #1, 83% in the top 3). I would need a startup ground-truth set to tune it.
 - **Extraction is lexicon-based.** It is fast, free and explainable, but it only finds schools, companies and skills in the lexicon, and it reads mentions, not meaning. The user edits the result, and the employer rule favours precision (it misses some real employers).
+- **CV extraction depends on section headings.** A CV whose experience heading is unusual ("What I've done") yields no companies, and the user adds them by hand. I chose an empty field over a wrong one.
 - **The AI guard checks named entities, numbers and startup names, not every claim.** A vague invented claim ("I led a team") would pass the guard. That is why the template is the default and the AI is opt-in, with an explicit accept button.
 - **On-device AI needs WebGPU** (recent desktop Chrome or Edge) and a 1 GB first download. Without it, the button is disabled and the template still works.
 - **The workspace link is the only credential.** There are no accounts. Anyone with the link can open that workspace, and the app says so. There is no API rate limiting yet, and no delete tombstones, so a record deleted offline on one device can come back from another.
