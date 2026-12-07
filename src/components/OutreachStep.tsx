@@ -55,10 +55,10 @@ export default function OutreachStep({
         {title}
         <section className="panel p-10 text-center">
           <p className="mx-auto max-w-[44ch] text-muted">
-            No drafts yet. Open a founder in People and click Draft email.
+            No drafts yet. Open a founder in Matches and click Draft email.
           </p>
           <button type="button" onClick={onGoPeople} className="btn btn-post mt-6">
-            Go to People
+            Go to Matches
           </button>
         </section>
       </div>

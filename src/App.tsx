@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import BackgroundStep from './components/BackgroundStep'
 import OutreachStep from './components/OutreachStep'
 import PeopleStep from './components/PeopleStep'
@@ -24,9 +24,9 @@ const REPO = 'https://github.com/thisisfaizanali/proofr-outreach'
 type Step = 'background' | 'people' | 'outreach'
 
 const STEPS: { id: Step; label: string }[] = [
-  { id: 'background', label: '1 Background' },
-  { id: 'people', label: '2 People' },
-  { id: 'outreach', label: '3 Outreach' },
+  { id: 'background', label: 'Your profile' },
+  { id: 'people', label: 'Matches' },
+  { id: 'outreach', label: 'Outreach' },
 ]
 
 function Mark() {
@@ -68,7 +68,25 @@ function App() {
     window.scrollTo(0, 0)
   }, [step])
 
-  const stepIndex = STEPS.findIndex((s) => s.id === step)
+  const counts: Partial<Record<Step, number>> = ready
+    ? {
+        people: matches.filter((m) => m.score > 0).length,
+        outreach: Object.values(records).filter((r) => r.status !== 'closed').length,
+      }
+    : {}
+
+  // One short post-red rule under the active tab, slid into place by transform.
+  const navRef = useRef<HTMLElement>(null)
+  const [rule, setRule] = useState<number | null>(null)
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')
+      setRule(el ? el.offsetLeft + 8 : null)
+    }
+    place()
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
+  }, [step, counts.people, counts.outreach])
 
   return (
     <div className="min-h-screen font-sans text-fg">
@@ -82,46 +100,45 @@ function App() {
             <SyncStatus status={sync.status} token={sync.token} />
           </div>
 
-          <nav aria-label="Steps" className="-mx-1 flex w-full items-center sm:mx-0 sm:w-auto">
-            {STEPS.map((s, i) => {
+          <nav ref={navRef} aria-label="Sections" className="relative -mx-2 flex items-center gap-1 sm:mx-0">
+            {STEPS.map((s) => {
               const disabled = s.id !== 'background' && !ready
               const current = step === s.id
-              const done = i < stepIndex
               return (
-                <Fragment key={s.id}>
-                  {i > 0 && <span aria-hidden="true" className="mx-2 h-px min-w-3 flex-1 bg-line-strong sm:mx-1 sm:w-3 sm:flex-none" />}
-                  <button
-                    type="button"
-                    disabled={disabled}
-                    aria-disabled={disabled || undefined}
-                    aria-current={current ? 'step' : undefined}
-                    onClick={() => {
-                      if (
-                        dirty &&
-                        s.id !== step &&
-                        !window.confirm('You have unsaved changes in Background. Leave without saving?')
-                      )
-                        return
-                      setStep(s.id)
-                    }}
-                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] border-b-2 px-1 py-1.5 text-[0.8125rem] sm:px-2.5 sm:text-[0.875rem] ${
-                      current
-                        ? 'border-post font-semibold text-fg'
-                        : done
-                          ? 'border-transparent text-fg hover:border-line-strong'
-                          : 'border-transparent text-muted hover:text-fg'
-                    } disabled:cursor-not-allowed disabled:text-muted/45 disabled:hover:text-muted/45`}
-                  >
-                    {s.label}
-                    {done && (
-                      <svg aria-hidden="true" viewBox="0 0 20 20" className="size-3.5 text-green" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m4 10 4 4 8-8" />
-                      </svg>
-                    )}
-                  </button>
-                </Fragment>
+                <button
+                  key={s.id}
+                  type="button"
+                  disabled={disabled}
+                  aria-current={current ? 'page' : undefined}
+                  onClick={() => {
+                    if (
+                      dirty &&
+                      s.id !== step &&
+                      !window.confirm('You have unsaved changes in Your profile. Leave without saving?')
+                    )
+                      return
+                    setStep(s.id)
+                  }}
+                  className={`whitespace-nowrap rounded-[3px] px-2 pb-2.5 pt-2 text-[0.9375rem] transition-colors ${
+                    current ? 'font-semibold text-fg' : 'text-muted hover:text-fg'
+                  } disabled:cursor-not-allowed disabled:text-muted/45`}
+                >
+                  {s.label}
+                  {counts[s.id] !== undefined && (
+                    <span className={`ml-1.5 font-normal tabular-nums ${current ? 'text-muted' : 'text-muted/70'}`}>
+                      {counts[s.id]}
+                    </span>
+                  )}
+                </button>
               )
             })}
+            {rule !== null && (
+              <span
+                aria-hidden="true"
+                style={{ transform: `translateX(${rule}px)` }}
+                className="pointer-events-none absolute bottom-1 left-0 h-[2px] w-5 bg-post transition-transform duration-200 ease-out motion-reduce:transition-none"
+              />
+            )}
           </nav>
         </div>
       </header>

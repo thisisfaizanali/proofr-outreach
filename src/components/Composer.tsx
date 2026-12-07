@@ -154,7 +154,7 @@ export default function Composer({ record, match, profile, guess, onChange, onDe
             </dd>
             {!to && (
               <dd className="text-[0.8125rem] max-sm:mb-2 sm:col-span-2 font-medium text-sheet-amber">
-                Add your email in Background to send a test to yourself.
+                Add your email in Your profile to send a test to yourself.
               </dd>
             )}
             <dt>

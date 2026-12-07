@@ -330,7 +330,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
 
           <div className="sticky bottom-0 z-10 -mx-5 -mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-b-panel border-t border-line bg-raised/95 px-5 py-3 backdrop-blur-md sm:-mx-7 sm:-mb-7 sm:px-7 md:static md:mx-0 md:mb-0 md:bg-transparent md:p-0 md:pt-6 md:backdrop-blur-none">
             <button type="button" onClick={() => onSave(form)} className="btn btn-post">
-              Save and find people
+              Save and see matches
             </button>
             {!isSaved && (
               <span role="status" className="font-medium text-amber">
