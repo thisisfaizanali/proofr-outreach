@@ -46,8 +46,8 @@ interface Props {
 
 const inputCls = 'field'
 const labelCls = 'mb-1.5 block text-[0.875rem] font-medium'
-const groupCls = 'border-t border-line pt-5 text-[1.0625rem] font-semibold'
-const panelCls = 'panel p-5 sm:p-7'
+const groupCls = 'font-serif text-[1.375rem] leading-tight tracking-[-0.01em]'
+const sectionCls = 'space-y-4 border-t border-line pt-7'
 const secondaryBtn = 'btn btn-outline px-4 py-2.5'
 
 export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }: Props) {
@@ -143,24 +143,25 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
         />
       ) : (
         <div>
-          <h1 className="display text-[30px] leading-[1.08] sm:text-[40px]">Your background</h1>
+          <h1 className="display text-[30px] leading-[1.08] sm:text-[40px]">Your profile</h1>
           <p className="mt-2 max-w-[60ch] text-muted">
             Your CV and preferences decide who you match. Everything stays in this browser.
           </p>
         </div>
       )}
 
-      <div className="grid items-start gap-6 lg:grid-cols-12">
-        <section className={`${panelCls} lg:sticky lg:top-24 lg:col-span-5`} aria-labelledby="src-h">
+      <div className="grid items-start gap-x-14 gap-y-12 lg:grid-cols-12">
+        <section className="lg:sticky lg:top-24 lg:col-span-5" aria-labelledby="src-h">
           <h2 id="src-h" className="display text-[1.625rem]">
             Start from your CV
           </h2>
           <p className="mt-1.5 text-muted">
-            Upload a PDF or text file, paste the text, or try a sample. Everything stays in your browser.
+            Upload a PDF or text file, paste the text, or try a sample.
           </p>
 
           <label
             ref={dropRef}
+            data-open={dragging || undefined}
             onDragOver={(e) => {
               e.preventDefault()
               setDragging(true)
@@ -172,18 +173,18 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
               const f = e.dataTransfer.files[0]
               if (f) void readFile(f)
             }}
-            className={`relative mt-6 flex cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-lg border border-dashed px-4 pb-8 pt-10 text-center focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-post ${
-              dragging ? 'border-post bg-post/10' : 'border-line-strong bg-ground/50 hover:border-muted'
-            }`}
+            className="envelope mt-16 block cursor-pointer focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-post"
           >
-            <span aria-hidden="true" className="airmail-edge absolute inset-x-0 top-0 h-1.5 opacity-80" />
-            <svg aria-hidden="true" viewBox="0 0 56 40" className="mb-2 h-10 w-14 text-muted" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
-              <rect x="1.5" y="1.5" width="53" height="37" rx="2.5" />
-              <path d="m2.5 3 25.5 19L53.5 3M2.5 37.5l19-15M53.5 37.5l-19-15" />
-              <rect x="42" y="6" width="8" height="9.5" className="text-post" stroke="currentColor" strokeDasharray="1.5 1.2" />
-            </svg>
-            <span className="font-semibold">{busy ? 'Reading file...' : 'Drop your CV here or choose a file'}</span>
-            <span className="text-[0.8125rem] text-muted">PDF or text</span>
+            <span className="envelope-body flex min-h-44 flex-col items-center justify-end gap-0.5 px-4 pb-6 pt-24 text-center">
+              <span aria-hidden="true" className="envelope-flap" />
+              <span aria-hidden="true" className="absolute right-3 top-3 z-10 grid h-11 w-9 place-items-center rounded-[2px] border border-dashed border-post/70 font-serif text-[0.8125rem] text-post-deep">
+                CV
+              </span>
+              <span className="relative font-semibold">
+                {busy ? 'Reading your CV...' : dragging ? 'Let go to drop it in' : 'Drop your CV here or choose a file'}
+              </span>
+              <span className="relative text-[0.8125rem] text-sheet-muted">PDF or text</span>
+            </span>
             <input
               ref={fileRef}
               type="file"
@@ -197,9 +198,9 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
             />
           </label>
 
-          <div className="mt-5">
+          <div className="mt-7">
             <label htmlFor="cv-text" className={labelCls}>
-              Paste CV text
+              Or paste the text
             </label>
             <textarea
               id="cv-text"
@@ -225,13 +226,9 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
           )}
         </section>
 
-        <section ref={profileRef} className={`${panelCls} space-y-8 lg:col-span-7`} aria-labelledby="prof-h">
-          <h2 id="prof-h" className="display text-[1.625rem]">
-            Your profile
-          </h2>
-
+        <section ref={profileRef} className="space-y-10 lg:col-span-7" aria-label="Your details">
           <div className="space-y-4">
-            <h3 className={groupCls}>About you</h3>
+            <h2 className={groupCls}>About you</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="p-name" className={labelCls}>
@@ -266,8 +263,8 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
             </div>
           </div>
 
-          <div className="space-y-4">
-            <h3 className={groupCls}>What you bring</h3>
+          <div className={sectionCls}>
+            <h2 className={groupCls}>What you bring</h2>
             <ChipInput label="Education" values={form.education} onChange={(v) => set('education', v)} suggestions={names('institutions')} />
             <div>
               <ChipInput label="Companies" values={form.companies} onChange={(v) => set('companies', v)} suggestions={names('companies')} />
@@ -278,8 +275,8 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
             <ChipInput label="Skills" values={form.skills} onChange={(v) => set('skills', v)} suggestions={names('skills')} />
           </div>
 
-          <div className="space-y-4">
-            <h3 className={groupCls}>What you want</h3>
+          <div className={sectionCls}>
+            <h2 className={groupCls}>What you want</h2>
             <fieldset>
               <legend className={labelCls}>Interests</legend>
               <div className="flex flex-wrap gap-2">
@@ -308,8 +305,8 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
             </fieldset>
           </div>
 
-          <div className="space-y-4">
-            <h3 className={groupCls}>In your words</h3>
+          <div className={sectionCls}>
+            <h2 className={groupCls}>In your words</h2>
             <div>
               <label htmlFor="p-pitch" className={labelCls}>
                 One line about you that a founder should know
@@ -328,7 +325,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
             </div>
           </div>
 
-          <div className="sticky bottom-0 z-10 -mx-5 -mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-b-panel border-t border-line bg-raised/95 px-5 py-3 backdrop-blur-md sm:-mx-7 sm:-mb-7 sm:px-7 md:static md:mx-0 md:mb-0 md:bg-transparent md:p-0 md:pt-6 md:backdrop-blur-none">
+          <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-ground/95 px-4 py-3 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:px-0 md:pt-7 md:backdrop-blur-none">
             <button type="button" onClick={() => onSave(form)} className="btn btn-post">
               Save and see matches
             </button>
