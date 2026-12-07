@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import lexiconJson from '../data/lexicon.json'
 import startupsJson from '../data/startups.json'
 import { rankAll, startupCities } from '../lib/match'
-import type { Match, ReasonKind } from '../lib/match'
+import type { Match } from '../lib/match'
 import type { OutreachRecord } from '../lib/outreach'
 import type { Lexicon, Startup, UserProfile } from '../types'
 import Postmark from './Postmark'
@@ -13,16 +13,8 @@ const startups = startupsJson as Startup[]
 const lexicon = lexiconJson as Lexicon
 const industries = [...new Set(startups.flatMap((s) => (s.industry ? [s.industry] : [])))].sort()
 
-// Red for shared schools and companies, air blue for role and skill fit, muted for the rest.
-const DOT: Record<ReasonKind, string> = {
-  school: 'bg-post',
-  company: 'bg-post',
-  skill: 'bg-air',
-  role: 'bg-air',
-  interest: '',
-  city: '',
-  hiring: '',
-}
+// Rows animate in once per page load, the first three only.
+let entered = false
 
 interface Props {
   profile: UserProfile
@@ -55,6 +47,11 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
         )
       : rows
   }, [all, query, industry, openOnly, sort])
+
+  const [enter] = useState(() => !entered)
+  useEffect(() => {
+    entered = true
+  }, [])
 
   return (
     <div>
@@ -118,8 +115,8 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
         </p>
       ) : (
         <ul className="panel overflow-hidden">
-          {shown.map((m) => (
-            <Row key={m.founder.id} m={m} record={records[m.founder.id]} onOpen={onOpen} />
+          {shown.map((m, i) => (
+            <Row key={m.founder.id} m={m} record={records[m.founder.id]} onOpen={onOpen} enter={enter && i < 3 ? i : null} />
           ))}
         </ul>
       )}
@@ -127,38 +124,45 @@ export default function PeopleStep({ profile, records, onOpen }: Props) {
   )
 }
 
-function Row({ m, record, onOpen }: { m: Match; record: OutreachRecord | undefined; onOpen: (id: string) => void }) {
+interface RowProps {
+  m: Match
+  record: OutreachRecord | undefined
+  onOpen: (id: string) => void
+  enter: number | null
+}
+
+function Row({ m, record, onOpen, enter }: RowProps) {
   const { startup: s, founder: f } = m
   const where = startupCities(s).join(', ') || s.city || ''
-  const meta = [[f.title, s.name].filter(Boolean).join(', '), s.oneLiner?.replace(/\.\s*$/, ''), where]
-    .filter(Boolean)
-    .join('. ')
+  const [top, ...rest] = m.reasons
   const status = record && <Postmark status={record.status} sentAt={record.sentAt} />
   return (
-    <li className="relative grid grid-cols-[56px_1fr] gap-x-4 border-t border-line px-4 py-[18px] [--hole:var(--color-raised)] first:border-t-0 hover:bg-raised-2 hover:[--hole:var(--color-raised-2)] has-[:focus-visible]:bg-raised-2 has-[:focus-visible]:[--hole:var(--color-raised-2)] sm:grid-cols-[56px_1fr_auto] sm:items-center sm:gap-x-5 sm:px-[22px]">
+    <li
+      style={enter !== null ? { animationDelay: `${enter * 40}ms` } : undefined}
+      className={`relative grid grid-cols-[56px_1fr_auto] gap-x-4 border-t border-line px-4 py-6 [--hole:var(--color-raised)] first:border-t-0 hover:bg-raised-2 hover:[--hole:var(--color-raised-2)] has-[:focus-visible]:bg-raised-2 has-[:focus-visible]:[--hole:var(--color-raised-2)] sm:grid-cols-[56px_1fr_auto] sm:gap-x-6 sm:px-7 ${enter !== null ? 'row-in' : ''}`}
+    >
       <Stamp src={s.logo} name={s.name} size="sm" />
-      <div className="min-w-0">
-        <div className="flex items-start justify-between gap-3">
-          <h2 className="font-serif text-[1.3125rem] leading-[1.2] tracking-[-0.01em]">{f.name}</h2>
-          <ScoreRing score={m.score} className="-mr-1 -mt-1 size-14 sm:hidden" />
-        </div>
-        <p className="mt-0.5 text-[0.875rem] text-muted">{meta}</p>
-        {m.reasons.length > 0 && (
-          <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Why you match">
-            {m.reasons.slice(0, 4).map((r) => (
+      <div className="min-w-0 self-center">
+        <h2 className="font-serif text-[1.375rem] leading-[1.15] tracking-[-0.01em]">{f.name}</h2>
+        <p className="mt-1 text-[0.875rem] text-muted">
+          {[f.title, s.name].filter(Boolean).join(', ')}
+          {where && <span className="text-muted/70">, {where}</span>}
+        </p>
+        {top && (
+          <p className="mt-3 max-w-[62ch] text-[0.9375rem] leading-snug">{top.fact}</p>
+        )}
+        {rest.length > 0 && (
+          <ul className="mt-2.5 flex flex-wrap gap-1.5 text-muted" aria-label="Also in common">
+            {rest.slice(0, 3).map((r) => (
               <li key={r.kind + r.label} className="chip">
-                <span aria-hidden="true" className={`dot ${DOT[r.kind]}`} />
                 {r.label}
               </li>
             ))}
           </ul>
         )}
-        {status && <p className="mt-3 sm:hidden">{status}</p>}
+        {status && <p className="mt-3">{status}</p>}
       </div>
-      <div className="hidden items-center gap-5 sm:flex">
-        {status}
-        <ScoreRing score={m.score} className="-mr-1.5 size-[74px]" />
-      </div>
+      <ScoreRing score={m.score} className="-mr-1 size-14 self-start sm:size-[74px] sm:self-center" />
       <button
         type="button"
         data-nopress
