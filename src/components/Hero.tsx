@@ -72,10 +72,7 @@ export default function Hero({ onSample, onUpload }: Props) {
 
       <div className="relative lg:col-span-6 lg:pr-3 lg:pb-3">
         <div aria-hidden="true" className="absolute inset-0 hidden translate-x-[10px] translate-y-[10px] rounded-panel border border-rule bg-sheet lg:block lg:-rotate-[1.5deg]" />
-        <figure className="relative m-0 rounded-panel border border-rule bg-sheet p-5 shadow-float sm:p-7 lg:-rotate-[1.5deg]">
-          <figcaption className="mb-4 text-[0.8125rem] font-semibold text-graphite">
-            A real match from the sample profile
-          </figcaption>
+        <figure aria-label="A real match from the sample profile" className="relative m-0 rounded-panel border border-rule bg-sheet p-5 shadow-float sm:p-7 lg:-rotate-[1.5deg]">
           <Threads left="You" rightLabel={specimen.label} rightLogo={specimen.logo} facts={specimen.facts} animate />
           <div className="relative mt-5 max-h-[8.5rem] overflow-hidden font-serif text-[1.0625rem] leading-[1.65]">
             {specimen.paragraphs.map((p) => (
