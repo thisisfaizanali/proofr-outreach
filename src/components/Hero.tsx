@@ -8,7 +8,7 @@ import { matchLevel, rankAll, startupCities } from '../lib/match'
 import type { ReasonKind } from '../lib/match'
 import { emptyProfile } from '../lib/store'
 import type { Lexicon, Startup } from '../types'
-import PostmarkRing, { stampDate } from './PostmarkRing'
+import PostmarkRing from './PostmarkRing'
 import Stamp from './Stamp'
 import Threads from './Threads'
 
@@ -44,7 +44,8 @@ const specimen = (() => {
     city,
     logo: s.logo,
     startup: s.name,
-    postmark: [`${matchLevel(match.score)} match`, city, stampDate(new Date())].filter(Boolean).join('  '),
+    postmark: [`${matchLevel(match.score)} match`, city],
+    today: new Date(),
   }
 })()
 
@@ -92,7 +93,7 @@ export default function Hero({ onSample, onUpload }: Props) {
               <div className="hero-stamp">
                 <Stamp src={specimen.logo} name={specimen.startup} size="lg" />
               </div>
-              <PostmarkRing text={specimen.postmark} className="hero-press absolute -left-[62px] top-[34px] w-[150px] text-post-deep" />
+              <PostmarkRing parts={specimen.postmark} date={specimen.today} className="hero-press absolute -left-[62px] top-[34px] w-[150px] text-post-deep" />
             </div>
 
             <p className="mt-2 max-w-[calc(100%-120px)] font-serif text-[17px] leading-[1.35]">

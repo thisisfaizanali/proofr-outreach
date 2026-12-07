@@ -1,11 +1,9 @@
 import { useId } from 'react'
 import type { CSSProperties, Ref } from 'react'
 
-export const stampDate = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase()
-
 interface Props {
-  text: string
+  parts: string[]
+  date: Date
   className?: string
   style?: CSSProperties
   ref?: Ref<SVGSVGElement>
@@ -13,7 +11,9 @@ interface Props {
 
 // A circular cancellation: double ring with text, then three wavy lines. Colour is currentColor.
 // The ring text is the one all-caps string in the app, because a real postmark is set that way.
-export default function PostmarkRing({ text, className = '', style, ref }: Props) {
+export default function PostmarkRing({ parts, date, className = '', style, ref }: Props) {
+  const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+  const text = [...parts, day].filter(Boolean).join('  ')
   const ring = `ring-${useId().replace(/:/g, '')}`
   return (
     <svg ref={ref} aria-hidden="true" viewBox="0 0 150 80" className={`pointer-events-none ${className}`} style={style}>

@@ -3,7 +3,7 @@ import domainsJson from '../data/domains.json'
 import { matchLevel, startupCities } from '../lib/match'
 import type { Match } from '../lib/match'
 import type { DomainInfo, EmailGuess, EmailStatus } from '../types'
-import PostmarkRing, { stampDate } from './PostmarkRing'
+import PostmarkRing from './PostmarkRing'
 import Stamp from './Stamp'
 import Threads from './Threads'
 
@@ -60,6 +60,7 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
   const overlay = useRef<HTMLDivElement>(null)
   const ring = useRef<SVGSVGElement>(null)
   const [more, setMore] = useState(false)
+  const [today] = useState(() => new Date())
   const close = useRef(onClose)
   useEffect(() => {
     close.current = onClose
@@ -111,7 +112,7 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
     .filter((e) => e.kind === 'role' && !/^no-?reply@/.test(e.email))
     .slice(0, 4)
   const draftLabel = hasDraft ? 'Open draft' : 'Draft email'
-  const postmark = [`${level} match`, startupCities(s)[0] || s.city, stampDate(new Date())].filter(Boolean).join('  ')
+  const postmark = [`${level} match`, startupCities(s)[0] || s.city || '']
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -127,7 +128,7 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
         <div className="flex items-start justify-between gap-4">
           <div className="relative">
             <Stamp src={s.logo} name={s.name} size="md" />
-            <PostmarkRing ref={ring} text={postmark} className="absolute left-9 top-6 w-[150px] text-post" style={RING_AT_REST} />
+            <PostmarkRing ref={ring} parts={postmark} date={today} className="absolute left-9 top-6 w-[150px] text-post" style={RING_AT_REST} />
           </div>
           <button type="button" onClick={onClose} className="btn btn-outline px-3.5 py-2">
             Close

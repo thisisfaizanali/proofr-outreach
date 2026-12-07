@@ -11,7 +11,7 @@ import { gmailUrl, mailtoUrl, STATUS_LABELS, withStatus } from '../lib/outreach'
 import type { OutreachRecord, OutreachStatus } from '../lib/outreach'
 import type { EmailGuess, Lexicon, Startup, UserProfile } from '../types'
 import Postmark from './Postmark'
-import PostmarkRing, { stampDate } from './PostmarkRing'
+import PostmarkRing from './PostmarkRing'
 import { EmailBadge } from './ProfileDrawer'
 
 const lexicon = lexiconJson as Lexicon
@@ -134,7 +134,8 @@ export default function Composer({ record, match, profile, guess, onChange, onDe
           <div aria-hidden="true" className="airmail-edge rounded-t-sheet" />
           {sentAt && (
             <PostmarkRing
-              text={`Sent  ${stampDate(new Date(sentAt))}  Test send`}
+              parts={['Sent', 'Test send']}
+              date={new Date(sentAt)}
               className={`sent-mark absolute right-2 top-3 w-[104px] text-airmail-ink sm:right-4 sm:top-4 sm:w-[136px] ${sentOnOpen ? '' : 'postmark-land'}`}
             />
           )}
