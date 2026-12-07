@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import BackgroundStep from './components/BackgroundStep'
 import OutreachStep from './components/OutreachStep'
 import PeopleStep from './components/PeopleStep'
@@ -59,6 +59,10 @@ function App() {
     setStep('outreach')
   }
   const ready = profile.education.length + profile.companies.length + profile.skills.length > 0
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [step])
 
   const stepIndex = STEPS.findIndex((s) => s.id === step)
 
