@@ -133,6 +133,19 @@ export default function ProfileDrawer({ match, email, hasDraft, canRecheck, onDr
   const draftLabel = hasDraft ? 'Open draft' : 'Draft email'
   const postmark = [`${level} match`, startupCities(s)[0] || s.city || '']
 
+  const links = (
+    <>
+      {f.linkedin && (
+        <a href={f.linkedin} target="_blank" rel="noopener noreferrer" className={link}>
+          LinkedIn
+        </a>
+      )}
+      <a href={s.ycUrl} target="_blank" rel="noopener noreferrer" className={link}>
+        YC page
+      </a>
+    </>
+  )
+
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div ref={overlay} className="absolute inset-0 bg-ground/70 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
@@ -149,26 +162,20 @@ export default function ProfileDrawer({ match, email, hasDraft, canRecheck, onDr
             <Stamp src={s.logo} name={s.name} size="md" />
             <PostmarkRing ref={ring} parts={postmark} date={today} className="absolute left-9 top-6 w-[150px] text-post" style={RING_AT_REST} />
           </div>
-          <button type="button" onClick={onClose} className="btn btn-outline px-3.5 py-2">
-            Close
-          </button>
+          <div className="flex items-center gap-5 text-[0.875rem] text-muted">
+            <span className="hidden gap-5 sm:flex">{links}</span>
+            <button type="button" onClick={onClose} className="btn btn-outline px-3.5 py-2 text-fg">
+              Close
+            </button>
+          </div>
         </div>
 
-        <div>
-          <h2 id="drawer-title" className="display text-[2rem] leading-[1.1]">
+        <div className="pt-3">
+          <h2 id="drawer-title" className="display text-[2.25rem] leading-[1.05]">
             {f.name}
           </h2>
-          <p className="mt-1.5 text-muted">{[f.title, s.name].filter(Boolean).join(' at ')}</p>
-          <p className="mt-2 flex flex-wrap gap-x-5 text-[0.875rem] text-muted">
-            {f.linkedin && (
-              <a href={f.linkedin} target="_blank" rel="noopener noreferrer" className={link}>
-                LinkedIn
-              </a>
-            )}
-            <a href={s.ycUrl} target="_blank" rel="noopener noreferrer" className={link}>
-              YC page
-            </a>
-          </p>
+          <p className="mt-3 text-muted">{[f.title, s.name].filter(Boolean).join(' at ')}</p>
+          <p className="mt-2 flex gap-5 text-[0.875rem] text-muted sm:hidden">{links}</p>
           <button type="button" onClick={draft} className="btn btn-post mt-6">
             {draftLabel}
           </button>
@@ -176,7 +183,7 @@ export default function ProfileDrawer({ match, email, hasDraft, canRecheck, onDr
 
         <section aria-labelledby="share-h" className="sheet space-y-4 p-5 shadow-[0_24px_50px_-28px_rgb(0_0_0/0.7)] sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <h3 id="share-h" className={h}>
+            <h3 id="share-h" className="font-serif text-[1.375rem] leading-tight">
               What you share
             </h3>
             <p className="text-[0.8125rem] text-sheet-muted">
