@@ -5,24 +5,12 @@ import type { OutreachRecord, OutreachStatus } from '../lib/outreach'
 import type { Match } from '../lib/match'
 import type { EmailGuess, UserProfile } from '../types'
 import Composer from './Composer'
+import Logo from './Logo'
+import Postmark from './Postmark'
 
 const emails = emailsJson as EmailGuess[]
 
-const STATUS_CLS: Record<OutreachStatus, string> = {
-  draft: 'bg-slate-100 text-slate-700',
-  sent: 'bg-indigo-100 text-indigo-800',
-  replied: 'bg-emerald-100 text-emerald-800',
-  'follow-up': 'bg-amber-100 text-amber-800',
-  closed: 'bg-slate-200 text-slate-600',
-}
-
-export function StatusBadge({ status }: { status: OutreachStatus }) {
-  return (
-    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_CLS[status]}`}>
-      {STATUS_LABELS[status]}
-    </span>
-  )
-}
+export { default as StatusBadge } from './Postmark'
 
 function ago(iso: string, now: Date): string {
   const mins = Math.floor((now.getTime() - new Date(iso).getTime()) / 60_000)
@@ -60,18 +48,24 @@ export default function OutreachStep({
   const [now] = useState(() => new Date())
 
   const all = Object.values(records).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+  const title = <h1 className="text-[2rem] font-extrabold leading-[1.1]">Your outreach</h1>
   if (all.length === 0)
     return (
-      <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <p className="text-sm text-slate-600">No drafts yet. Open a founder in People and click Draft email.</p>
-        <button
-          type="button"
-          onClick={onGoPeople}
-          className="mt-4 rounded-lg border border-indigo-600 bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
-        >
-          Go to People
-        </button>
-      </section>
+      <div className="space-y-6">
+        {title}
+        <section className="rounded-panel border border-rule bg-sheet p-10 text-center">
+          <p className="mx-auto max-w-[44ch] text-graphite">
+            No drafts yet. Open a founder in People and click Draft email.
+          </p>
+          <button
+            type="button"
+            onClick={onGoPeople}
+            className="mt-5 rounded-chip bg-post px-5 py-2.5 font-semibold text-white hover:bg-post-dark"
+          >
+            Go to People
+          </button>
+        </section>
+      </div>
     )
 
   const due = all.filter((r) => isFollowUpDue(r, now))
@@ -89,32 +83,35 @@ export default function OutreachStep({
   const match = matches.find((m) => m.founder.id === current.founderId)
 
   return (
-    <div className="space-y-4">
-      <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-2">
+    <div className="space-y-6">
+      {title}
+      <div
+        role="group"
+        aria-label="Filter by status"
+        className="flex gap-1 overflow-x-auto rounded-panel border border-rule bg-sheet p-1 md:flex-wrap"
+      >
         {pills.map((p) => (
           <button
             key={p.id}
             type="button"
             aria-pressed={filter === p.id}
             onClick={() => setFilter(p.id)}
-            className={`rounded-full border px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${
-              filter === p.id
-                ? 'border-indigo-600 bg-indigo-600 text-white'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-400'
+            className={`shrink-0 whitespace-nowrap rounded-chip px-3 py-1.5 font-medium ${
+              filter === p.id ? 'bg-ink text-sheet' : 'hover:bg-paper'
             }`}
           >
-            {p.label} <span className="tabular-nums">{p.n}</span>
+            {p.label}{' '}
+            <span className={`tabular-nums ${filter === p.id ? 'text-sheet/75' : 'text-graphite'}`}>{p.n}</span>
           </button>
         ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <ul className="space-y-2 lg:col-span-1" aria-label="Drafts">
-          {shown.length === 0 && (
-            <li className="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600 shadow-sm">
-              Nothing with this status.
-            </li>
-          )}
+      <div className="grid items-start gap-6 lg:grid-cols-3 xl:grid-cols-[19rem_1fr]">
+        <ul
+          className="divide-y divide-rule overflow-hidden rounded-panel border border-rule bg-sheet lg:col-span-1 xl:col-span-1"
+          aria-label="Drafts"
+        >
+          {shown.length === 0 && <li className="p-4 text-graphite">Nothing with this status.</li>}
           {shown.map((r) => {
             const m = matches.find((x) => x.founder.id === r.founderId)
             const active = r.founderId === current.founderId
@@ -124,20 +121,23 @@ export default function OutreachStep({
                   type="button"
                   aria-current={active ? 'true' : undefined}
                   onClick={() => onSelect(r.founderId)}
-                  className={`w-full rounded-2xl border bg-white p-3 text-left shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
-                    active ? 'border-indigo-600 ring-1 ring-indigo-600' : 'border-slate-200 hover:border-indigo-400'
+                  className={`flex w-full gap-3 p-3 text-left hover:bg-paper focus-visible:outline-offset-[-2px] ${
+                    active ? 'bg-paper shadow-[inset_3px_0_0_var(--color-post)]' : ''
                   }`}
                 >
-                  <span className="block font-semibold text-slate-900">{m?.founder.name ?? r.founderId}</span>
-                  <span className="block text-sm text-slate-600">{m?.startup.name ?? r.startupId}</span>
-                  <span className="mt-2 flex flex-wrap items-center gap-2">
-                    <StatusBadge status={r.status} />
-                    {isFollowUpDue(r, now) && (
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
-                        Follow-up due
-                      </span>
-                    )}
-                    <span className="text-xs text-slate-500">Updated {ago(r.updatedAt, now)}</span>
+                  <Logo src={m?.startup.logo ?? null} name={m?.startup.name ?? r.startupId} className="size-8" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold leading-snug">{m?.founder.name ?? r.founderId}</span>
+                    <span className="block text-graphite">{m?.startup.name ?? r.startupId}</span>
+                    <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                      <Postmark status={r.status} sentAt={r.sentAt} />
+                      {isFollowUpDue(r, now) && (
+                        <span className="rounded-chip bg-amber/10 px-2 py-0.5 text-[0.8125rem] font-medium text-amber">
+                          Follow-up due
+                        </span>
+                      )}
+                    </span>
+                    <span className="mt-1 block text-[0.8125rem] text-graphite">Updated {ago(r.updatedAt, now)}</span>
                   </span>
                 </button>
               </li>
@@ -145,7 +145,7 @@ export default function OutreachStep({
           })}
         </ul>
 
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 xl:col-span-1">
           {match && (
             <Composer
               key={current.founderId}

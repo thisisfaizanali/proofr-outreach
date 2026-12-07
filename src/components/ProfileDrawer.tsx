@@ -3,6 +3,8 @@ import domainsJson from '../data/domains.json'
 import { matchLevel, startupCities } from '../lib/match'
 import type { Match } from '../lib/match'
 import type { DomainInfo, EmailGuess, EmailStatus } from '../types'
+import Logo from './Logo'
+import Threads from './Threads'
 
 const domains = domainsJson as DomainInfo[]
 
@@ -14,30 +16,30 @@ interface Props {
   onClose: () => void
 }
 
-const h = 'text-xs font-semibold uppercase tracking-wide text-slate-500'
-const chip = 'rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-700'
-const link = 'text-indigo-700 underline hover:text-indigo-900'
-const draftBtn =
-  'rounded-lg border border-indigo-600 bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2'
+const h = 'text-[1.0625rem] font-semibold'
+const chip = 'rounded-chip border border-rule bg-paper px-2 py-0.5 text-[0.8125rem] text-ink'
+const link = 'underline decoration-graphite/50 underline-offset-2 hover:text-post-dark hover:decoration-current'
+const draftBtn = 'rounded-chip bg-post px-5 py-2.5 font-semibold text-white hover:bg-post-dark'
+const section = 'space-y-3 border-t border-rule pt-6'
 
 const BADGE: Record<EmailStatus, { label: string; cls: string }> = {
-  verified: { label: 'Verified', cls: 'bg-emerald-100 text-emerald-800' },
-  published: { label: 'Published', cls: 'bg-emerald-100 text-emerald-800' },
-  'pattern-learned': { label: 'Pattern learned', cls: 'bg-indigo-100 text-indigo-800' },
-  'catch-all': { label: 'Catch-all', cls: 'bg-amber-100 text-amber-800' },
-  guess: { label: 'Guess', cls: 'bg-slate-100 text-slate-700' },
-  'no-mx': { label: 'No mail server', cls: 'bg-slate-100 text-slate-700' },
-  'no-domain': { label: 'No domain', cls: 'bg-slate-100 text-slate-700' },
+  verified: { label: 'Verified', cls: 'bg-stamp/10 text-stamp' },
+  published: { label: 'Published', cls: 'bg-stamp/10 text-stamp' },
+  'pattern-learned': { label: 'Pattern learned', cls: 'bg-airmail-tint text-airmail' },
+  'catch-all': { label: 'Catch-all', cls: 'bg-amber/10 text-amber' },
+  guess: { label: 'Guess', cls: 'bg-paper text-graphite border border-rule' },
+  'no-mx': { label: 'No mail server', cls: 'bg-paper text-graphite border border-rule' },
+  'no-domain': { label: 'No domain', cls: 'bg-paper text-graphite border border-rule' },
 }
 
 export function EmailBadge({ status }: { status: EmailStatus }) {
   const b = BADGE[status]
-  return <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${b.cls}`}>{b.label}</span>
+  return <span className={`rounded-chip px-2 py-0.5 text-[0.8125rem] font-medium ${b.cls}`}>{b.label}</span>
 }
 
 function Chips({ items, empty }: { items: string[]; empty: string }) {
   return items.length ? (
-    <ul className="mt-1 flex flex-wrap gap-1.5">
+    <ul className="mt-1.5 flex flex-wrap gap-1.5">
       {items.map((x) => (
         <li key={x} className={chip}>
           {x}
@@ -45,7 +47,7 @@ function Chips({ items, empty }: { items: string[]; empty: string }) {
       ))}
     </ul>
   ) : (
-    <p className="mt-1 text-sm text-slate-500">{empty}</p>
+    <p className="mt-1 text-graphite">{empty}</p>
   )
 }
 
@@ -84,31 +86,37 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      <div className="absolute inset-0 bg-slate-900/40" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-ink/40" onClick={onClose} aria-hidden="true" />
       <div
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"
         tabIndex={-1}
-        className="relative h-full w-full max-w-xl space-y-6 overflow-y-auto bg-white p-5 shadow-xl focus:outline-none sm:p-6"
+        className="drawer-in relative h-full w-full max-w-xl space-y-6 overflow-y-auto border-l border-rule bg-sheet p-5 shadow-float focus:outline-none sm:p-8"
       >
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 id="drawer-title" className="text-xl font-bold text-slate-900">
+        <div className="flex items-start gap-4">
+          <Logo src={s.logo} name={s.name} className="size-12" />
+          <div className="min-w-0 flex-1">
+            <h2 id="drawer-title" className="text-[1.5rem] font-extrabold leading-tight">
               {f.name}
             </h2>
-            <p className="text-sm text-slate-600">{[f.title, s.name].filter(Boolean).join(' at ')}</p>
-            {f.linkedin && (
-              <a href={f.linkedin} target="_blank" rel="noopener noreferrer" className={`${link} text-sm`}>
-                LinkedIn
+            <p className="text-graphite">{[f.title, s.name].filter(Boolean).join(' at ')}</p>
+            <p className="mt-1 flex flex-wrap gap-x-4 text-[0.875rem] text-graphite">
+              {f.linkedin && (
+                <a href={f.linkedin} target="_blank" rel="noopener noreferrer" className={link}>
+                  LinkedIn
+                </a>
+              )}
+              <a href={s.ycUrl} target="_blank" rel="noopener noreferrer" className={link}>
+                YC page
               </a>
-            )}
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+            className="rounded-chip border border-rule px-3 py-1.5 font-medium hover:border-ink"
           >
             Close
           </button>
@@ -118,52 +126,98 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
           {draftLabel}
         </button>
 
-        <section aria-label="Person" className="space-y-3">
-          <p className="text-sm text-slate-700">{f.bio ?? 'No bio on the YC page.'}</p>
-          <div>
-            <h3 className={h}>Education</h3>
-            <Chips items={f.education} empty="None found." />
+        <section aria-labelledby="share-h" className="space-y-4 border-t border-rule pt-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h3 id="share-h" className={h}>
+              What you share
+            </h3>
+            <p className="text-[0.8125rem] text-graphite">
+              {level} match, score {match.score}
+            </p>
           </div>
-          <div>
-            <h3 className={h}>Past companies</h3>
-            <Chips items={f.pastCompanies} empty="None found." />
+          <div className="max-w-[460px]">
+            <Threads
+              left="You"
+              rightLabel={`${f.name.trim().split(/\s+/)[0]} at ${s.name}`}
+              rightLogo={s.logo}
+              facts={match.reasons.slice(0, 4).map((r) => r.label)}
+              animate
+            />
           </div>
-        </section>
-
-        <section aria-label="Why you match">
-          <h3 className={h}>
-            Why you match: {match.score} ({level})
-          </h3>
           {match.reasons.length ? (
-            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700">
+            <ul className="space-y-2">
               {match.reasons.map((r) => (
-                <li key={r.kind + r.label}>{r.fact}</li>
+                <li key={r.kind + r.label} className="flex gap-2.5">
+                  <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-post" />
+                  {r.fact}
+                </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-1 text-sm text-slate-500">No overlap found with your profile.</p>
+            <p className="text-graphite">No overlap found with your profile.</p>
           )}
         </section>
 
-        <section aria-label="Company" className="space-y-2">
+        <section aria-label="Email" className={section}>
+          <h3 className={h}>Email</h3>
+          {email ? (
+            <>
+              <p className="flex flex-wrap items-center gap-2">
+                <EmailBadge status={email.status} />
+                {email.evidence}
+              </p>
+              {top.length > 0 && (
+                <ul className="space-y-1">
+                  {top.map((c) => (
+                    <li key={c.email}>
+                      <span className="font-mono text-[0.875rem]">{c.email}</span>{' '}
+                      <span className="text-graphite">({c.pattern})</span>
+                      {c.smtp && <span className="text-graphite">, {c.smtp} by the mail server</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {company.length > 0 && (
+                <div className="space-y-1">
+                  <h4 className="text-[0.875rem] font-semibold">Company addresses</h4>
+                  <ul className="space-y-1">
+                    {company.map((c) => (
+                      <li key={c.email}>
+                        <span className="font-mono text-[0.875rem]">{c.email}</span>{' '}
+                        <a href={c.source} target="_blank" rel="noopener noreferrer" className={link}>
+                          source
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <p className="text-[0.8125rem] text-graphite">Never sent to real founders in this demo.</p>
+            </>
+          ) : (
+            <p className="text-graphite">No email guess for this founder.</p>
+          )}
+        </section>
+
+        <section aria-label="Company" className={section}>
           <h3 className={h}>Company</h3>
-          <p className="font-semibold text-slate-900">{s.name}</p>
-          {s.oneLiner && <p className="text-sm text-slate-700">{s.oneLiner}</p>}
+          <p className="font-semibold">{s.name}</p>
+          {s.oneLiner && <p>{s.oneLiner}</p>}
           {s.description && (
             <div>
-              <p className={`text-sm text-slate-600 ${more ? '' : 'line-clamp-6'}`}>{s.description}</p>
+              <p className={`text-graphite ${more ? '' : 'line-clamp-6'}`}>{s.description}</p>
               <button
                 type="button"
                 aria-expanded={more}
                 onClick={() => setMore(!more)}
-                className={`${link} text-sm`}
+                className={`${link} rounded-chip`}
               >
                 {more ? 'Show less' : 'Show more'}
               </button>
             </div>
           )}
           <Chips items={s.tags} empty="" />
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
             {s.batch && <Row k="Batch" v={s.batch} />}
             {s.teamSize !== null && <Row k="Team size" v={String(s.teamSize)} />}
             {cities && <Row k="Location" v={cities} />}
@@ -176,7 +230,7 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
               </>
             )}
           </dl>
-          <p className="flex flex-wrap gap-4 text-sm">
+          <p className="flex flex-wrap gap-4">
             {s.website && (
               <a href={s.website} target="_blank" rel="noopener noreferrer" className={link}>
                 Website
@@ -193,49 +247,21 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
           </p>
         </section>
 
-        <section aria-label="Email" className="space-y-2">
-          <h3 className={h}>Email</h3>
-          {email ? (
-            <>
-              <p className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
-                <EmailBadge status={email.status} />
-                {email.evidence}
-              </p>
-              {top.length > 0 && (
-                <ul className="space-y-1 text-sm">
-                  {top.map((c) => (
-                    <li key={c.email}>
-                      <span className="font-mono text-slate-900">{c.email}</span>{' '}
-                      <span className="text-slate-500">({c.pattern})</span>
-                      {c.smtp && <span className="text-slate-500">, {c.smtp} by the mail server</span>}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {company.length > 0 && (
-                <div className="space-y-1">
-                  <h4 className="text-xs font-medium text-slate-500">Company addresses</h4>
-                  <ul className="space-y-1 text-sm">
-                    {company.map((c) => (
-                      <li key={c.email}>
-                        <span className="font-mono text-slate-900">{c.email}</span>{' '}
-                        <a href={c.source} target="_blank" rel="noopener noreferrer" className={link}>
-                          source
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              <p className="text-xs text-slate-500">Never sent to real founders in this demo.</p>
-            </>
-          ) : (
-            <p className="text-sm text-slate-500">No email guess for this founder.</p>
-          )}
+        <section aria-label="Person" className={section}>
+          <h3 className={h}>Person</h3>
+          <p>{f.bio ?? 'No bio on the YC page.'}</p>
+          <div>
+            <h4 className="text-[0.875rem] font-semibold">Education</h4>
+            <Chips items={f.education} empty="None found." />
+          </div>
+          <div>
+            <h4 className="text-[0.875rem] font-semibold">Past companies</h4>
+            <Chips items={f.pastCompanies} empty="None found." />
+          </div>
         </section>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
-          <p className="text-xs text-slate-500">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-6">
+          <p className="text-[0.8125rem] text-graphite">
             Source:{' '}
             <a href={f.source} target="_blank" rel="noopener noreferrer" className={link}>
               YC company page
@@ -253,8 +279,8 @@ export default function ProfileDrawer({ match, email, hasDraft, onDraft, onClose
 function Row({ k, v }: { k: string; v: string }) {
   return (
     <>
-      <dt className="text-slate-500">{k}</dt>
-      <dd className="text-slate-800">{v}</dd>
+      <dt className="text-graphite">{k}</dt>
+      <dd>{v}</dd>
     </>
   )
 }

@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import lexiconJson from '../data/lexicon.json'
 import sampleCv from '../data/sample-cv.txt?raw'
+import { SAMPLE_EXTRAS } from '../data/sample-profile'
 import startups from '../data/startups.json'
 import { extractProfile } from '../lib/extract'
 import { CITIES } from '../lib/match'
@@ -8,6 +9,7 @@ import { emptyProfile } from '../lib/store'
 import type { Lexicon, Startup, UserProfile } from '../types'
 import Chip from './Chip'
 import ChipInput from './ChipInput'
+import Hero from './Hero'
 
 const lexicon = lexiconJson as Lexicon
 const names = (k: keyof Lexicon) => lexicon[k].map((e) => e.name)
@@ -43,14 +45,20 @@ interface Props {
 }
 
 const inputCls =
-  'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600'
-const cardCls = 'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6'
+  'w-full rounded-chip border border-rule bg-sheet px-3 py-2 text-[0.9375rem] hover:border-graphite/60'
+const labelCls = 'mb-1.5 block text-[0.875rem] font-semibold'
+const groupCls = 'border-t border-rule pt-5 text-[1.0625rem] font-semibold'
+const sheetCls = 'rounded-panel border border-rule bg-sheet p-5 sm:p-7'
+const secondaryBtn = 'rounded-chip border border-ink px-4 py-2 font-semibold text-ink hover:bg-paper'
 
 export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }: Props) {
   const [form, setForm] = useState<UserProfile>(saved)
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null)
   const [busy, setBusy] = useState(false)
   const [dragging, setDragging] = useState(false)
+  const dropRef = useRef<HTMLLabelElement>(null)
+  const fileRef = useRef<HTMLInputElement>(null)
+  const profileRef = useRef<HTMLElement>(null)
 
   const set = <K extends keyof UserProfile>(k: K, v: UserProfile[K]) =>
     setForm((f) => ({ ...f, [k]: v }))
@@ -58,7 +66,7 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
   const flip = (k: 'interests' | 'roles' | 'cities', v: string) =>
     setForm((f) => ({ ...f, [k]: toggle(f[k], v) }))
 
-  const ingest = (text: string) => {
+  const ingest = (text: string, extras?: typeof SAMPLE_EXTRAS) => {
     const x = extractProfile(text, lexicon)
     const facts =
       Number(!!x.name) + Number(!!x.email) + x.education.length + x.companies.length + x.skills.length
@@ -70,6 +78,13 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
       education: union(f.education, x.education),
       companies: union(f.companies, x.companies),
       skills: union(f.skills, x.skills),
+      ...(extras && {
+        headline: f.headline || extras.headline,
+        pitch: f.pitch || extras.pitch,
+        interests: union(f.interests, extras.interests),
+        roles: union(f.roles, extras.roles),
+        cities: union(f.cities, extras.cities),
+      }),
     }))
     setFeedback(
       facts > 0
@@ -101,6 +116,13 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
   }
 
   const isSaved = JSON.stringify(form) === JSON.stringify(saved)
+  const showHero = JSON.stringify(saved) === JSON.stringify(emptyProfile)
+
+  const scrollTo = (el: HTMLElement | null) =>
+    el?.scrollIntoView({
+      block: 'center',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
 
   useEffect(() => {
     onDirtyChange(!isSaved)
@@ -108,206 +130,232 @@ export default function BackgroundStep({ saved, onSave, onClear, onDirtyChange }
   }, [isSaved, onDirtyChange])
 
   return (
-    <div className="space-y-6">
-      <section className={cardCls} aria-labelledby="src-h">
-        <h2 id="src-h" className="text-lg font-semibold text-slate-900">
-          Start from your CV
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Upload a PDF or text file, paste the text, or try a sample. Everything stays in your browser.
-        </p>
-
-        <label
-          onDragOver={(e) => {
-            e.preventDefault()
-            setDragging(true)
+    <div className="space-y-8">
+      {showHero ? (
+        <Hero
+          onSample={() => {
+            ingest(sampleCv, SAMPLE_EXTRAS)
+            scrollTo(profileRef.current)
           }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(e) => {
-            e.preventDefault()
-            setDragging(false)
-            const f = e.dataTransfer.files[0]
-            if (f) void readFile(f)
+          onUpload={() => {
+            scrollTo(dropRef.current)
+            fileRef.current?.focus({ preventScroll: true })
           }}
-          className={`mt-4 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed px-4 py-8 text-center text-sm focus-within:ring-2 focus-within:ring-indigo-600 ${
-            dragging ? 'border-indigo-600 bg-indigo-50' : 'border-slate-300 hover:border-indigo-400'
-          }`}
-        >
-          <span className="font-medium text-slate-800">
-            {busy ? 'Reading file...' : 'Drop your CV here or click to browse'}
-          </span>
-          <span className="text-slate-500">.pdf or .txt</span>
-          <input
-            type="file"
-            accept=".pdf,.txt"
-            className="sr-only"
-            onChange={(e) => {
-              const f = e.target.files?.[0]
-              if (f) void readFile(f)
-              e.target.value = ''
-            }}
-          />
-        </label>
-
-        <div className="mt-4">
-          <label htmlFor="cv-text" className="mb-1 block text-sm font-medium text-slate-700">
-            Paste CV text
-          </label>
-          <textarea
-            id="cv-text"
-            rows={4}
-            value={form.cvText}
-            onChange={(e) => set('cvText', e.target.value)}
-            className={inputCls}
-          />
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              disabled={!form.cvText.trim()}
-              onClick={() => ingest(form.cvText)}
-              className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 disabled:opacity-40"
-            >
-              Extract from text
-            </button>
-            <button
-              type="button"
-              onClick={() => ingest(sampleCv)}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
-            >
-              Use sample profile
-            </button>
-          </div>
-        </div>
-
-        {feedback && (
-          <p
-            role="status"
-            className={`mt-3 text-sm ${feedback.ok ? 'text-emerald-700' : 'text-red-700'}`}
-          >
-            {feedback.msg}
+        />
+      ) : (
+        <div>
+          <h1 className="text-[2rem] font-extrabold leading-[1.1]">Your background</h1>
+          <p className="mt-2 max-w-[60ch] text-graphite">
+            Your CV and preferences decide who you match. Everything stays in this browser.
           </p>
-        )}
-      </section>
+        </div>
+      )}
 
-      <section className={`${cardCls} space-y-5`} aria-labelledby="prof-h">
-        <h2 id="prof-h" className="text-lg font-semibold text-slate-900">
-          Your profile
-        </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-12">
+        <section className={`${sheetCls} lg:sticky lg:top-24 lg:col-span-5`} aria-labelledby="src-h">
+          <h2 id="src-h" className="text-[1.25rem] font-bold">
+            Start from your CV
+          </h2>
+          <p className="mt-1 text-graphite">
+            Upload a PDF or text file, paste the text, or try a sample. Everything stays in your browser.
+          </p>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="p-name" className="mb-1 block text-sm font-medium text-slate-700">
-              Name
-            </label>
-            <input id="p-name" value={form.name} onChange={(e) => set('name', e.target.value)} className={inputCls} />
-          </div>
-          <div>
-            <label htmlFor="p-email" className="mb-1 block text-sm font-medium text-slate-700">
-              Email
-            </label>
+          <label
+            ref={dropRef}
+            onDragOver={(e) => {
+              e.preventDefault()
+              setDragging(true)
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(e) => {
+              e.preventDefault()
+              setDragging(false)
+              const f = e.dataTransfer.files[0]
+              if (f) void readFile(f)
+            }}
+            className={`mt-5 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-panel border border-dashed px-4 py-8 text-center focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-post ${
+              dragging ? 'border-post bg-post-tint' : 'border-graphite/50 bg-sheet hover:border-ink'
+            }`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 32 32" className="mb-1 size-8 text-graphite" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
+              <rect x="3.5" y="7.5" width="25" height="17" rx="2" />
+              <path d="m4.5 9 11.5 8.5L27.5 9" />
+            </svg>
+            <span className="font-semibold">{busy ? 'Reading file...' : 'Drop your CV here or choose a file'}</span>
+            <span className="text-[0.8125rem] text-graphite">PDF or text</span>
             <input
-              id="p-email"
-              type="email"
-              value={form.email}
-              onChange={(e) => set('email', e.target.value)}
+              ref={fileRef}
+              type="file"
+              accept=".pdf,.txt"
+              className="sr-only"
+              onChange={(e) => {
+                const f = e.target.files?.[0]
+                if (f) void readFile(f)
+                e.target.value = ''
+              }}
+            />
+          </label>
+
+          <div className="mt-5">
+            <label htmlFor="cv-text" className={labelCls}>
+              Paste CV text
+            </label>
+            <textarea
+              id="cv-text"
+              rows={5}
+              value={form.cvText}
+              onChange={(e) => set('cvText', e.target.value)}
               className={inputCls}
             />
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <button type="button" disabled={!form.cvText.trim()} onClick={() => ingest(form.cvText)} className={`${secondaryBtn} disabled:opacity-40`}>
+                Extract from text
+              </button>
+              <button type="button" onClick={() => ingest(sampleCv, SAMPLE_EXTRAS)} className={secondaryBtn}>
+                Use sample profile
+              </button>
+            </div>
           </div>
-        </div>
-        <div>
-          <label htmlFor="p-headline" className="mb-1 block text-sm font-medium text-slate-700">
-            Headline
-          </label>
-          <input
-            id="p-headline"
-            value={form.headline}
-            placeholder="e.g. Final-year CS student who builds payments tooling"
-            onChange={(e) => set('headline', e.target.value)}
-            className={inputCls}
-          />
-        </div>
 
-        <ChipInput label="Education" values={form.education} onChange={(v) => set('education', v)} suggestions={names('institutions')} />
-        <ChipInput label="Companies" values={form.companies} onChange={(v) => set('companies', v)} suggestions={names('companies')} />
-        <ChipInput label="Skills" values={form.skills} onChange={(v) => set('skills', v)} suggestions={names('skills')} />
-
-        <fieldset>
-          <legend className="mb-2 text-sm font-medium text-slate-700">Interests</legend>
-          <div className="flex flex-wrap gap-2">
-            {topTags.map((t) => (
-              <Chip key={t} label={t} active={form.interests.includes(t)} onToggle={() => flip('interests', t)} />
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend className="mb-2 text-sm font-medium text-slate-700">Roles you want</legend>
-          <div className="flex flex-wrap gap-2">
-            {ROLES.map((r) => (
-              <Chip key={r} label={r} active={form.roles.includes(r)} onToggle={() => flip('roles', r)} />
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend className="mb-2 text-sm font-medium text-slate-700">Cities</legend>
-          <div className="flex flex-wrap gap-2">
-            {CITIES.map((c) => c.name).map((c) => (
-              <Chip key={c} label={c} active={form.cities.includes(c)} onToggle={() => flip('cities', c)} />
-            ))}
-          </div>
-        </fieldset>
-
-        <div>
-          <label htmlFor="p-pitch" className="mb-1 block text-sm font-medium text-slate-700">
-            One line about you that a founder should know
-          </label>
-          <textarea
-            id="p-pitch"
-            rows={2}
-            maxLength={PITCH_MAX}
-            value={form.pitch}
-            onChange={(e) => set('pitch', e.target.value)}
-            className={inputCls}
-          />
-          <p className="mt-1 text-right text-xs text-slate-500">
-            {form.pitch.length}/{PITCH_MAX}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-4 border-t border-slate-100 pt-5">
-          <button
-            type="button"
-            onClick={() => onSave(form)}
-            className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
-          >
-            Save and find people
-          </button>
-          {!isSaved && (
-            <span role="status" className="text-sm text-amber-700">
-              Unsaved changes
-            </span>
+          {feedback && (
+            <p role="status" className={`mt-4 font-medium ${feedback.ok ? 'text-stamp' : 'text-post-dark'}`}>
+              {feedback.msg}
+            </p>
           )}
-          {isSaved && JSON.stringify(saved) !== JSON.stringify(emptyProfile) && (
-            <span role="status" className="text-sm text-emerald-700">
-              Saved
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={() => {
-              if (window.confirm('Clear your saved profile? This cannot be undone.')) {
-                onClear()
-                setForm(emptyProfile)
-                setFeedback(null)
-              }
-            }}
-            className="ml-auto text-sm text-slate-600 underline hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
-          >
-            Clear profile
-          </button>
-        </div>
-      </section>
+        </section>
+
+        <section ref={profileRef} className={`${sheetCls} space-y-8 lg:col-span-7`} aria-labelledby="prof-h">
+          <h2 id="prof-h" className="text-[1.25rem] font-bold">
+            Your profile
+          </h2>
+
+          <div className="space-y-4">
+            <h3 className={groupCls}>About you</h3>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="p-name" className={labelCls}>
+                  Name
+                </label>
+                <input id="p-name" value={form.name} onChange={(e) => set('name', e.target.value)} className={inputCls} />
+              </div>
+              <div>
+                <label htmlFor="p-email" className={labelCls}>
+                  Email
+                </label>
+                <input
+                  id="p-email"
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => set('email', e.target.value)}
+                  className={inputCls}
+                />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="p-headline" className={labelCls}>
+                Headline
+              </label>
+              <input
+                id="p-headline"
+                value={form.headline}
+                placeholder="e.g. Final-year CS student who builds payments tooling"
+                onChange={(e) => set('headline', e.target.value)}
+                className={inputCls}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h3 className={groupCls}>What you bring</h3>
+            <ChipInput label="Education" values={form.education} onChange={(v) => set('education', v)} suggestions={names('institutions')} />
+            <ChipInput label="Companies" values={form.companies} onChange={(v) => set('companies', v)} suggestions={names('companies')} />
+            <ChipInput label="Skills" values={form.skills} onChange={(v) => set('skills', v)} suggestions={names('skills')} />
+          </div>
+
+          <div className="space-y-4">
+            <h3 className={groupCls}>What you want</h3>
+            <fieldset>
+              <legend className={labelCls}>Interests</legend>
+              <div className="flex flex-wrap gap-2">
+                {topTags.map((t) => (
+                  <Chip key={t} label={t} active={form.interests.includes(t)} onToggle={() => flip('interests', t)} />
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend className={labelCls}>Roles you want</legend>
+              <div className="flex flex-wrap gap-2">
+                {ROLES.map((r) => (
+                  <Chip key={r} label={r} active={form.roles.includes(r)} onToggle={() => flip('roles', r)} />
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend className={labelCls}>Cities</legend>
+              <div className="flex flex-wrap gap-2">
+                {CITIES.map((c) => c.name).map((c) => (
+                  <Chip key={c} label={c} active={form.cities.includes(c)} onToggle={() => flip('cities', c)} />
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <div className="space-y-4">
+            <h3 className={groupCls}>In your words</h3>
+            <div>
+              <label htmlFor="p-pitch" className={labelCls}>
+                One line about you that a founder should know
+              </label>
+              <textarea
+                id="p-pitch"
+                rows={2}
+                maxLength={PITCH_MAX}
+                value={form.pitch}
+                onChange={(e) => set('pitch', e.target.value)}
+                className={inputCls}
+              />
+              <p className="mt-1 text-right text-[0.8125rem] text-graphite">
+                {form.pitch.length}/{PITCH_MAX}
+              </p>
+            </div>
+          </div>
+
+          <div className="sticky bottom-0 z-10 -mx-5 -mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule bg-sheet px-5 py-3 sm:-mx-7 sm:-mb-7 sm:px-7 md:static md:mx-0 md:mb-0 md:bg-transparent md:p-0 md:pt-6">
+            <button
+              type="button"
+              onClick={() => onSave(form)}
+              className="rounded-chip bg-post px-5 py-2.5 font-semibold text-white hover:bg-post-dark"
+            >
+              Save and find people
+            </button>
+            {!isSaved && (
+              <span role="status" className="font-medium text-amber">
+                Unsaved changes
+              </span>
+            )}
+            {isSaved && JSON.stringify(saved) !== JSON.stringify(emptyProfile) && (
+              <span role="status" className="font-medium text-stamp">
+                Saved
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm('Clear your saved profile? This cannot be undone.')) {
+                  onClear()
+                  setForm(emptyProfile)
+                  setFeedback(null)
+                }
+              }}
+              className="ml-auto rounded-chip text-graphite underline hover:text-ink"
+            >
+              Clear profile
+            </button>
+          </div>
+        </section>
+      </div>
     </div>
   )
 }

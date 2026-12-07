@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import BackgroundStep from './components/BackgroundStep'
 import OutreachStep from './components/OutreachStep'
 import PeopleStep from './components/PeopleStep'
@@ -27,6 +27,17 @@ const STEPS: { id: Step; label: string }[] = [
   { id: 'outreach', label: '3 Outreach' },
 ]
 
+function Mark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5 shrink-0">
+      <circle cx="10" cy="10" r="8.6" fill="none" stroke="var(--color-post)" strokeWidth="1.6" />
+      <text x="10" y="14.2" textAnchor="middle" fontFamily="Schibsted Grotesk, sans-serif" fontSize="11.5" fontWeight="800" fill="var(--color-post)">
+        P
+      </text>
+    </svg>
+  )
+}
+
 function App() {
   const [step, setStep] = useState<Step>('background')
   const [dirty, setDirty] = useState(false)
@@ -49,47 +60,66 @@ function App() {
   }
   const ready = profile.education.length + profile.companies.length + profile.skills.length > 0
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [step])
+
+  const stepIndex = STEPS.findIndex((s) => s.id === step)
+
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <header className="mb-6">
-          <h1 className="text-3xl font-bold tracking-tight">Proofr Outreach</h1>
-          <p className="mt-1 text-slate-600">
-            Cold emails to Indian startup founders, grounded in what you share.
+    <div className="min-h-screen bg-paper font-sans text-ink">
+      <header className="sticky top-0 z-30 border-b border-rule bg-paper">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
+          <p className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+            <Mark />
+            Proofr Outreach
           </p>
-        </header>
 
-        <nav aria-label="Steps" className="mb-6 flex gap-2 overflow-x-auto">
-          {STEPS.map((s) => {
-            const disabled = s.id !== 'background' && !ready
-            const current = step === s.id
-            return (
-              <button
-                key={s.id}
-                type="button"
-                disabled={disabled}
-                aria-current={current ? 'step' : undefined}
-                onClick={() => {
-                  if (
-                    dirty &&
-                    s.id !== step &&
-                    !window.confirm('You have unsaved changes in Background. Leave without saving?')
-                  )
-                    return
-                  setStep(s.id)
-                }}
-                className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${
-                  current
-                    ? 'border-indigo-600 bg-indigo-600 text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-400'
-                } disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200`}
-              >
-                {s.label}
-              </button>
-            )
-          })}
-        </nav>
+          <nav aria-label="Steps" className="flex w-full items-center sm:w-auto">
+            {STEPS.map((s, i) => {
+              const disabled = s.id !== 'background' && !ready
+              const current = step === s.id
+              const done = i < stepIndex
+              return (
+                <Fragment key={s.id}>
+                  {i > 0 && <span aria-hidden="true" className="mx-2 h-px min-w-3 flex-1 bg-rule sm:mx-3 sm:w-8 sm:flex-none" />}
+                  <button
+                    type="button"
+                    disabled={disabled}
+                    aria-disabled={disabled || undefined}
+                    aria-current={current ? 'step' : undefined}
+                    onClick={() => {
+                      if (
+                        dirty &&
+                        s.id !== step &&
+                        !window.confirm('You have unsaved changes in Background. Leave without saving?')
+                      )
+                        return
+                      setStep(s.id)
+                    }}
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-chip border-b-2 px-1 py-1.5 text-[0.8125rem] sm:text-[0.9375rem] ${
+                      current
+                        ? 'border-post font-bold text-ink'
+                        : done
+                          ? 'border-transparent font-medium text-ink hover:border-rule'
+                          : 'border-transparent font-medium text-graphite hover:text-ink'
+                    } disabled:cursor-not-allowed disabled:text-graphite/50 disabled:hover:text-graphite/50`}
+                  >
+                    {s.label}
+                    {done && (
+                      <svg aria-hidden="true" viewBox="0 0 20 20" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="m4 10 4 4 8-8" />
+                      </svg>
+                    )}
+                  </button>
+                </Fragment>
+              )
+            })}
+          </nav>
+        </div>
+      </header>
 
+      <div className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
         {step === 'background' && (
           <BackgroundStep
             saved={profile}
@@ -120,21 +150,21 @@ function App() {
           />
         )}
 
-        <footer className="mt-10 border-t border-slate-200 pt-4 text-xs text-slate-500">
+        <footer className="mt-16 border-t border-rule pt-4 text-[0.8125rem] text-graphite">
           <p>
             Data: {startupCount} India-based YC startups and {founderCount} founders from public YC pages. Test mode:
             every email is addressed to you. Your profile and drafts stay in this browser.
           </p>
-          <p className="mt-1 space-x-3">
+          <p className="mt-1 space-x-4">
             <a
               href={`${REPO}/blob/main/docs/methodology.md`}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-slate-700"
+              className="underline hover:text-ink"
             >
               Methodology
             </a>
-            <a href={REPO} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-700">
+            <a href={REPO} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
               Source
             </a>
           </p>
