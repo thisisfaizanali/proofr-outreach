@@ -80,19 +80,41 @@ export interface LiveEmail {
 
 export const recheckEmail = (founderId: string) => api<LiveEmail>(`/founders/${encodeURIComponent(founderId)}/email`)
 
-// A "#ws=<token>" link opens that workspace on this device; the hash is removed right away.
-function readToken(): string | null {
-  const m = /^#ws=([A-Za-z0-9_-]{20,})$/.exec(location.hash)
+const hasLocalData = () => {
   try {
-    if (m) {
-      localStorage.setItem(TOKEN_KEY, m[1])
-      history.replaceState(null, '', location.pathname + location.search)
-      return m[1]
-    }
-    return localStorage.getItem(TOKEN_KEY)
+    const profile = JSON.parse(localStorage.getItem('proofr.profile.v1') ?? 'null') as UserProfile | null
+    const records = JSON.parse(localStorage.getItem('proofr.outreach.v1') ?? '{}') as Records
+    return Boolean(profile && !isEmpty(profile)) || Object.keys(records).length > 0
   } catch {
-    return m?.[1] ?? null
+    return false
   }
+}
+
+// A "#ws=<token>" link opens that workspace on this device; the hash is removed right away.
+// Read once per page load: StrictMode runs state initializers twice, and the first call clears the hash.
+let boot: ReturnType<typeof readToken> | undefined
+const readBoot = () => (boot ??= readToken())
+
+// A link can come from anyone, so switching away from data already in this browser needs a yes,
+// and an imported workspace is only read on first load: local data is never pushed into it then.
+function readToken(): { token: string | null; imported: boolean } {
+  const m = /^#ws=([A-Za-z0-9_-]{20,})$/.exec(location.hash)
+  let stored: string | null = null
+  try {
+    stored = localStorage.getItem(TOKEN_KEY)
+  } catch {
+    // storage blocked
+  }
+  if (!m) return { token: stored, imported: false }
+  history.replaceState(null, '', location.pathname + location.search)
+  if (m[1] === stored) return { token: stored, imported: false }
+  if (
+    hasLocalData() &&
+    !window.confirm('Open the workspace from this link? It replaces the profile and drafts saved in this browser.')
+  )
+    return { token: stored, imported: false }
+  store(TOKEN_KEY, m[1])
+  return { token: m[1], imported: true }
 }
 
 const store = (key: string, value: string | null) => {
@@ -117,7 +139,8 @@ export function useCloudSync(
   records: Records,
   setRecords: Dispatch<SetStateAction<Records>>,
 ) {
-  const [token, setToken] = useState(readToken)
+  const [boot] = useState(readBoot)
+  const [token, setToken] = useState(boot.token)
   const [status, setStatus] = useState<SyncStatus>(token ? 'syncing' : 'local')
   // Bumps when a profile from the cloud replaces the local one, so forms can re-read it.
   const [version, setVersion] = useState(0)
@@ -224,11 +247,13 @@ export function useCloudSync(
         const remote = await api<{ profile: UserProfile | null; records: Records; updatedAt: string | null }>('/workspace', { token: t })
         const local = latest.current
         const m = mergeWorkspace(
-          {
-            profile: profileAt.current || !isEmpty(local.profile) ? local.profile : null,
-            profileAt: profileAt.current,
-            records: local.records,
-          },
+          boot.imported
+            ? { profile: null, profileAt: null, records: {} }
+            : {
+                profile: profileAt.current || !isEmpty(local.profile) ? local.profile : null,
+                profileAt: profileAt.current,
+                records: local.records,
+              },
           { profile: remote.profile, profileAt: remote.updatedAt, records: remote.records },
         )
         if (m.tookRemoteProfile && m.profile) {
@@ -253,7 +278,7 @@ export function useCloudSync(
       }
     }
     void load()
-  }, [setProfile, setRecords])
+  }, [boot, setProfile, setRecords])
 
   // Local changes: note what changed, then push after a quiet moment.
   useEffect(() => {
