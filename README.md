@@ -9,10 +9,10 @@ Live: https://proofr-outreach-gold.vercel.app
 
 ## What it does
 
-- **Background.** Upload or paste your CV, or use the sample profile. Education, companies and skills are extracted, and you edit them and add interests, roles and cities.
-- **People.** 78 founders at 38 India-based YC startups, ranked by what you share. Each match lists its reasons, and a profile drawer shows the founder, the company and the open role.
+- **Your profile.** Upload or paste your CV, or use the sample profile. Education, companies and skills are extracted (companies only from your Experience section), and you edit them and add interests, roles and cities.
+- **Matches.** 78 founders at 38 India-based YC startups, ranked by what you share. Thread toggles built from your own facts filter the list, each match lists its reasons, and a profile drawer shows the founder, the company and the open role.
 - **Email discovery.** Each founder's address comes with a confidence level and one sentence of evidence. The pipeline crawls each startup's own site for published addresses, learns the company's pattern from them, and checks the domain's MX record. An SMTP verifier is built and tested but was not run in this demo.
-- **Outreach.** One click drafts a short email from the match reasons. Edit it, send it to yourself in test mode, and track each one with a status, notes and a follow-up flag.
+- **Outreach.** One click drafts a short email from the match reasons. Edit it, send it to yourself in test mode, and track it in a mail rack grouped by stage, with a reply rate and follow-ups due first.
 - **Cloud workspace.** Your profile and outreach sync to a workspace through a Hono API on Vercel Functions backed by Neon Postgres, so you can open them on another device. Without the API it keeps working in the browser.
 - **Optional on-device AI polish.** Rewrites the draft with a small model running in your browser. Nothing leaves your device.
 
@@ -100,7 +100,7 @@ Known gaps:
 
 ```
 src/
-  components/   Background, People, Outreach steps, composer, profile drawer
+  components/   Profile, Matches, Outreach steps, composer, profile drawer
   lib/          extraction, matching, drafting, AI guard, tracker, storage, cloud sync (with tests)
   data/         startups.json, emails.json, lexicon.json, sample CV
 server/         Hono API, memory and Postgres stores (with tests)
@@ -116,7 +116,7 @@ Needs WebGPU (recent desktop Chrome or Edge). The first use downloads about 1 GB
 
 ## Stack
 
-React 19, TypeScript, Vite, Tailwind CSS v4, WebLLM and pdf.js in the browser. A Hono API with zod on Vercel Functions, backed by Neon Postgres. Python 3.12 standard library for the data scripts (crawl, pattern learning, MX check, SMTP verifier). Vitest (67 tests) and oxlint, with Python tests for the pipeline. No API keys anywhere.
+React 19, TypeScript, Vite, Tailwind CSS v4, WebLLM and pdf.js in the browser. A Hono API with zod on Vercel Functions, backed by Neon Postgres. Python 3.12 standard library for the data scripts (crawl, pattern learning, MX check, SMTP verifier). Vitest (73 tests) and oxlint, with Python tests for the pipeline. No API keys anywhere.
 
 ## Limitations
 
